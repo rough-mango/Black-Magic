@@ -16,18 +16,22 @@ if CLIENT then
             local closestchar = ''
             local closestdist = 2
             for _, characters in pairs(Character.CharacterList) do
-                if characters.CurrentHull == Character.Controlled.CurrentHull and characters.Name ~= Character.Controlled.Name then
+                if characters.Name ~= Character.Controlled.Name and characters.CanHearCharacter(Character.Controlled) then
                     local targetcharaposX = characters.WorldPosition.X
                     local targetcharaposY = characters.WorldPosition.Y
-                    local controlledcharaposX = Character.Controlled.WorldPosition.X
-                    local controlledcharaposY = Character.Controlled.WorldPosition.Y
-                    local distance = math.floor(math.sqrt((targetcharaposX - controlledcharaposX)^2 + (targetcharaposY - controlledcharaposY)^2)/100)
+                    local controlledcursorposX = Character.Controlled.CursorWorldPosition.X
+                    local controlledcursorposY = Character.Controlled.CursorWorldPosition.Y
+                    local distance = math.floor(math.sqrt((targetcharaposX - controlledcursorposX)^2 + (targetcharaposY - controlledcursorposY)^2)/100)
                     if distance < closestdist then
                         closestdist = distance
                         closestchar = characters.Name
                     end
                 end
             end
+            local message = Networking.Start("rumorer")
+            message.WriteString(Character.Controlled.Name)
+            Networking.Send(message)
+
             local message = Networking.Start("rumorenchant")
             message.WriteString(closestchar)
             Networking.Send(message)
@@ -67,6 +71,11 @@ if SERVER then
     local nauseaPrefab = AfflictionPrefab.Prefabs["nausea"]
 
     local target = ''
+    local user = ''
+    Networking.Receive("rumorer", function(message, client)
+        user = message.ReadString()
+    end)
+
     Networking.Receive("rumorenchant", function(message, client)
         target = message.ReadString()
         for _, characters in pairs(Character.CharacterList) do
@@ -104,9 +113,17 @@ if SERVER then
                 end
             end
         elseif message == 'flung' then
-            for _, characters in pairs(Character.CharacterList) do
-                if characters.Name == target then
-                    characters.CharacterHealth.ApplyAffliction(characters.AnimController.GetLimb(LimbType.Torso), stunPrefab.Instantiate(50))
+            for _, targets in pairs(Character.CharacterList) do
+                if targets.Name == target then
+                    for _, users in pairs(Character.CharacterList) do
+                        if users.Name == user then
+                            local userposition = users.WorldPosition
+                            local targetposition = targets.WorldPosition
+                            local direction = Vector2.Normalize(userposition - targetposition)
+                            targets.CharacterHealth.ApplyAffliction(targets.AnimController.GetLimb(LimbType.Torso), stunPrefab.Instantiate(5))
+                            targets.AnimController.MainLimb.body.ApplyForce(-direction * 20000)
+                        end
+                    end
                 end
             end
         end
