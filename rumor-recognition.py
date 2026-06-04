@@ -104,6 +104,10 @@ def transcribe_worker():
                         print("...that you felt asleep")
                         rumortype = 'asleep'
                         followup_mode = False
+                    if "mad" in text or "med" in text or "went" in text:
+                        print("...that you went mad")
+                        rumortype = 'mad'
+                        followup_mode = False
                     last_command_time = time.time()
 
                 if not followup_mode and (

@@ -1,0 +1,16 @@
+<Afflictions>
+    <Affliction
+        name="enchanted"
+        identifier="rumorenchant"
+        description="I heard a rumor..."
+        type="slow" 
+        limbspecific="false" 
+        indicatorlimb="Torso" 
+        activationthreshold="1.0" 
+        showiconthreshold="1" 
+        showinhealthscannerthreshold="1" 
+        maxstrength="10"
+        causespeechimpediment="true">
+        <Effect minstrength="0" maxstrength="10" minspeedmultiplier="0.001" maxspeedmultiplier="0.001" strengthchange="1"> </Effect>
+    </Affliction>
+</Afflictions>
