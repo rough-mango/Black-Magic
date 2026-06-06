@@ -5,12 +5,29 @@
         description="I heard a rumor..."
         type="slow" 
         limbspecific="false" 
-        indicatorlimb="Torso" 
+        indicatorlimb="Head" 
         activationthreshold="1.0" 
         showiconthreshold="1" 
         showinhealthscannerthreshold="1" 
-        maxstrength="10"
+        maxstrength="8"
         causespeechimpediment="true">
-        <Effect minstrength="0" maxstrength="10" minspeedmultiplier="0.001" maxspeedmultiplier="0.001" strengthchange="1"> </Effect>
+        <icon texture="%ModDir%/Afflictions.png" sourcerect="0,0,128,128" origin="0,0"/> <!-- I stole this from Real Sonar -->
+        <Effect minstrength="7" maxstrength="8" minspeedmultiplier="0.001" maxspeedmultiplier="0.001" strengthchange="-1">
+            <StatusEffect target="Character" targetlimbs="Head">
+                <ParticleEmitter particle="psychosisfx" scalemultiplier="0.7,0.7" anglemax="360" emitinterval="1.1" particleamount="1" particlespersecond="1"/>
+                <Affliction identifier="electricshock" strength="80" /> 
+                <Sound file="%ModDir%/bestwhisper.ogg" loop="false" volume="0.7" dontmuffle="false" />
+            </StatusEffect>
+        </Effect>
+        <Effect minstrength="2" maxstrength="6" minspeedmultiplier="0.001" maxspeedmultiplier="0.001" strengthchange="-1">
+            <StatusEffect target="Character" targetlimbs="Head">
+                <ParticleEmitter particle="psychosisfx" scalemultiplier="0.7,0.7" anglemax="360" emitinterval="1.1" particleamount="1" particlespersecond="1"/>
+            </StatusEffect>
+        </Effect>
+        <Effect minstrength="0" maxstrength="1" minspeedmultiplier="0.001" maxspeedmultiplier="0.001" strengthchange="-1">
+            <StatusEffect target="Character">
+                <ReduceAffliction type="stun" strength="999"/> 
+            </StatusEffect>
+        </Effect>
     </Affliction>
 </Afflictions>

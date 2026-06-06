@@ -58,6 +58,11 @@ if CLIENT then
             message.WriteString("asleep")
             Networking.Send(message)
             rumoractive = false
+        elseif string.find(content, "mad") and rumoractive == true then
+            local message = Networking.Start("rumoractive")
+            message.WriteString("mad")
+            Networking.Send(message)
+            rumoractive = false
         end
     end)
 
@@ -65,13 +70,18 @@ end
 
 if SERVER then
 
+    local rumorPrefab = AfflictionPrefab.Prefabs["rumorenchant"]
     local stunPrefab = AfflictionPrefab.Prefabs["stun"]
     local shockPrefab = AfflictionPrefab.Prefabs["electricshock"]
     local burningPrefab = AfflictionPrefab.Prefabs["burning"]
     local nauseaPrefab = AfflictionPrefab.Prefabs["nausea"]
+    local sickeningPrefab = AfflictionPrefab.Prefabs["LCnauseating"]
+    local confusionPrefab = AfflictionPrefab.Prefabs["LCinvertcontrols"]
+    local psychosislist = {"psychosis", "LCdistortionworst", "LCBloodWritingActive", "LCdarkvision", "LCblotches", "LCUnsteadyhands", "LCZoophobia", "LCBloodWriting", "LCmemorylossheavy", "LCfeebled", "LCLightSwitch", "LCmomentaryblackouts", "LCImaginaryItems"}
 
     local target = ''
     local user = ''
+    
     Networking.Receive("rumorer", function(message, client)
         user = message.ReadString()
     end)
@@ -80,7 +90,7 @@ if SERVER then
         target = message.ReadString()
         for _, characters in pairs(Character.CharacterList) do
             if characters.Name == target then
-                characters.CharacterHealth.ApplyAffliction(characters.AnimController.GetLimb(LimbType.Torso), shockPrefab.Instantiate(70))
+                characters.CharacterHealth.ApplyAffliction(characters.AnimController.GetLimb(LimbType.Head), rumorPrefab.Instantiate(8))
             end
         end
     end)
@@ -104,6 +114,7 @@ if SERVER then
             for _, characters in pairs(Character.CharacterList) do
                 if characters.Name == target then
                     characters.CharacterHealth.ApplyAffliction(characters.AnimController.GetLimb(LimbType.Head), nauseaPrefab.Instantiate(100))
+                    characters.CharacterHealth.ApplyAffliction(characters.AnimController.GetLimb(LimbType.Head), sickeningPrefab.Instantiate(50))
                 end
             end
         elseif message == 'asleep' then
@@ -123,6 +134,14 @@ if SERVER then
                             targets.CharacterHealth.ApplyAffliction(targets.AnimController.GetLimb(LimbType.Torso), stunPrefab.Instantiate(5))
                             targets.AnimController.MainLimb.body.ApplyForce(-direction * 20000)
                         end
+                    end
+                end
+            end
+        elseif message == 'mad' then
+            for _, characters in pairs(Character.CharacterList) do
+                if characters.Name == target then
+                    for index, item in ipairs(psychosislist) do
+                        characters.CharacterHealth.ApplyAffliction(characters.AnimController.GetLimb(LimbType.Head), AfflictionPrefab.Prefabs[item].Instantiate(100))
                     end
                 end
             end
