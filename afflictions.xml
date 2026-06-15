@@ -1,6 +1,6 @@
 <Afflictions>
     <Affliction
-        name="enchanted"
+        name="Enchanted"
         identifier="rumorenchant"
         description="I heard a rumor..."
         type="slow" 
@@ -12,22 +12,121 @@
         maxstrength="8"
         causespeechimpediment="true">
         <icon texture="%ModDir%/Afflictions.png" sourcerect="0,0,128,128" origin="0,0"/> <!-- I stole this from Real Sonar -->
-        <Effect minstrength="7" maxstrength="8" minspeedmultiplier="0.001" maxspeedmultiplier="0.001" strengthchange="-1">
+        <Effect minstrength="7" maxstrength="8" minspeedmultiplier="0.000001" maxspeedmultiplier="0.000001" strengthchange="-1">
             <StatusEffect target="Character" targetlimbs="Head">
                 <ParticleEmitter particle="psychosisfx" scalemultiplier="0.7,0.7" anglemax="360" emitinterval="1.1" particleamount="1" particlespersecond="1"/>
                 <Affliction identifier="electricshock" strength="80" /> 
                 <Sound file="%ModDir%/bestwhisper.ogg" loop="false" volume="0.7" dontmuffle="false" />
             </StatusEffect>
         </Effect>
-        <Effect minstrength="2" maxstrength="6" minspeedmultiplier="0.001" maxspeedmultiplier="0.001" strengthchange="-1">
+        <Effect minstrength="2" maxstrength="6" minspeedmultiplier="0.000001" maxspeedmultiplier="0.000001" strengthchange="-1">
             <StatusEffect target="Character" targetlimbs="Head">
                 <ParticleEmitter particle="psychosisfx" scalemultiplier="0.7,0.7" anglemax="360" emitinterval="1.1" particleamount="1" particlespersecond="1"/>
             </StatusEffect>
         </Effect>
-        <Effect minstrength="0" maxstrength="1" minspeedmultiplier="0.001" maxspeedmultiplier="0.001" strengthchange="-1">
+        <Effect minstrength="0" maxstrength="1" minspeedmultiplier="0.000001" maxspeedmultiplier="0.000001" strengthchange="-1">
             <StatusEffect target="Character">
-                <ReduceAffliction type="stun" strength="999"/> 
+                <ReduceAffliction identifier="electricshock" strength="999"/> 
             </StatusEffect>
+        </Effect>
+    </Affliction>
+
+    <Affliction
+        name="Exhausted Voice"
+        identifier="rumorcooldown"
+        description="Your throat is sore..."
+        type="slow" 
+        limbspecific="false" 
+        indicatorlimb="Head" 
+        activationthreshold="1.0" 
+        showiconthreshold="1" 
+        showinhealthscannerthreshold="1" 
+        maxstrength="30">
+        <icon texture="%ModDir%/Afflictions.png" sourcerect="768,0,128,128" origin="0,0"/> <!-- I stole this from Real Sonar -->
+        <Effect minstrength="0" maxstrength="30" strengthchange="-1">
+        </Effect>
+    </Affliction>
+
+    <Affliction
+        name="LEFT"
+        identifier="leftcast"
+        description="magic time"
+        type="slow" 
+        limbspecific="false" 
+        indicatorlimb="Head" 
+        activationthreshold="0" 
+        showiconthreshold="0.05" 
+        showinhealthscannerthreshold="0.05" 
+        maxstrength="10">
+        <icon texture="%ModDir%/Afflictions.png" sourcerect="768,0,128,128" origin="0,0"/> <!-- I stole this from Real Sonar -->
+        <Effect minstrength="0" maxstrength="10" strengthchange="-1">
+        </Effect>
+    </Affliction>
+
+    <Affliction
+        name="RIGHT"
+        identifier="rightcast"
+        description="magic time"
+        type="slow" 
+        limbspecific="false" 
+        indicatorlimb="Head" 
+        activationthreshold="0" 
+        showiconthreshold="0.05" 
+        showinhealthscannerthreshold="0.05" 
+        maxstrength="10">
+        <icon texture="%ModDir%/Afflictions.png" sourcerect="768,0,128,128" origin="0,0"/> <!-- I stole this from Real Sonar -->
+        <Effect minstrength="0" maxstrength="10" strengthchange="-1">
+        </Effect>
+    </Affliction>
+
+    <Affliction
+        name="UP"
+        identifier="upcast"
+        description="magic time"
+        type="slow" 
+        limbspecific="false" 
+        indicatorlimb="Head" 
+        activationthreshold="0" 
+        showiconthreshold="0.05" 
+        showinhealthscannerthreshold="0.05" 
+        maxstrength="10">
+        <icon texture="%ModDir%/Afflictions.png" sourcerect="768,0,128,128" origin="0,0"/> <!-- I stole this from Real Sonar -->
+        <Effect minstrength="0" maxstrength="10" strengthchange="-1">
+        </Effect>
+    </Affliction>
+
+    <Affliction
+        name="DOWN"
+        identifier="downcast"
+        description="magic time"
+        type="slow" 
+        limbspecific="false" 
+        indicatorlimb="Head" 
+        activationthreshold="0" 
+        showiconthreshold="0.05" 
+        showinhealthscannerthreshold="0.05" 
+        maxstrength="10">
+        <icon texture="%ModDir%/Afflictions.png" sourcerect="768,0,128,128" origin="0,0"/> <!-- I stole this from Real Sonar -->
+        <Effect minstrength="0" maxstrength="10" strengthchange="-1">
+        </Effect>
+    </Affliction>
+
+    <Affliction
+        name="CASTINGSOUND"
+        identifier="castingsound"
+        description="magic time"
+        type="slow" 
+        limbspecific="false" 
+        indicatorlimb="Head" 
+        activationthreshold="0" 
+        showiconthreshold="0.05" 
+        showinhealthscannerthreshold="0.05" 
+        maxstrength="1">
+        <icon texture="%ModDir%/Afflictions.png" sourcerect="768,0,128,128" origin="0,0"/> <!-- I stole this from Real Sonar -->
+        <Effect minstrength="0" maxstrength="1" strengthchange="-1">
+          <StatusEffect target="Character" targetlimbs="Head">
+            <Sound file="%ModDir%/castingsound.ogg" loop="true" volume="3" dontmuffle="false" />
+          </StatusEffect>
         </Effect>
     </Affliction>
 </Afflictions>

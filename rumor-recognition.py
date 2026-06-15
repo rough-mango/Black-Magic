@@ -8,7 +8,7 @@ from faster_whisper import WhisperModel
 import time
 import threading
 
-FOLLOWUP_TIMEOUT = 8
+FOLLOWUP_TIMEOUT = 6
 
 followup_mode = False
 last_command_time = 0
@@ -100,7 +100,7 @@ def transcribe_worker():
                         print("...that you were flung away")
                         rumortype = 'flung'
                         followup_mode = False
-                    if "asleep" in text:
+                    if "asleep" in text or "sleep" in text:
                         print("...that you felt asleep")
                         rumortype = 'asleep'
                         followup_mode = False
@@ -108,7 +108,6 @@ def transcribe_worker():
                         print("...that you went mad")
                         rumortype = 'mad'
                         followup_mode = False
-                    last_command_time = time.time()
 
                 if not followup_mode and (
                     "rumour" in text or "rumor" in text

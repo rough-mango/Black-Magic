@@ -1,0 +1,8 @@
+<Items>
+  <Item name="Magic Tome" identifier="magictome" category="Misc" hideinmenus="true" Tags="smallitem" cargocontaineridentifier="metalcrate" scale="0.5" impactsoundtag="impact_soft">
+    <InventoryIcon texture="%ModDir%/FactionItems.png" sourcerect="59,110,51,65" origin="0.5,0.5"/>
+    <Sprite texture="%ModDir%/FactionItems.png" sourcerect="114,165,41,51" depth="0.8" origin="0.5,0.5"/>
+    <Body width="40" height="50" density="8" />
+    <Holdable slots="LeftHand,Any" controlpose="false" aimpos="40,0" holdangle="30" handle1="-10,0" msg="ItemMsgPickUpSelect"/>
+  </Item>
+</Items>
