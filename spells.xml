@@ -51,10 +51,12 @@
       <StatusEffect type="OnUse" target="This" firedamage="40.0" fireprobability="0.35" setvalue="true">
         <RequiredItem items="incendiumfueltank" type="Contained" />
       </StatusEffect>
-      <StatusEffect type="OnUse" targettype="This" Condition="-10.0" />
+      <StatusEffect type="OnUse" targettype="This" Condition="-30.0" />
+
       <StatusEffect type="OnBroken" target="This">
         <Remove />
       </StatusEffect>
+
       <!-- consume oxygen from the hull -->
       <StatusEffect type="OnUse" target="Hull" Oxygen="-10000"/>
       <!-- Self-damage on fail -->
@@ -62,6 +64,78 @@
         <sprite texture="Content/Items/Electricity/lightsprite.png" origin="0.5,0.5" />
       </LightComponent>
     </RepairTool>
+    <aitarget sightrange="5000" soundrange="500" fadeouttime="5" />
+  </Item>
+
+<Item name="Sagitta" identifier="sagitta" category="Weapon" cargocontaineridentifier="metalcrate" tags="mediumitem,weapon,gunsmith,provocativetohumanai,mountableweapon" Scale="0.5" nonplayerteaminteractable="True" >
+    <Sprite texture="Content/Items/Weapons/weapons_new.png" sourcerect="0,203,181,39" depth="0.55" origin="999,999" />
+    <Body width="180" height="30" density="25" />
+    <Holdable slots="RightHand" controlpose="true" holdpos="35,-10" aimpos="45,-10" handle2="30,10" holdangle="-40" msg="ItemMsgPickUpSelect" >
+      <StatusEffect type="OnUse" target="This" aimpos="60,0" handle2="0,0" Condition="-400.0"/>
+      <StatusEffect type="OnBroken" target="This">
+        <Remove />
+      </StatusEffect>
+    </Holdable>
+    <RangedWeapon reload="0.1" launchimpulse="100.0" barrelpos="85,14" spread="0" unskilledspread="0" combatPriority="60" drawhudwhenequipped="true" crosshairscale="0.2">
+      <Crosshair texture="Content/Items/Weapons/Crosshairs.png" sourcerect="0,256,256,256" />
+      <CrosshairPointer texture="Content/Items/Weapons/Crosshairs.png" sourcerect="256,256,256,256" />
+      <RequiredItems items="harpoonammo" type="Contained" msg="ItemMsgSpearRequired" />
+      <RequiredSkill identifier="weapons" level="30" />
+    </RangedWeapon>
+    <ItemContainer itempos="35,40" iteminterval="0,-12" hideitems="false" capacity="1" maxstacksize="3" containedstateindicatorslot="0" containedstateindicatorstyle="spear" containedspritedepths="0.551,0.552,0.553,0.554,0.555,0.556">
+      <Containable items="harpoonammo" />
+      <SlotIcon slotindex="0" texture="Content/UI/StatusMonitorUI.png" sourcerect="0,448,64,64" origin="0.5,0.5" />
+      <SlotIcon slotindex="1" texture="Content/UI/StatusMonitorUI.png" sourcerect="320,448,64,64" origin="0.5,0.5" />   
+    </ItemContainer>
+    <aitarget sightrange="0" soundrange="500" fadeouttime="2" />
+    <Quality>
+      <QualityStat stattype="FirepowerMultiplier" value="0.1" />
+    </Quality>
+    <Upgrade gameversion="0.10.0.0" scale="0.5" />
+    <SkillRequirementHint identifier="weapons" level="30" />
+  </Item>
+
+<Item name="Sagitta Spear" identifier="sagittaspear" category="Weapon" maxstacksize="32" maxstacksizecharacterinventory="6" interactthroughwalls="true" cargocontaineridentifier="metalcrate" tags="mediumitem,harpoonammo,handheldammo" Scale="0.5" nonplayerteaminteractable="True" >
+    <InventoryIcon texture="Content/Items/InventoryIconAtlas.png" sourcerect="320,968,55,55" origin="0.5,0.5" />
+    <Sprite texture="%ModDir%/weapons_new.png" sourcerect="85,368,168,11" depth="0.55" origin="0.5,0.5" />
+    <Body width="160" height="10" density="30" />
+    <Pickable slots="Any" msg="ItemMsgPickUpSelect" />
+    <Projectile characterusable="false" launchimpulse="5" sticktocharacters="true" sticktoitems="true" sticktostructures="true" sticktodeflective="true" sticktodoors="true" sticktolighttargets="true">
+      <Attack structuredamage="15" itemdamage="15" targetforce="20" severlimbsprobability="0.1">
+        <Affliction identifier="lacerations" strength="25" />
+        <Affliction identifier="bleeding" strength="25" />
+        <Affliction identifier="stun" strength="0.5" />
+      </Attack>
+      <StatusEffect type="OnActive" target="UseTarget,This" checkconditionalalways="true" comparison="And" disabledeltatime="true">
+        <Conditional Snapped="false" />
+        <Conditional mass="lt 30" />
+        <Affliction identifier="drag" strength="1" />
+      </StatusEffect>
+      <StatusEffect type="OnNotContained" target="This" Condition="-10" />
+      <StatusEffect type="OnBroken" target="This">
+        <Remove />
+      </StatusEffect>
+      <StatusEffect type="OnPicked" target="This">
+        <Remove />
+      </StatusEffect>
+    </Projectile>
+    <Upgrade gameversion="0.10.0.0" scale="0.5" />
+  </Item>
+
+<Item name="Trickstus" identifier="trickstus" category="Equipment" Tags="smallitem,weapon,gun,mountableweapon" cargocontaineridentifier="metalcrate" Scale="0.5" nonplayerteaminteractable="True">
+    <Upgrade gameversion="0.10.0.0" scale="0.5" />
+    <Sprite texture="Content/Items/Tools/tools.png" sourcerect="154,22,158,77" depth="0.55" origin="999,999" />
+    <Body width="150" height="77" density="25" />
+    <RangedWeapon reload="1" />
+    <Holdable slots="RightHand" controlpose="true" aimpos="40,15" handle2="0,0" msg="ItemMsgPickUpSelect" >
+        <StatusEffect type="OnUse" target="This" aimpos="50,15"/>
+
+        <StatusEffect type="OnUse" target="This" delay="0.1" Interval="10">
+          <Sound file="%ModDir%/snap.ogg" loop="false" volume="3" dontmuffle="false" />
+          <ParticleEmitter particle="weldspark" particleamount="1" anglemin="0" anglemax="360" velocitymin="300" velocitymax="350" scalemin="0.5" scalemax="0.9" drawontop="true" colormultiplier="255,255,255,255" />
+          <Remove />
+        </StatusEffect>
+    </Holdable>
     <aitarget sightrange="5000" soundrange="500" fadeouttime="5" />
   </Item>
 
@@ -89,10 +163,10 @@
     <RangedWeapon reload="0.00001" />
     <Holdable slots="RightHand" controlpose="false" aimpos="40,0" handle2="0,0" msg="ItemMsgPickUpSelect" >
         <StatusEffect type="OnUse" target="This" >
-          <ParticleEmitter particle="psychosisfx" scalemultiplier="0.7,0.7" anglemax="360" emitinterval="1.1" particleamount="1" particlespersecond="1"/>
+          <ParticleEmitter particle="psychosisfx" scalemultiplier="0.1,0.1" anglemax="360" emitinterval="0.01" particleamount="20" particlespersecond="200"/>
         </StatusEffect>
 
-        <StatusEffect type="OnUse" target="Character" SpeedMultiplier="0.1" setvalue="true" >
+        <StatusEffect type="OnUse" target="Character" SpeedMultiplier="0" setvalue="true" >
         </StatusEffect>
 
         <StatusEffect type="Always" target="This,Character" aimpos="60,0" >
