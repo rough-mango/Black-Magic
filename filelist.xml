@@ -1,6 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <contentpackage name="Black Magic" corepackage="false" gameversion="1.11.5">
-    <Afflictions file="%ModDir%/afflictions.xml" />
-    <Item file="%ModDir%/spells.xml" />
-    <Item file="%ModDir%/items.xml" />
+
+    <Other file="%ModDir%/sprites/Afflictions.png" />
+    <Other file="%ModDir%/sprites/circle.jpg" />
+    <Other file="%ModDir%/sprites/FactionItems.png" />
+    <Other file="%ModDir%/sprites/weapons_new.png" />
+
+    <Afflictions file="%ModDir%/xml/afflictions.xml" />
+    <Item file="%ModDir%/xml/spells.xml" />
+    <Item file="%ModDir%/xml/items.xml" />
+    <Jobs file="%ModDir%/xml/magejob.xml" />
 </contentpackage>

@@ -11,12 +11,12 @@
         showinhealthscannerthreshold="1" 
         maxstrength="8"
         causespeechimpediment="true">
-        <icon texture="%ModDir%/Afflictions.png" sourcerect="0,0,128,128" origin="0,0"/> <!-- I stole this from Real Sonar -->
+        <icon texture="%ModDir%/sprites/Afflictions.png" sourcerect="768,0,128,128" origin="0,0"/> <!-- I stole this from Real Sonar -->
         <Effect minstrength="7" maxstrength="8" minspeedmultiplier="0.000001" maxspeedmultiplier="0.000001" strengthchange="-1">
             <StatusEffect target="Character" targetlimbs="Head">
                 <ParticleEmitter particle="psychosisfx" scalemultiplier="0.7,0.7" anglemax="360" emitinterval="1.1" particleamount="1" particlespersecond="1"/>
                 <Affliction identifier="electricshock" strength="80" /> 
-                <Sound file="%ModDir%/bestwhisper.ogg" loop="false" volume="0.7" dontmuffle="false" />
+                <Sound file="%ModDir%/sounds/bestwhisper.ogg" loop="false" volume="0.7" dontmuffle="false" />
             </StatusEffect>
         </Effect>
         <Effect minstrength="2" maxstrength="6" minspeedmultiplier="0.000001" maxspeedmultiplier="0.000001" strengthchange="-1">
@@ -42,7 +42,7 @@
         showiconthreshold="1" 
         showinhealthscannerthreshold="1" 
         maxstrength="30">
-        <icon texture="%ModDir%/Afflictions.png" sourcerect="768,0,128,128" origin="0,0"/> <!-- I stole this from Real Sonar -->
+        <icon texture="%ModDir%/sprites/Afflictions.png" sourcerect="768,0,128,128" origin="0,0"/> <!-- I stole this from Real Sonar -->
         <Effect minstrength="0" maxstrength="30" strengthchange="-1">
         </Effect>
     </Affliction>
@@ -58,7 +58,7 @@
         showiconthreshold="0.05" 
         showinhealthscannerthreshold="0.05" 
         maxstrength="10">
-        <icon texture="%ModDir%/Afflictions.png" sourcerect="768,0,128,128" origin="0,0"/> <!-- I stole this from Real Sonar -->
+        <icon texture="%ModDir%/sprites/Afflictions.png" sourcerect="768,0,128,128" origin="0,0"/> <!-- I stole this from Real Sonar -->
         <Effect minstrength="0" maxstrength="10" strengthchange="-1">
           <StatusEffect target="Character" targetlimbs="Head">
             <ParticleEmitter particle="smoke" particlespersecond="15" scalemin="1" scalemax="1.5" />
@@ -83,7 +83,7 @@
         showiconthreshold="0.05" 
         showinhealthscannerthreshold="0.05" 
         maxstrength="10">
-        <icon texture="%ModDir%/Afflictions.png" sourcerect="768,0,128,128" origin="0,0"/> <!-- I stole this from Real Sonar -->
+        <icon texture="%ModDir%/sprites/Afflictions.png" sourcerect="768,0,128,128" origin="0,0"/> <!-- I stole this from Real Sonar -->
         <Effect minstrength="0" maxstrength="10" strengthchange="-1">
         <StatusEffect target="Character" >
           <ReduceAffliction identifier="manashield" strength="999"/> 
@@ -102,7 +102,7 @@
         showiconthreshold="0.05" 
         showinhealthscannerthreshold="0.05" 
         maxstrength="10">
-        <icon texture="%ModDir%/Afflictions.png" sourcerect="768,0,128,128" origin="0,0"/> <!-- I stole this from Real Sonar -->
+        <icon texture="%ModDir%/sprites/Afflictions.png" sourcerect="768,0,128,128" origin="0,0"/> <!-- I stole this from Real Sonar -->
         <Effect minstrength="0" maxstrength="10" strengthchange="-1">
         <StatusEffect target="Character" >
           <ReduceAffliction identifier="manashield" strength="999"/> 
@@ -121,7 +121,7 @@
         showiconthreshold="0.05" 
         showinhealthscannerthreshold="0.05" 
         maxstrength="10">
-        <icon texture="%ModDir%/Afflictions.png" sourcerect="768,0,128,128" origin="0,0"/> <!-- I stole this from Real Sonar -->
+        <icon texture="%ModDir%/sprites/Afflictions.png" sourcerect="768,0,128,128" origin="0,0"/> <!-- I stole this from Real Sonar -->
         <Effect minstrength="0" maxstrength="10" strengthchange="-1">
         <StatusEffect target="Character" >
           <ReduceAffliction identifier="manashield" strength="999"/> 
@@ -140,10 +140,34 @@
         showiconthreshold="0.05" 
         showinhealthscannerthreshold="0.05" 
         maxstrength="10">
-        <icon texture="%ModDir%/Afflictions.png" sourcerect="768,0,128,128" origin="0,0"/> <!-- I stole this from Real Sonar -->
+        <icon texture="%ModDir%/sprites/Afflictions.png" sourcerect="768,0,128,128" origin="0,0"/> <!-- I stole this from Real Sonar -->
         <Effect minstrength="0" maxstrength="10" strengthchange="-1">
         <StatusEffect target="Character" >
           <ReduceAffliction identifier="manashield" strength="999"/> 
+        </StatusEffect >
+        </Effect>
+    </Affliction>
+
+    <Affliction
+        name="SANGUINE"
+        identifier="sanguine"
+        description="magic time"
+        type="slow" 
+        limbspecific="false" 
+        indicatorlimb="Head" 
+        activationthreshold="0" 
+        showiconthreshold="0.05" 
+        showinhealthscannerthreshold="0.05" 
+        maxstrength="10">
+        <icon texture="%ModDir%/sprites/Afflictions.png" sourcerect="768,0,128,128" origin="0,0"/> <!-- I stole this from Real Sonar -->
+        <Effect minstrength="2" maxstrength="3" >
+        <StatusEffect target="Character" >
+          <ReduceAffliction identifier="sanguine" strength="999"/> 
+        </StatusEffect >
+        </Effect>
+        <Effect minstrength="0" maxstrength="1" >
+        <StatusEffect target="Character" >
+          <Affliction identifier="bloodloss" strength="1.5"/> 
         </StatusEffect >
         </Effect>
     </Affliction>
@@ -159,13 +183,13 @@
         showiconthreshold="0.05" 
         showinhealthscannerthreshold="0.05" 
         maxstrength="3">
-        <icon texture="%ModDir%/Afflictions.png" sourcerect="768,0,128,128" origin="0,0"/> <!-- I stole this from Real Sonar -->
+        <icon texture="%ModDir%/sprites/Afflictions.png" sourcerect="768,0,128,128" origin="0,0"/> <!-- I stole this from Real Sonar -->
         <Effect minstrength="2" maxstrength="3">
           <StatusEffect target="Character" >
-            <ReduceAffliction identifier="manashield" strength="999"/> 
+            <ReduceAffliction identifier="manashield" strength="99999"/> 
           </StatusEffect >
         </Effect>
-        <Effect minstrength="0" maxstrength="1" MinResistance="99" MaxResistance="99" resistancefor="damage,stun,bleeding">
+        <Effect minstrength="0" maxstrength="1" MinResistance="99" MaxResistance="99" resistancefor="damage,stun,bleeding,burn">
           <StatusEffect target="Character" >
             <ParticleEmitter particle="psychosisfx" scalemultiplier="2.5,2.5" anglemax="360" emitinterval="0.5" particleamount="5" particlespersecond="5"/>
           </StatusEffect >
@@ -187,10 +211,10 @@
         showiconthreshold="0.05" 
         showinhealthscannerthreshold="0.05" 
         maxstrength="10">
-        <icon texture="%ModDir%/Afflictions.png" sourcerect="768,0,128,128" origin="0,0"/> <!-- I stole this from Real Sonar -->
+        <icon texture="%ModDir%/sprites/Afflictions.png" sourcerect="768,0,128,128" origin="0,0"/> <!-- I stole this from Real Sonar -->
         <Effect minstrength="9" maxstrength="10" strengthchange="-1">
           <StatusEffect target="Character" targetlimbs="Head" >
-            <Sound file="%ModDir%/tempobreak.ogg" loop="false" volume="1" dontmuffle="false" />
+            <Sound file="%ModDir%/sounds/tempobreak.ogg" loop="false" volume="1" dontmuffle="false" />
             <ParticleEmitter particle="bloodsplash" scalemultiplier="1,1" anglemax="360" emitinterval="0.5" particleamount="5" particlespersecond="20"/>
           </StatusEffect >
         </Effect>
@@ -209,7 +233,7 @@
         showiconthreshold="0.05" 
         showinhealthscannerthreshold="0.05" 
         maxstrength="5">
-        <icon texture="%ModDir%/Afflictions.png" sourcerect="768,0,128,128" origin="0,0"/> <!-- I stole this from Real Sonar -->
+        <icon texture="%ModDir%/sprites/Afflictions.png" sourcerect="768,0,128,128" origin="0,0"/> <!-- I stole this from Real Sonar -->
         <Effect minstrength="4" maxstrength="5" >
           <StatusEffect target="Character">
             <ReduceAffliction identifier="spellcasting" strength="999"/> 
@@ -217,7 +241,7 @@
         </Effect>
         <Effect minstrength="2" maxstrength="3" strengthchange="-1">
           <StatusEffect target="Character" targetlimbs="Head">
-            <Sound file="%ModDir%/castingsound.ogg" loop="true" volume="3" dontmuffle="false" />
+            <Sound file="%ModDir%/sounds/castingsound.ogg" loop="true" volume="3" dontmuffle="false" />
           </StatusEffect>
         </Effect>
         <Effect minstrength="0" maxstrength="1" >
