@@ -461,6 +461,50 @@
     </Holdable>
   </Item>
 
+<Item name="Crucio" identifier="cruciatus" category="Equipment" Tags="smallitem,weldingequipment,tool,mountableweapon" cargocontaineridentifier="metalcrate" description="" Scale="0.5" nonplayerteaminteractable="True" >
+    <InventoryIcon texture="Content/Items/InventoryIconAtlas.png" sourcerect="64,64,64,64" origin="0.5,0.5" />
+    <Sprite texture="Content/Items/Tools/tools.png" sourcerect="0,3,152,88" depth="0.55" origin="999,999" />
+    <Body width="150" height="60" density="25" />
+    <RangedWeapon reload="1" />
+    <Holdable slots="RightHand" controlpose="true" aimpos="60,0" msg="ItemMsgPickUpSelect" >
+      <StatusEffect type="OnUse" targettype="Character" SpeedMultiplier="0" setvalue="true" >
+        <ParticleEmitter particle="gravityshellfx" scalemultiplier="0.03,0.03" anglemax="360" emitinterval="0.1" particleamount="20" particlespersecond="50" colormultiplier="255,0,0,255" />
+      </StatusEffect>
+      <StatusEffect type="Always" target="This,Character" aimpos="45,15" delay="0.3" interval="2">
+        <Conditional siphonfinisher="gt 1" />
+        <Sound file="%ModDir%/sounds/snap.ogg" loop="false" volume="3" dontmuffle="false" />
+      </StatusEffect>
+      <StatusEffect type="Always" target="This,Character" aimpos="45,15" delay="0.7">
+        <Conditional siphonfinisher="gt 1" />
+        <Remove />
+      </StatusEffect>
+    </Holdable>
+  </Item>
+
+<Item name="Obcillo" identifier="obcillo" category="Equipment" Tags="smallitem,weldingequipment,tool,mountableweapon" cargocontaineridentifier="metalcrate" description="" Scale="0.5" nonplayerteaminteractable="True" >
+    <InventoryIcon texture="Content/Items/InventoryIconAtlas.png" sourcerect="64,64,64,64" origin="0.5,0.5" />
+    <Sprite texture="Content/Items/Tools/tools.png" sourcerect="0,3,152,88" depth="0.55" origin="999,999" />
+    <Body width="150" height="60" density="25" />
+    <RangedWeapon reload="1" />
+    <Holdable slots="RightHand" controlpose="true" aimpos="60,0" msg="ItemMsgPickUpSelect" >
+      <StatusEffect type="OnUse" targettype="This" SpeedMultiplier="0" setvalue="true" >
+        <ParticleEmitter particle="gravityshellfx" scalemultiplier="0.03,0.03" anglemax="360" emitinterval="0.1" particleamount="20" particlespersecond="50" colormultiplier="255,0,0,255" />
+      </StatusEffect>
+    </Holdable>
+  </Item>
+
+<Item name="Nocere" identifier="nocere" category="Equipment" Tags="smallitem,weldingequipment,tool,mountableweapon" cargocontaineridentifier="metalcrate" description="" Scale="0.5" nonplayerteaminteractable="True" >
+    <InventoryIcon texture="Content/Items/InventoryIconAtlas.png" sourcerect="64,64,64,64" origin="0.5,0.5" />
+    <Sprite texture="Content/Items/Tools/tools.png" sourcerect="0,3,152,88" depth="0.55" origin="999,999" />
+    <Body width="150" height="60" density="25" />
+    <RangedWeapon reload="1" />
+    <Holdable slots="RightHand" controlpose="true" aimpos="60,0" msg="ItemMsgPickUpSelect" >
+      <StatusEffect type="OnUse" targettype="This" SpeedMultiplier="0" setvalue="true" >
+        <ParticleEmitter particle="gravityshellfx" scalemultiplier="0.03,0.03" anglemax="360" emitinterval="0.1" particleamount="20" particlespersecond="50" colormultiplier="255,0,0,255" />
+      </StatusEffect>
+    </Holdable>
+  </Item>
+
 <Item name="Backfire" identifier="backfire_ignis" category="Equipment" Tags="smallitem,weapon,gun,mountableweapon" cargocontaineridentifier="metalcrate" Scale="0.5" nonplayerteaminteractable="True">
     <Upgrade gameversion="0.10.0.0" scale="0.5" />
     <Sprite texture="Content/Items/Tools/tools.png" sourcerect="154,22,158,77" depth="0.55" origin="999,999" />
