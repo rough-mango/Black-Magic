@@ -11,6 +11,11 @@ if CLIENT then
     local cursordistancetravelled = 0
     local cursorsimpos = nil
     local obcillo_victim_isdead = false
+    local index = 1
+    local observing = false
+    local observecharacter = ''
+    local observecharacterindex = 0
+    local tempobreak = false
 
     local frame = GUI.Frame(GUI.RectTransform(Vector2(1, 1)), nil)
     frame.CanBeFocused = false
@@ -39,8 +44,19 @@ if CLIENT then
     textBox.TextColor = Color((255), (0), (0))
     textBox.CanBeFocused = false
 
+    print(Game.GameScreen.Cam.GetPosition())
+
     Hook.Add("think", "getinput", function ()
         if Character.Controlled == nil then return end
+        observecharacter = Character.Controlled
+
+        for charcterindex, characters in pairs(Character.CharacterList) do
+            if characters.Name == Character.Controlled.Name then
+                observecharacterindex = charcterindex
+            end
+        end
+
+
         for affliction in Character.Controlled.CharacterHealth.GetAllAfflictions() do
             if affliction.Prefab.Identifier == 'mindfog' then
                 for _, characters in pairs(Character.CharacterList) do
@@ -89,6 +105,7 @@ if CLIENT then
                 message.WriteString("EQUIP")
                 Networking.Send(message)
                 tomeequip = true
+                index = observecharacterindex
                 menu.Visible = not menu.Visible
                 menu_tempo.Visible = not menu_tempo.Visible
                 Hook.Patch("Barotrauma.GameScreen", "AddToGUIUpdateList", function()
@@ -104,6 +121,7 @@ if CLIENT then
                     cooldown = false
                     uniquecast = false
                     obcillo_fling = false
+                    observing = false
                 else
                     return 
                 end
@@ -151,7 +169,7 @@ if CLIENT then
             elseif initiate_spell == true then
                 Timer.Wait(castspell, 100)
                 initiate_spell = false
-            elseif item2 == 'Backfire' or item2 == 'Ignis' or item2 == 'Sagitta' or item2 == 'Trickstus' or item2 == 'Restituo' or item2 == 'Memento' or item2 == 'Armis' or item2 == 'Telorum' or item2 == 'Percutiens' or item2 == 'Snarvindur' or item2 == 'Manus Dei' or item2 == 'Sanguine Restituo' or item2 == 'Crucio' or item2 == 'Obcillo' or item2 == 'Nocere' then
+            elseif item2 == 'Backfire' or item2 == 'Ignis' or item2 == 'Sagitta' or item2 == 'Trickstus' or item2 == 'Restituo' or item2 == 'Memento' or item2 == 'Armis' or item2 == 'Telorum' or item2 == 'Percutiens' or item2 == 'Snarvindur' or item2 == 'Manus Dei' or item2 == 'Sanguine Restituo' or item2 == 'Crucio' or item2 == 'Obcillo' or item2 == 'Nocere' or item2 == 'Divello' or item2 == 'Observe' then
                 cooldown = true
             end
 
@@ -319,6 +337,46 @@ if CLIENT then
                     Networking.Send(message)
                     uniquecast = false
                 end
+            elseif item2 == 'Divello' and PlayerInput.PrimaryMouseButtonHeld() and uniquecast == false then
+                local closestchar = ''
+                local closestdist = 2
+                for _, characters in pairs(Character.CharacterList) do
+                    if characters.Name ~= Character.Controlled.Name and characters.CanHearCharacter(Character.Controlled) and characters.IsDead == false then
+                        local targetcharaposX = characters.WorldPosition.X
+                        local targetcharaposY = characters.WorldPosition.Y
+                        local controlledcursorposX = Character.Controlled.CursorWorldPosition.X
+                        local controlledcursorposY = Character.Controlled.CursorWorldPosition.Y
+                        local distance = math.floor(math.sqrt((targetcharaposX - controlledcursorposX)^2 + (targetcharaposY - controlledcursorposY)^2)/100)
+                        if distance < closestdist then
+                            closestdist = distance
+                            closestchar = characters.Name
+                        end
+                    end
+                end
+                local finalmessage = 'Divello,' .. closestchar
+                local message = Networking.Start("spelleffect")
+                message.WriteString(finalmessage)
+                Networking.Send(message)
+                uniquecast = true
+            elseif item2 == 'Observe' and PlayerInput.PrimaryMouseButtonHeld() and uniquecast == false and observing == false and tempobreak == false then
+                local finalmessage = 'Observe,' .. Character.Controlled.Name .. ',START'
+                local message = Networking.Start("spelleffect")
+                message.WriteString(finalmessage)
+                Networking.Send(message)
+                uniquecast = true
+                observing = true
+            elseif item2 == 'Observe' and uniquecast == true then
+                if PlayerInput.PrimaryMouseButtonHeld() == false or PlayerInput.SecondaryMouseButtonHeld() == false then
+                    local finalmessage = 'Observe,' .. Character.Controlled.Name .. ',STOP'
+                    local message = Networking.Start("spelleffect")
+                    message.WriteString(finalmessage)
+                    Networking.Send(message)
+                    local message = Networking.Start("spellcast")
+                    message.WriteString("UNEQUIP")
+                    Networking.Send(message)
+                    uniquecast = false
+                    observing = false
+                end
             elseif item2 == 'Sanguine Restituo' and PlayerInput.PrimaryMouseButtonHeld() and uniquecast == false then
                 local finalmessage = 'Sanguine,START'
                 local message = Networking.Start("spelleffect")
@@ -450,10 +508,62 @@ if CLIENT then
 
     end)
 
+    Hook.Add("think", "observefunction", function () 
+        if PlayerInput.PrimaryMouseButtonHeld() and uniquecast == true and observing == true and tempobreak == false then
+            if PlayerInput.KeyHit(Keys.E) then
+                if #Character.CharacterList <= index then
+                    index = 1
+                    while Character.CharacterList[index].IsDead == true do
+                        index = index + 1
+                    end
+                else
+                    index = index + 1
+                    while Character.CharacterList[index].IsDead == true do
+                        index = index + 1
+                        if #Character.CharacterList < index then
+                            index = 1
+                        end
+                    end
+                end
+            elseif PlayerInput.KeyHit(Keys.Q) then
+                if index <= 1 then
+                    index = #Character.CharacterList
+                    while Character.CharacterList[index].IsDead == true do
+                        index = index - 1
+                    end
+                else
+                    index = index - 1
+                    while Character.CharacterList[index].IsDead == true do
+                        index = index - 1
+                        if index <= 1 then
+                            index = #Character.CharacterList
+                        end
+                    end
+                end
+            end
+
+            print(index .. '/' .. #Character.CharacterList)
+
+            local observetarget = Character.CharacterList[index].WorldPosition
+            Game.GameScreen.Cam.position = observetarget
+        elseif PlayerInput.PrimaryMouseButtonHeld() == false and uniquecast == true and observing == true or tempobreak == true then
+            uniquecast = false
+            tempobreak = false
+            local finalmessage = 'Observe,' .. observecharacter.Name .. ',STOP'
+            local message = Networking.Start("spelleffect")
+            message.WriteString(finalmessage)
+            Networking.Send(message)
+            local message = Networking.Start("spellcast")
+            message.WriteString("UNEQUIP")
+            Networking.Send(message)
+            index = observecharacterindex
+        end
+    end)
+
     Networking.Receive("tempobarupdater", function(message)
-        local cleanmessage = tonumber(message.ReadString())
-        progressbar.BarSize = cleanmessage
-        textBox.Text = tostring(math.floor(cleanmessage * 100)) .. "/100"
+        recievedtempo = tonumber(message.ReadString())
+        progressbar.BarSize = recievedtempo
+        textBox.Text = tostring(math.floor(recievedtempo * 100)) .. "/100"
 
         Hook.Patch("Barotrauma.GameScreen", "AddToGUIUpdateList", function()
             frame.AddToGUIUpdateList()
@@ -462,6 +572,15 @@ if CLIENT then
         Hook.Patch("Barotrauma.SubEditorScreen", "AddToGUIUpdateList", function()
             frame.AddToGUIUpdateList()
         end)
+    end)
+
+    Networking.Receive("tempobreakcheck", function(message)
+        local cleanmessage = message.ReadString()
+
+        if cleanmessage == "tempobreak" then
+            tempobreak = true
+        end
+        
     end)
 end
 
@@ -498,9 +617,17 @@ if SERVER then
     local siphonfinisherPrefab = AfflictionPrefab.Prefabs["siphonfinisher"]
     local siphonPrefab = AfflictionPrefab.Prefabs["siphon"]
     local obcilloPrefab = ItemPrefab.GetItemPrefab("obcillo")
+    local obcillocontrolPrefab = AfflictionPrefab.Prefabs["obcillocontrol"]
     local nocerePrefab = ItemPrefab.GetItemPrefab("nocere")
     local stranglePrefab = AfflictionPrefab.Prefabs["strangle"]
+    local divelloPrefab = ItemPrefab.GetItemPrefab("divello")
     
+    local divello_amputations = {
+        "divelloamputationla",
+        "divelloamputationra",
+        "divelloamputationll",
+        "divelloamputationrl",
+    }
 
     local cruciatus_injuries = {
         "ra_fracture",
@@ -515,6 +642,11 @@ if SERVER then
         "dislocation3",
         "dislocation4"
     }
+
+    local observePrefab = ItemPrefab.GetItemPrefab("observe")
+
+
+    observeOriginalPos = {}
 
     local startPrefab = ItemPrefab.GetItemPrefab("castinghand")
 
@@ -559,6 +691,9 @@ if SERVER then
         SESW = "Cruciatus",
         SWWSEN = "Obcillo",
         SSENEES = "Nocere",
+        SEESWSWWN = "Divello",
+
+        SSE = "Observe",
     }
 
     for key, value in pairs(spells) do
@@ -618,6 +753,9 @@ if SERVER then
 
     local nocere_victims = {}
     local nocere_ticks = 0
+
+    local observer = {}
+    local observe_ticks = 0
 
     local successfulcast = false
 
@@ -732,8 +870,16 @@ if SERVER then
                             Entity.Spawner.AddItemToSpawnQueue(obcilloPrefab, character.Inventory, nil, nil, function(item)
 
                             end)
+                        elseif value == 'Divello' then
+                            Entity.Spawner.AddItemToSpawnQueue(divelloPrefab, character.Inventory, nil, nil, function(item)
+
+                            end)
                         elseif value == 'Nocere' then
                             Entity.Spawner.AddItemToSpawnQueue(nocerePrefab, character.Inventory, nil, nil, function(item)
+
+                            end)
+                        elseif value == 'Observe' then
+                            Entity.Spawner.AddItemToSpawnQueue(observePrefab, character.Inventory, nil, nil, function(item)
 
                             end)
                         elseif value == 'Armis' then
@@ -890,6 +1036,41 @@ if SERVER then
         end
     end)
 
+    Hook.Add("think", "observetempo", function ()
+        observe_ticks = observe_ticks + 1
+        if observe_ticks < 20 then return end
+        observe_ticks = 0
+
+        for _, characters in pairs(Character.CharacterList) do
+            if characters.Inventory.GetItemInLimbSlot(InvSlotType.RightHand) ~= nil then
+                if characters.Inventory.GetItemInLimbSlot(InvSlotType.RightHand).Name == "Observe" then
+                    if characters.IsRemotelyControlled == false then
+                        tempo[characters.Name] = tempo[characters.Name] + 1
+                        if tempo[characters.Name] >= 100 then
+                            tempo[characters.Name] = 70
+                            characters.CharacterHealth.ApplyAffliction(characters.AnimController.GetLimb(LimbType.Head), manashieldPrefab.Instantiate(3))
+                            characters.CharacterHealth.ApplyAffliction(characters.AnimController.GetLimb(LimbType.Head), bleedingPrefab.Instantiate(85))
+                            characters.CharacterHealth.ApplyAffliction(characters.AnimController.GetLimb(LimbType.Head), internaldamagePrefab.Instantiate(20))
+                            characters.CharacterHealth.ApplyAffliction(characters.AnimController.GetLimb(LimbType.Head), neurotraumaPrefab.Instantiate(20))
+                            characters.CharacterHealth.ApplyAffliction(characters.AnimController.GetLimb(LimbType.Head), tempobreakPrefab.Instantiate(10))
+                            for _, client in pairs(Client.ClientList) do
+                                for steamid, observername in pairs(observer) do
+                                    if client.SteamID == steamid and observername == characters.Name then
+                                        client.SetClientCharacter(characters)
+                                        observer[client.SteamID] = nil
+                                        local message = Networking.Start("tempobreakcheck")
+                                        message.WriteString("tempobreak")
+                                        Networking.Send(message, client.Connection)
+                                    end
+                                end
+                            end
+                        end
+                    end
+                end
+            end
+        end
+    end)
+
     Hook.Add("think", "tempodecay", function ()
         tempoticks = tempoticks + 1
         if tempoticks < 20 then return end
@@ -910,6 +1091,14 @@ if SERVER then
         updateclientticks = 0
         for _, client in pairs(Client.ClientList) do
             for key, value in pairs(tempo) do
+                for steamid, observername in pairs(observer) do
+                    if steamid == client.SteamID then
+                        local message = Networking.Start("tempobarupdater")
+                        message.WriteString(tempo[key]/100)
+                        Networking.Send(message, client.Connection)
+                    end
+                end
+                if client.Character == nil then return end
                 if key == client.Character.Name and value >= 0 then
                     local message = Networking.Start("tempobarupdater")
                     message.WriteString(tempo[key]/100)
@@ -979,24 +1168,29 @@ if SERVER then
             print('ended the pain')
 
         elseif spell == 'Obcillo' and optional_cmd == "START" then
-            target.CharacterHealth.ApplyAffliction(target.AnimController.GetLimb(LimbType.Torso), stunPrefab.Instantiate(4))
+            target.CharacterHealth.ApplyAffliction(target.AnimController.GetLimb(LimbType.Torso), obcillocontrolPrefab.Instantiate(1))
             obcillo_victims[target.Name] = target.SimPosition
         elseif spell == 'Obcillo' and optional_cmd == "STOP" then
+            target.CharacterHealth.ApplyAffliction(target.AnimController.GetLimb(LimbType.Torso), obcillocontrolPrefab.Instantiate(3))
             obcillo_victims[target.Name] = nil
         elseif spell == 'Obcillo' and optional_cmd == "LEFT" then
             print('fling left')
+            target.CharacterHealth.ApplyAffliction(target.AnimController.GetLimb(LimbType.Torso), obcillocontrolPrefab.Instantiate(3))
             target.AnimController.MainLimb.body.ApplyForce(Vector2(-1,0) * 5000)
             obcillo_victims[target.Name] = nil
         elseif spell == 'Obcillo' and optional_cmd == "RIGHT" then
             print('fling left')
+            target.CharacterHealth.ApplyAffliction(target.AnimController.GetLimb(LimbType.Torso), obcillocontrolPrefab.Instantiate(3))
             target.AnimController.MainLimb.body.ApplyForce(Vector2(1,0) * 5000)
             obcillo_victims[target.Name] = nil
         elseif spell == 'Obcillo' and optional_cmd == "UP" then
             print('fling left')
+            target.CharacterHealth.ApplyAffliction(target.AnimController.GetLimb(LimbType.Torso), obcillocontrolPrefab.Instantiate(3))
             target.AnimController.MainLimb.body.ApplyForce(Vector2(0,1) * 5000)
             obcillo_victims[target.Name] = nil
         elseif spell == 'Obcillo' and optional_cmd == "DOWN" then
             print('fling left')
+            target.CharacterHealth.ApplyAffliction(target.AnimController.GetLimb(LimbType.Torso), obcillocontrolPrefab.Instantiate(3))
             target.AnimController.MainLimb.body.ApplyForce(Vector2(0,-1) * 5000)
             obcillo_victims[target.Name] = nil
 
@@ -1007,6 +1201,55 @@ if SERVER then
         elseif spell == 'Nocere' and optional_cmd == "STOP" then
             target.CharacterHealth.ApplyAffliction(target.AnimController.GetLimb(LimbType.Torso), stranglePrefab.Instantiate(3))
             nocere_victims[client.Character.Name] = nil
+        
+        elseif spell == 'Divello' then
+            local amputation_ra = false
+            local amputation_la = false
+            local amputation_rl = false
+            local amputation_ll = false
+            for affliction in target.CharacterHealth.GetAllAfflictions() do
+                if affliction.Prefab.Identifier == 'tra_amputation' then
+                    amputation_ra = true
+                elseif affliction.Prefab.Identifier == 'tla_amputation' then
+                    amputation_la = true
+                elseif affliction.Prefab.Identifier == 'trl_amputation' then
+                    amputation_rl = true
+                elseif affliction.Prefab.Identifier == 'tll_amputation' then
+                    amputation_ll = true
+                end
+            end
+            while true do 
+                local randomnumber = math.random(1, 4)
+
+                limbtoamputate = divello_amputations[randomnumber]
+
+                if limbtoamputate == "divelloamputationll" and amputation_ll == false then
+                    target.CharacterHealth.ApplyAffliction(target.AnimController.GetLimb(LimbType.LeftArm), AfflictionPrefab.Prefabs[tostring(limbtoamputate)].Instantiate(2.5))
+                    break
+                elseif limbtoamputate == "divelloamputationrl" and amputation_rl == false then
+                    target.CharacterHealth.ApplyAffliction(target.AnimController.GetLimb(LimbType.LeftArm), AfflictionPrefab.Prefabs[tostring(limbtoamputate)].Instantiate(2.5))
+                    break
+                elseif limbtoamputate == "divelloamputationla" and amputation_la == false then
+                    target.CharacterHealth.ApplyAffliction(target.AnimController.GetLimb(LimbType.LeftArm), AfflictionPrefab.Prefabs[tostring(limbtoamputate)].Instantiate(2.5))
+                    break
+                elseif limbtoamputate == "divelloamputationra" and amputation_ra == false then
+                    target.CharacterHealth.ApplyAffliction(target.AnimController.GetLimb(LimbType.LeftArm), AfflictionPrefab.Prefabs[tostring(limbtoamputate)].Instantiate(2.5))
+                    break
+                elseif amputation_ra == true and amputation_la == true and amputation_rl == true and amputation_ll == true then
+                    target.CharacterHealth.ApplyAffliction(target.AnimController.GetLimb(LimbType.LeftArm), AfflictionPrefab.Prefabs["gate_ta_h"].Instantiate(0.1))
+                    break
+                end
+            end
+        
+        elseif spell == 'Observe' and optional_cmd == "START" then
+            print('observe start')
+            client.SetClientCharacter(nil)
+            observer[client.SteamID] = target.Name
+
+        elseif spell == 'Observe' and optional_cmd == "STOP" then
+            print('observe stop')
+            client.SetClientCharacter(target)
+            observer[client.SteamID] = nil
 
         elseif spell == 'Sanguine' and target == 'START' then
             table.insert(sanguinecasters, client.Character.Name) 

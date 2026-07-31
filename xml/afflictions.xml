@@ -312,6 +312,31 @@
     </Affliction>
 
     <Affliction
+        name="OBCILLO"
+        identifier="obcillocontrol"
+        description="magic time"
+        type="slow" 
+        limbspecific="false" 
+        indicatorlimb="Torso" 
+        activationthreshold="0" 
+        showiconthreshold="0.05" 
+        showinhealthscannerthreshold="0.05" 
+        maxstrength="3">
+        <icon texture="%ModDir%/sprites/Afflictions.png" sourcerect="768,0,128,128" origin="0,0"/> <!-- I stole this from Real Sonar -->
+        <Effect minstrength="2" maxstrength="3" >
+          <StatusEffect target="Character" setvalue="true">
+            <Affliction identifier="obcillocontrol" strength="0"/> 
+          </StatusEffect >
+        </Effect>
+        <Effect minstrength="0" maxstrength="1" >
+          <StatusEffect target="Character" setvalue="true">
+            <Affliction identifier="stun" strength="5"/> 
+            <Sound file="%ModDir%/sounds/bloodbending-final.ogg" loop="true" volume="0.7" dontmuffle="false" />
+          </StatusEffect >
+        </Effect>
+    </Affliction>
+
+    <Affliction
         name="STRANGLE"
         identifier="strangle"
         description="magic time"
@@ -324,14 +349,21 @@
         maxstrength="3">
         <icon texture="%ModDir%/sprites/Afflictions.png" sourcerect="768,0,128,128" origin="0,0"/> <!-- I stole this from Real Sonar -->
         <Effect minstrength="2" maxstrength="3" >
-          <StatusEffect target="Character">
-            <ReduceAffliction identifier="strangle" strength="999"/> 
+          <StatusEffect target="Character" setvalue="true">
+            <Affliction identifier="strangle" strength="0"/> 
+            <Affliction identifier="oxygenlow" strength="60"/> 
+            <Affliction identifier="hypoxemia" strength="50"/> 
           </StatusEffect >
         </Effect>
         <Effect minstrength="0" maxstrength="1" >
-          <StatusEffect target="Character">
-            <Affliction identifier="oxygenlow" strength="50"/> 
+          <StatusEffect target="Character" targetlimbs="Head">
+            <Sound file="%ModDir%/sounds/choking.ogg" loop="true" volume="0.7" dontmuffle="false" />
+            <Affliction identifier="oxygenlow" strength="50"/>
+            <ParticleEmitter particle="gravityshellfx" scalemultiplier="0.03,0.03" anglemax="360" emitinterval="0.1" particleamount="20" particlespersecond="50" colormultiplier="255,0,0,255" /> 
           </StatusEffect >
+          <StatusEffect target="Character">
+            <Sound file="%ModDir%/sounds/bloodbending-final.ogg" loop="true" volume="0.7" dontmuffle="false" />
+          </StatusEffect>
           <StatusEffect target="Character">
             <Conditional oxygenlow="gt 180" />
             <Affliction identifier="cerebralhypoxia" strength="10"/> 
@@ -369,6 +401,144 @@
             <ReduceAffliction identifier="bloodloss" strength="1"/>
             <ReduceAffliction identifier="bleeding" strength="1"/>
             <ReduceAffliction identifier="chemwithdrawal" strength="1"/>
+          </StatusEffect>
+        </Effect>
+    </Affliction>
+
+    <Affliction
+        name="DIVELLO"
+        identifier="divelloamputationla"
+        description="magic time"
+        type="slow" 
+        limbspecific="false" 
+        indicatorlimb="Torso" 
+        activationthreshold="0" 
+        showiconthreshold="0.05" 
+        showinhealthscannerthreshold="0.05" 
+        maxstrength="5">
+        <icon texture="%ModDir%/sprites/Afflictions.png" sourcerect="768,0,128,128" origin="0,0"/> <!-- I stole this from Real Sonar -->
+        <Effect minstrength="4" maxstrength="5">
+          <StatusEffect target="Character" setvalue="true" targetlimbs="LeftArm">
+            <Affliction identifier="gate_ta_la" strength="0.5"/> 
+            <Affliction identifier="divelloamputationla" strength="0"/>
+            <Affliction identifier="lacerations" strength="200" />
+            <Affliction identifier="internaldamage" strength="200" />
+          </StatusEffect >
+        </Effect>
+        <Effect minstrength="0" maxstrength="3" strengthchange="5">
+          <StatusEffect target="Character" targetlimbs="LeftArm">
+            <Sound file="%ModDir%/sounds/divello-amputate.ogg" loop="false" volume="1.5" dontmuffle="false" />
+            <ParticleEmitter particle="gravityshellfx" scalemultiplier="0.03,0.03" anglemax="360" emitinterval="0.1" particleamount="20" particlespersecond="50" colormultiplier="255,0,0,255" /> 
+          </StatusEffect>
+        </Effect>
+    </Affliction>
+
+    <Affliction
+        name="DIVELLO"
+        identifier="divelloamputationra"
+        description="magic time"
+        type="slow" 
+        limbspecific="false" 
+        indicatorlimb="Torso" 
+        activationthreshold="0" 
+        showiconthreshold="0.05" 
+        showinhealthscannerthreshold="0.05" 
+        maxstrength="5">
+        <icon texture="%ModDir%/sprites/Afflictions.png" sourcerect="768,0,128,128" origin="0,0"/> <!-- I stole this from Real Sonar -->
+        <Effect minstrength="4" maxstrength="5">
+          <StatusEffect target="Character" setvalue="true" targetlimbs="RightArm">
+            <Affliction identifier="gate_ta_ra" strength="0.5"/> 
+            <Affliction identifier="divelloamputationra" strength="0"/> 
+            <Affliction identifier="lacerations" strength="200" />
+            <Affliction identifier="internaldamage" strength="200" />
+          </StatusEffect >
+        </Effect>
+        <Effect minstrength="0" maxstrength="3" strengthchange="5">
+          <StatusEffect target="Character" targetlimbs="RightArm">
+            <Sound file="%ModDir%/sounds/divello-amputate.ogg" loop="false" volume="1.5" dontmuffle="false" />
+            <ParticleEmitter particle="gravityshellfx" scalemultiplier="0.03,0.03" anglemax="360" emitinterval="0.1" particleamount="20" particlespersecond="50" colormultiplier="255,0,0,255" /> 
+          </StatusEffect>
+        </Effect>
+    </Affliction>
+
+    <Affliction
+        name="DIVELLO"
+        identifier="divelloamputationll"
+        description="magic time"
+        type="slow" 
+        limbspecific="false" 
+        indicatorlimb="Torso" 
+        activationthreshold="0" 
+        showiconthreshold="0.05" 
+        showinhealthscannerthreshold="0.05" 
+        maxstrength="5">
+        <icon texture="%ModDir%/sprites/Afflictions.png" sourcerect="768,0,128,128" origin="0,0"/> <!-- I stole this from Real Sonar -->
+        <Effect minstrength="4" maxstrength="5">
+          <StatusEffect target="Character" setvalue="true" targetlimbs="LeftLeg">
+            <Affliction identifier="gate_ta_ll" strength="0.5"/> 
+            <Affliction identifier="divelloamputationll" strength="0"/> 
+            <Affliction identifier="lacerations" strength="200" />
+            <Affliction identifier="internaldamage" strength="200" />
+          </StatusEffect >
+        </Effect>
+        <Effect minstrength="0" maxstrength="3" strengthchange="5">
+          <StatusEffect target="Character" targetlimbs="LeftLeg">
+            <Sound file="%ModDir%/sounds/divello-amputate.ogg" loop="false" volume="1.5" dontmuffle="false" />
+            <ParticleEmitter particle="gravityshellfx" scalemultiplier="0.03,0.03" anglemax="360" emitinterval="0.1" particleamount="20" particlespersecond="50" colormultiplier="255,0,0,255" /> 
+          </StatusEffect>
+        </Effect>
+    </Affliction>
+
+    <Affliction
+        name="DIVELLO"
+        identifier="divelloamputationrl"
+        description="magic time"
+        type="slow" 
+        limbspecific="false" 
+        indicatorlimb="Torso" 
+        activationthreshold="0" 
+        showiconthreshold="0.05" 
+        showinhealthscannerthreshold="0.05" 
+        maxstrength="5">
+        <icon texture="%ModDir%/sprites/Afflictions.png" sourcerect="768,0,128,128" origin="0,0"/> <!-- I stole this from Real Sonar -->
+        <Effect minstrength="4" maxstrength="5">
+          <StatusEffect target="Character" setvalue="true" targetlimbs="RightLeg">
+            <Affliction identifier="gate_ta_rl" strength="0.5"/> 
+            <Affliction identifier="divelloamputationrl" strength="0"/> 
+            <Affliction identifier="lacerations" strength="200" />
+            <Affliction identifier="internaldamage" strength="200" />
+          </StatusEffect >
+        </Effect>
+        <Effect minstrength="0" maxstrength="3" strengthchange="5">
+          <StatusEffect target="Character" targetlimbs="RightLeg">
+            <Sound file="%ModDir%/sounds/divello-amputate.ogg" loop="false" volume="1.5" dontmuffle="false" />
+            <ParticleEmitter particle="gravityshellfx" scalemultiplier="0.03,0.03" anglemax="360" emitinterval="0.1" particleamount="20" particlespersecond="50" colormultiplier="255,0,0,255" /> 
+          </StatusEffect>
+        </Effect>
+    </Affliction>
+
+    <Affliction
+        name="DIVELLO"
+        identifier="divelloamputationh"
+        description="magic time"
+        type="slow" 
+        limbspecific="false" 
+        indicatorlimb="Torso" 
+        activationthreshold="0" 
+        showiconthreshold="0.05" 
+        showinhealthscannerthreshold="0.05" 
+        maxstrength="10">
+        <icon texture="%ModDir%/sprites/Afflictions.png" sourcerect="768,0,128,128" origin="0,0"/> <!-- I stole this from Real Sonar -->
+        <Effect minstrength="4" maxstrength="5">
+          <StatusEffect target="Character" setvalue="true">
+            <Affliction identifier="divelloamputationh" strength="0"/> 
+            <Affliction identifier="gate_ta_h" strength="0.5"/> 
+          </StatusEffect >
+        </Effect>
+        <Effect minstrength="0" maxstrength="3" strengthchange="1">
+          <StatusEffect target="Character" targetlimbs="Head">
+            <Sound file="%ModDir%/sounds/divello-amputate.ogg" loop="false" volume="1.5" dontmuffle="false" />
+            <ParticleEmitter particle="gravityshellfx" scalemultiplier="0.05,0.05" anglemax="360" emitinterval="0.1" particleamount="20" particlespersecond="50" colormultiplier="255,0,0,255" /> 
           </StatusEffect>
         </Effect>
     </Affliction>

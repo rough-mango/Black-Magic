@@ -505,6 +505,39 @@
     </Holdable>
   </Item>
 
+<Item name="Divello" identifier="divello" category="Equipment" Tags="smallitem,weapon,gun,mountableweapon" cargocontaineridentifier="metalcrate" Scale="0.5" nonplayerteaminteractable="True">
+    <Upgrade gameversion="0.10.0.0" scale="0.5" />
+    <Sprite texture="Content/Items/Tools/tools.png" sourcerect="154,22,158,77" depth="0.55" origin="999,999" />
+    <Body width="150" height="77" density="25" />
+    <RangedWeapon reload="1" />
+    <Holdable slots="RightHand" controlpose="true" aimpos="25,-3" handle2="0,0" msg="ItemMsgPickUpSelect" >
+        <StatusEffect type="OnUse" target="This" aimpos="50,15" Interval="10" >
+          <Sound file="%ModDir%/sounds/divello-amputate.ogg" loop="false" volume="1.5" dontmuffle="false" />
+        </StatusEffect>
+
+        <StatusEffect type="OnUse" target="This" delay="0.5" Interval="10" aimpos="30,-30">
+          <Sound file="%ModDir%/sounds/divello-swipe.ogg" loop="false" volume="1.5" dontmuffle="false" />
+        </StatusEffect>
+
+        <StatusEffect type="OnUse" target="This" delay="0.9" >
+          <Remove />
+        </StatusEffect>
+    </Holdable>
+    <aitarget sightrange="5000" soundrange="500" fadeouttime="5" />
+  </Item>
+
+<Item name="Observe" identifier="observe" category="Equipment" Tags="smallitem,weapon,gun,mountableweapon" cargocontaineridentifier="metalcrate" Scale="0.5" nonplayerteaminteractable="True">
+    <Upgrade gameversion="0.10.0.0" scale="0.5" />
+    <Sprite texture="Content/Items/Tools/tools.png" sourcerect="154,22,158,77" depth="0.55" origin="999,999" />
+    <Body width="150" height="77" density="25" />
+    <RangedWeapon reload="1" />
+    <Holdable canbepicked="true" canBeCombined="false" removeOnCombined="false" slots="RightHand" handle1="-10,10" aimpos="35,23" holdangle="0" holdpos="30,-5" aimable="false" swingwhenaiming="false" swingamount="6,3" swingspeed="0.2" msg="ItemMsgPickUpSelect">
+      <StatusEffect type="OnUse" target="This" aimpos="35,10">
+      </StatusEffect>
+    </Holdable>
+    <aitarget sightrange="5000" soundrange="500" fadeouttime="5" />
+  </Item>
+
 <Item name="Backfire" identifier="backfire_ignis" category="Equipment" Tags="smallitem,weapon,gun,mountableweapon" cargocontaineridentifier="metalcrate" Scale="0.5" nonplayerteaminteractable="True">
     <Upgrade gameversion="0.10.0.0" scale="0.5" />
     <Sprite texture="Content/Items/Tools/tools.png" sourcerect="154,22,158,77" depth="0.55" origin="999,999" />
