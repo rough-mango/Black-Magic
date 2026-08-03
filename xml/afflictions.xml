@@ -544,6 +544,28 @@
     </Affliction>
 
     <Affliction
+        name="HYSTERICUS"
+        identifier="hystericusv1"
+        description="magic time"
+        type="slow" 
+        limbspecific="false" 
+        indicatorlimb="Head" 
+        activationthreshold="0" 
+        showiconthreshold="0.05" 
+        showinhealthscannerthreshold="0.05" 
+        maxstrength="6.05">
+        <icon texture="%ModDir%/sprites/Afflictions.png" sourcerect="768,0,128,128" origin="0,0"/> <!-- I stole this from Real Sonar -->
+        <Effect minstrength="0" maxstrength="6.05" strengthchange="-1">
+          <StatusEffect target="Character" targetlimbs="Head" SpeedMultiplier="0" setvalue="true">
+            <ParticleEmitter particle="gravityshellfx" scalemultiplier="0.05,0.05" anglemax="360" emitinterval="0.1" particleamount="20" particlespersecond="50" colormultiplier="0,0,255,255" /> 
+          </StatusEffect>
+          <StatusEffect type="OnDamaged" target="Character" >
+            <ReduceAffliction identifier="hystericusv1" strength="999"/> 
+          </StatusEffect>
+        </Effect>
+    </Affliction>
+
+    <Affliction
         name="SPELLCASTNG"
         identifier="spellcasting"
         description="magic time"

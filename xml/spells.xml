@@ -538,6 +538,52 @@
     <aitarget sightrange="5000" soundrange="500" fadeouttime="5" />
   </Item>
 
+<Item name="Hystericus" identifier="hystericus" category="Equipment" Tags="smallitem,weapon,gun,mountableweapon" cargocontaineridentifier="metalcrate" Scale="0.5" nonplayerteaminteractable="True">
+    <Upgrade gameversion="0.10.0.0" scale="0.5" />
+    <Sprite texture="Content/Items/Tools/tools.png" sourcerect="154,22,158,77" depth="0.55" origin="999,999" />
+    <Body width="150" height="77" density="25" />
+    <RangedWeapon reload="1" />
+    <Holdable slots="RightHand" controlpose="true" aimpos="40,15" handle2="0,0" msg="ItemMsgPickUpSelect" >
+        <StatusEffect type="OnUse" target="This" aimpos="50,15"/>
+
+        <StatusEffect type="OnUse" target="This" delay="0.1" Interval="10">
+          <Sound file="%ModDir%/sounds/snap.ogg" loop="false" volume="3" dontmuffle="false" />
+          <ParticleEmitter particle="weldspark" particleamount="1" anglemin="0" anglemax="360" velocitymin="300" velocitymax="350" scalemin="0.5" scalemax="0.9" drawontop="true" colormultiplier="255,255,255,255" />
+        </StatusEffect>
+
+        <StatusEffect type="OnUse" target="This" delay="0.4" Interval="10">
+          <Remove />
+        </StatusEffect>
+    </Holdable>
+    <aitarget sightrange="5000" soundrange="500" fadeouttime="5" />
+  </Item>
+
+<Item name="I DONT WANT TO DIE I DONT WANT TO DIE I DONT WANT TO DIE I DONT WANT TO DIE" identifier="hystericuslock1" description="" scale="0.5" nonplayerteaminteractable="True" hideinmenus="true">
+    <Upgrade gameversion="0.10.0.0" scale="0.5" />
+    <Sprite texture="Content/Items/Tools/tools.png" sourcerect="154,22,158,77" depth="0.55" origin="999,999" />
+    <Body width="150" height="77" density="25" />
+    <RangedWeapon reload="1" />
+    <Holdable canbepicked="true" canBeCombined="false" removeOnCombined="false" slots="RightHand" handle1="-10,10" aimpos="35,10" holdangle="0" holdpos="45,10" aimable="false" swingwhenaiming="false" swingamount="6,3" swingspeed="0.2" msg="ItemMsgPickUpSelect">
+      <StatusEffect type="Always" target="This" holdpos="24,16" interval="0.2" />
+      <StatusEffect type="Always" target="This" holdpos="28,12" interval="0.3" />
+      <StatusEffect type="Always" target="This" holdpos="30,18" interval="0.4" />
+      <StatusEffect type="Always" target="This" holdpos="22,10" interval="0.5" />
+    </Holdable>
+    <aitarget sightrange="5000" soundrange="500" fadeouttime="5" />
+  </Item>
+    
+<Item name="I DONT WANT TO DIE I DONT WANT TO DIE I DONT WANT TO DIE I DONT WANT TO DIE" identifier="hystericuslock2" description="" scale="0.5" nonplayerteaminteractable="True" hideinmenus="true">
+    <Upgrade gameversion="0.10.0.0" scale="0.5" />
+    <Sprite texture="Content/Items/Tools/tools.png" sourcerect="154,22,158,77" depth="0.55" origin="999,999" />
+    <Body width="150" height="77" density="25" />
+    <RangedWeapon reload="1" />
+    <Holdable canbepicked="true" canBeCombined="false" removeOnCombined="false" slots="LeftHand" handle1="-10,10" aimpos="31,10" holdangle="0" holdpos="31,10" aimable="false" swingwhenaiming="false" swingamount="6,3" swingspeed="0.2" msg="ItemMsgPickUpSelect">
+      <StatusEffect type="Always" target="This" holdpos="29,12" interval="0.2" />
+      <StatusEffect type="Always" target="This" holdpos="33,8" interval="0.3" />
+    </Holdable>
+    <aitarget sightrange="5000" soundrange="500" fadeouttime="5" />
+  </Item>
+
 <Item name="Backfire" identifier="backfire_ignis" category="Equipment" Tags="smallitem,weapon,gun,mountableweapon" cargocontaineridentifier="metalcrate" Scale="0.5" nonplayerteaminteractable="True">
     <Upgrade gameversion="0.10.0.0" scale="0.5" />
     <Sprite texture="Content/Items/Tools/tools.png" sourcerect="154,22,158,77" depth="0.55" origin="999,999" />
