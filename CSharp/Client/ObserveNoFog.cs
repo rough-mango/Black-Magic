@@ -4,9 +4,9 @@ using HarmonyLib;
 using Barotrauma;
 using Barotrauma.Items.Components;
 
-namespace UpdateObstructVisionMod
+namespace ObserveNoFog
 {
-    class UpdateObstructVisionPatch : IAssemblyPlugin
+    class ObserveNoFogPatch : IAssemblyPlugin
     {
         public Harmony harmony;
 
@@ -20,7 +20,7 @@ namespace UpdateObstructVisionMod
                     BindingFlags.Public | BindingFlags.Instance
                 ),
                 prefix: new HarmonyMethod(
-                    typeof(UpdateObstructVisionPatch).GetMethod(
+                    typeof(ObserveNoFogPatch).GetMethod(
                         "RenderLightMap",
                         BindingFlags.Public | BindingFlags.Static
                     )

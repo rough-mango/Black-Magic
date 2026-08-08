@@ -67,6 +67,12 @@ if CLIENT then
             end
         end
 
+        for _, characters in pairs(Character.CharacterList) do
+            if characters.SpeciesName == "illusion_chimera" and Character.Controlled.CharacterHealth.GetAfflictionStrength('slow', 'simulacrum', true) == 0 then
+                characters.InvisibleTimer = 1
+            end
+        end
+
         if Character.Controlled.Inventory.GetItemInLimbSlot(InvSlotType.LeftHand) == nil then 
             if tomeequip == true then
                 if Character.Controlled.Inventory.GetItemInLimbSlot(InvSlotType.RightHand) == nil then return end
@@ -169,7 +175,7 @@ if CLIENT then
             elseif initiate_spell == true then
                 Timer.Wait(castspell, 100)
                 initiate_spell = false
-            elseif item2 == 'Backfire' or item2 == 'Ignis' or item2 == 'Sagitta' or item2 == 'Trickstus' or item2 == 'Restituo' or item2 == 'Memento' or item2 == 'Armis' or item2 == 'Telorum' or item2 == 'Percutiens' or item2 == 'Snarvindur' or item2 == 'Manus Dei' or item2 == 'Sanguine Restituo' or item2 == 'Crucio' or item2 == 'Obcillo' or item2 == 'Nocere' or item2 == 'Divello' or item2 == 'Observe' or item2 == 'Hystericus' then
+            elseif item2 == 'Backfire' or item2 == 'Ignis' or item2 == 'Sagitta' or item2 == 'Trickstus' or item2 == 'Restituo' or item2 == 'Memento' or item2 == 'Armis' or item2 == 'Telorum' or item2 == 'Percutiens' or item2 == 'Snarvindur' or item2 == 'Manus Dei' or item2 == 'Sanguine Restituo' or item2 == 'Crucio' or item2 == 'Obcillo' or item2 == 'Nocere' or item2 == 'Divello' or item2 == 'Observe' or item2 == 'Hystericus' or item2 == 'Simulacrum' then
                 cooldown = true
             end
 
@@ -211,6 +217,27 @@ if CLIENT then
                     end
                 end
                 local finalmessage = 'Hystericus,' .. closestchar
+                local message = Networking.Start("spelleffect")
+                message.WriteString(finalmessage)
+                Networking.Send(message)
+                uniquecast = true
+            elseif item2 == 'Simulacrum' and PlayerInput.PrimaryMouseButtonHeld() and uniquecast == false then
+                local closestchar = ''
+                local closestdist = 2
+                for _, characters in pairs(Character.CharacterList) do
+                    if characters.Name ~= Character.Controlled.Name and characters.CanHearCharacter(Character.Controlled) and characters.IsDead == false then
+                        local targetcharaposX = characters.WorldPosition.X
+                        local targetcharaposY = characters.WorldPosition.Y
+                        local controlledcursorposX = Character.Controlled.CursorWorldPosition.X
+                        local controlledcursorposY = Character.Controlled.CursorWorldPosition.Y
+                        local distance = math.floor(math.sqrt((targetcharaposX - controlledcursorposX)^2 + (targetcharaposY - controlledcursorposY)^2)/100)
+                        if distance < closestdist then
+                            closestdist = distance
+                            closestchar = characters.Name
+                        end
+                    end
+                end
+                local finalmessage = 'Simulacrum,' .. closestchar
                 local message = Networking.Start("spelleffect")
                 message.WriteString(finalmessage)
                 Networking.Send(message)
@@ -669,7 +696,8 @@ if SERVER then
     local hystericusv1Prefab = AfflictionPrefab.Prefabs["hystericusv1"]
     local hystericuslock1Prefab = ItemPrefab.GetItemPrefab("hystericuslock1")
     local hystericuslock2Prefab = ItemPrefab.GetItemPrefab("hystericuslock2")
-
+    local simulacrumPrefab = ItemPrefab.GetItemPrefab("simulacrum")
+    local simulacrumafflictionPrefab = AfflictionPrefab.Prefabs["simulacrum"]
 
     observeOriginalPos = {}
 
@@ -720,6 +748,7 @@ if SERVER then
 
         SSE = "Observe",
         SWSEE = "Hystericus",
+        SESENES = "Simulacrum",
     }
 
     for key, value in pairs(spells) do
@@ -786,7 +815,15 @@ if SERVER then
     local hystericus_victims = {}
     local hystericus_ticks = 0
 
+    local simulacrum_victims = {}
+
     local successfulcast = false
+
+    Hook.Patch("Barotrauma.HumanAIController", "IsFriendly", {"Barotrauma.Character", "Barotrauma.Character", "System.Boolean", "System.Boolean"}, function(instance, ptable)
+        if ptable["other"].SpeciesName == "illusion_chimera" and ptable["me"].CharacterHealth.GetAfflictionStrength('slow', 'simulacrum', true) == 0 then
+            return true
+        end
+    end, Hook.HookMethodType.After)
 
     Networking.Receive("spellcast", function(message, client)
         newmagecast = true
@@ -913,6 +950,10 @@ if SERVER then
                             end)
                         elseif value == 'Hystericus' then
                             Entity.Spawner.AddItemToSpawnQueue(hystericusPrefab, character.Inventory, nil, nil, function(item)
+
+                            end)
+                        elseif value == 'Simulacrum' then
+                            Entity.Spawner.AddItemToSpawnQueue(simulacrumPrefab, character.Inventory, nil, nil, function(item)
 
                             end)
                         elseif value == 'Armis' then
@@ -1049,18 +1090,20 @@ if SERVER then
         shieldticks = 0
 
         for _, characters in pairs(Character.CharacterList) do
-            if characters.Inventory.GetItemInLimbSlot(InvSlotType.RightHand) ~= nil then
-                if characters.Inventory.GetItemInLimbSlot(InvSlotType.RightHand).Name == "Casting Hand" then
-                    for affliction in characters.CharacterHealth.GetAllAfflictions() do
-                        if affliction.Prefab.Identifier == 'manashield' and affliction.Strength == 1 then
-                            tempo[characters.Name] = tempo[characters.Name] + 4
-                            if tempo[characters.Name] >= 100 then
-                                tempo[characters.Name] = 70
-                                characters.CharacterHealth.ApplyAffliction(characters.AnimController.GetLimb(LimbType.Head), manashieldPrefab.Instantiate(3))
-                                characters.CharacterHealth.ApplyAffliction(characters.AnimController.GetLimb(LimbType.Head), bleedingPrefab.Instantiate(85))
-                                characters.CharacterHealth.ApplyAffliction(characters.AnimController.GetLimb(LimbType.Head), internaldamagePrefab.Instantiate(20))
-                                characters.CharacterHealth.ApplyAffliction(characters.AnimController.GetLimb(LimbType.Head), neurotraumaPrefab.Instantiate(20))
-                                characters.CharacterHealth.ApplyAffliction(characters.AnimController.GetLimb(LimbType.Head), tempobreakPrefab.Instantiate(10))
+            if characters.IsHumanoid == true then
+                if characters.Inventory.GetItemInLimbSlot(InvSlotType.RightHand) ~= nil then
+                    if characters.Inventory.GetItemInLimbSlot(InvSlotType.RightHand).Name == "Casting Hand" then
+                        for affliction in characters.CharacterHealth.GetAllAfflictions() do
+                            if affliction.Prefab.Identifier == 'manashield' and affliction.Strength == 1 then
+                                tempo[characters.Name] = tempo[characters.Name] + 4
+                                if tempo[characters.Name] >= 100 then
+                                    tempo[characters.Name] = 70
+                                    characters.CharacterHealth.ApplyAffliction(characters.AnimController.GetLimb(LimbType.Head), manashieldPrefab.Instantiate(3))
+                                    characters.CharacterHealth.ApplyAffliction(characters.AnimController.GetLimb(LimbType.Head), bleedingPrefab.Instantiate(85))
+                                    characters.CharacterHealth.ApplyAffliction(characters.AnimController.GetLimb(LimbType.Head), internaldamagePrefab.Instantiate(20))
+                                    characters.CharacterHealth.ApplyAffliction(characters.AnimController.GetLimb(LimbType.Head), neurotraumaPrefab.Instantiate(20))
+                                    characters.CharacterHealth.ApplyAffliction(characters.AnimController.GetLimb(LimbType.Head), tempobreakPrefab.Instantiate(10))
+                                end
                             end
                         end
                     end
@@ -1075,25 +1118,27 @@ if SERVER then
         observe_ticks = 0
 
         for _, characters in pairs(Character.CharacterList) do
-            if characters.Inventory.GetItemInLimbSlot(InvSlotType.RightHand) ~= nil then
-                if characters.Inventory.GetItemInLimbSlot(InvSlotType.RightHand).Name == "Observe" then
-                    if characters.IsRemotelyControlled == false then
-                        tempo[characters.Name] = tempo[characters.Name] + 1
-                        if tempo[characters.Name] >= 100 then
-                            tempo[characters.Name] = 70
-                            characters.CharacterHealth.ApplyAffliction(characters.AnimController.GetLimb(LimbType.Head), manashieldPrefab.Instantiate(3))
-                            characters.CharacterHealth.ApplyAffliction(characters.AnimController.GetLimb(LimbType.Head), bleedingPrefab.Instantiate(85))
-                            characters.CharacterHealth.ApplyAffliction(characters.AnimController.GetLimb(LimbType.Head), internaldamagePrefab.Instantiate(20))
-                            characters.CharacterHealth.ApplyAffliction(characters.AnimController.GetLimb(LimbType.Head), neurotraumaPrefab.Instantiate(20))
-                            characters.CharacterHealth.ApplyAffliction(characters.AnimController.GetLimb(LimbType.Head), tempobreakPrefab.Instantiate(10))
-                            for _, client in pairs(Client.ClientList) do
-                                for steamid, observername in pairs(observer) do
-                                    if client.SteamID == steamid and observername == characters.Name then
-                                        client.SetClientCharacter(characters)
-                                        observer[client.SteamID] = nil
-                                        local message = Networking.Start("tempobreakcheck")
-                                        message.WriteString("tempobreak")
-                                        Networking.Send(message, client.Connection)
+            if characters.IsHumanoid == true then
+                if characters.Inventory.GetItemInLimbSlot(InvSlotType.RightHand) ~= nil then
+                    if characters.Inventory.GetItemInLimbSlot(InvSlotType.RightHand).Name == "Observe" then
+                        if characters.IsRemotelyControlled == false then
+                            tempo[characters.Name] = tempo[characters.Name] + 1
+                            if tempo[characters.Name] >= 100 then
+                                tempo[characters.Name] = 70
+                                characters.CharacterHealth.ApplyAffliction(characters.AnimController.GetLimb(LimbType.Head), manashieldPrefab.Instantiate(3))
+                                characters.CharacterHealth.ApplyAffliction(characters.AnimController.GetLimb(LimbType.Head), bleedingPrefab.Instantiate(85))
+                                characters.CharacterHealth.ApplyAffliction(characters.AnimController.GetLimb(LimbType.Head), internaldamagePrefab.Instantiate(20))
+                                characters.CharacterHealth.ApplyAffliction(characters.AnimController.GetLimb(LimbType.Head), neurotraumaPrefab.Instantiate(20))
+                                characters.CharacterHealth.ApplyAffliction(characters.AnimController.GetLimb(LimbType.Head), tempobreakPrefab.Instantiate(10))
+                                for _, client in pairs(Client.ClientList) do
+                                    for steamid, observername in pairs(observer) do
+                                        if client.SteamID == steamid and observername == characters.Name then
+                                            client.SetClientCharacter(characters)
+                                            observer[client.SteamID] = nil
+                                            local message = Networking.Start("tempobreakcheck")
+                                            message.WriteString("tempobreak")
+                                            Networking.Send(message, client.Connection)
+                                        end
                                     end
                                 end
                             end
@@ -1284,8 +1329,13 @@ if SERVER then
             client.SetClientCharacter(target)
             observer[client.SteamID] = nil
         elseif spell == 'Hystericus' then
-            -- TODO: npc doesn't stop moving even though they should
+            -- TODO: per character cooldown so you cant spam it
             target.CharacterHealth.ApplyAffliction(target.AnimController.GetLimb(LimbType.Head), hystericusv1Prefab.Instantiate(6.05))
+        elseif spell == 'Simulacrum' then
+            local illusion = Character.Create("illusion_chimera", target.WorldPosition, "Robert", nil, 0, false, true)
+            illusion.AIController.SelectTarget(target.AiTarget, 1000.0)
+            target.CharacterHealth.ApplyAffliction(target.AnimController.GetLimb(LimbType.Head), simulacrumafflictionPrefab.Instantiate(20))
+            simulacrum_victims[illusion.ID] = target.ID
 
         elseif spell == 'Sanguine' and target == 'START' then
             table.insert(sanguinecasters, client.Character.Name) 
@@ -1425,6 +1475,16 @@ if SERVER then
         hystericus_ticks = 0
 
         for _, character in pairs(Character.CharacterList) do
+            if character.IsBot == true and character.AIController.objectiveManager ~= false then
+                if character.AIController.objectiveManager.CurrentObjective ~= nil then
+                    if character.AIController.objectiveManager.CurrentObjective.Identifier == 'combat' then
+                        if character.AIController.objectiveManager.CurrentObjective.Enemy.SpeciesName == 'illusion_chimera' then
+                            --character.AIController.objectiveManager.CurrentObjective.Abandon = true
+                            --print('abandoned')
+                        end
+                    end
+                end
+            end
             local affliction = character.CharacterHealth.GetAfflictionStrength('slow', 'hystericusv1', true)
             if affliction <= 6 and affliction ~= 0 then
                 character.Speak("PLEASE!", ChatMessageType.Default)
@@ -1443,68 +1503,98 @@ if SERVER then
 
                 if character.IsBot == true then
                     character.AIController.Enabled = false
-                    if character.Inventory.GetItemInLimbSlot(InvSlotType.RightHand) ~= nil then
-                        local righthand = character.Inventory.GetItemInLimbSlot(InvSlotType.RightHand)
-                        righthand.Drop()
-                    end
+                    if character.IsHumanoid == true then
+                        if character.Inventory.GetItemInLimbSlot(InvSlotType.RightHand) ~= nil then
+                            local righthand = character.Inventory.GetItemInLimbSlot(InvSlotType.RightHand)
+                            righthand.Drop()
+                        end
 
-                    if character.Inventory.GetItemInLimbSlot(InvSlotType.LeftHand) ~= nil then
-                        local lefthand = character.Inventory.GetItemInLimbSlot(InvSlotType.LeftHand)
-                        lefthand.Drop()
+                        if character.Inventory.GetItemInLimbSlot(InvSlotType.LeftHand) ~= nil then
+                            local lefthand = character.Inventory.GetItemInLimbSlot(InvSlotType.LeftHand)
+                            lefthand.Drop()
+                        end
                     end
                 end
 
-                if character.Inventory.GetItemInLimbSlot(InvSlotType.RightHand) ~= nil then
-                    local righthand = character.Inventory.GetItemInLimbSlot(InvSlotType.RightHand)
-                    if righthand.Prefab.Identifier ~= 'hystericuslock1' then
-                        righthand.Drop()
+                if character.IsHumanoid == true then
+                    if character.Inventory.GetItemInLimbSlot(InvSlotType.RightHand) ~= nil then
+                        local righthand = character.Inventory.GetItemInLimbSlot(InvSlotType.RightHand)
+                        if righthand.Prefab.Identifier ~= 'hystericuslock1' then
+                            righthand.Drop()
+                            Entity.Spawner.AddItemToSpawnQueue(hystericuslock1Prefab, character.Inventory, nil, nil, function(item)
+
+                            end)
+                        end
+                    else
                         Entity.Spawner.AddItemToSpawnQueue(hystericuslock1Prefab, character.Inventory, nil, nil, function(item)
 
                         end)
                     end
-                else
-                    Entity.Spawner.AddItemToSpawnQueue(hystericuslock1Prefab, character.Inventory, nil, nil, function(item)
+                    if character.Inventory.GetItemInLimbSlot(InvSlotType.LeftHand) ~= nil then
+                        local lefthand = character.Inventory.GetItemInLimbSlot(InvSlotType.LeftHand)
+                        if lefthand.Prefab.Identifier ~= 'hystericuslock2' then
+                            lefthand.Drop()
+                            Entity.Spawner.AddItemToSpawnQueue(hystericuslock2Prefab, character.Inventory, nil, nil, function(item)
 
-                    end)
-                end
-                if character.Inventory.GetItemInLimbSlot(InvSlotType.LeftHand) ~= nil then
-                    local lefthand = character.Inventory.GetItemInLimbSlot(InvSlotType.LeftHand)
-                    if lefthand.Prefab.Identifier ~= 'hystericuslock2' then
-                        lefthand.Drop()
+                            end)
+                        end
+                    else
                         Entity.Spawner.AddItemToSpawnQueue(hystericuslock2Prefab, character.Inventory, nil, nil, function(item)
 
                         end)
                     end
-                else
-                    Entity.Spawner.AddItemToSpawnQueue(hystericuslock2Prefab, character.Inventory, nil, nil, function(item)
-
-                    end)
                 end
             end
             if hysterical == false then
-                if character.Inventory.GetItemInLimbSlot(InvSlotType.RightHand) ~= nil then
-                    local righthand = character.Inventory.GetItemInLimbSlot(InvSlotType.RightHand)
-                    if righthand.Prefab.Identifier == 'hystericuslock1' then
-                        Entity.Spawner.AddEntityToRemoveQueue(righthand)
-                        righthand.Remove()
-                        if character.IsPlayer == false then
-                            character.AIController.Enabled = true
+                if character.IsHumanoid == true then
+                    if character.Inventory.GetItemInLimbSlot(InvSlotType.RightHand) ~= nil then
+                        local righthand = character.Inventory.GetItemInLimbSlot(InvSlotType.RightHand)
+                        if righthand.Prefab.Identifier == 'hystericuslock1' then
+                            Entity.Spawner.AddEntityToRemoveQueue(righthand)
+                            righthand.Remove()
+                            if character.IsPlayer == false then
+                                character.AIController.Enabled = true
+                            end
                         end
                     end
-                end
-                if character.Inventory.GetItemInLimbSlot(InvSlotType.LeftHand) ~= nil then
-                    local lefthand = character.Inventory.GetItemInLimbSlot(InvSlotType.LeftHand)
-                    if lefthand.Prefab.Identifier == 'hystericuslock2' then
-                        Entity.Spawner.AddEntityToRemoveQueue(lefthand)
-                        lefthand.Remove()
-                        if character.IsPlayer == false then
-                            character.AIController.Enabled = true
+                    if character.Inventory.GetItemInLimbSlot(InvSlotType.LeftHand) ~= nil then
+                        local lefthand = character.Inventory.GetItemInLimbSlot(InvSlotType.LeftHand)
+                        if lefthand.Prefab.Identifier == 'hystericuslock2' then
+                            Entity.Spawner.AddEntityToRemoveQueue(lefthand)
+                            lefthand.Remove()
+                            if character.IsPlayer == false then
+                                character.AIController.Enabled = true
+                            end
                         end
                     end
                 end
             end
         end
         
+    end)
+
+    Hook.Add("think", "simulacrumspell", function ()
+        for illusionID, targetID in pairs(simulacrum_victims) do
+            local illusion = ''
+            local target = ''
+            for _, character in pairs(Character.CharacterList) do
+                if illusionID == character.ID then
+                    illusion = character
+                elseif targetID == character.ID then
+                    target = character
+                end
+            end
+            if illusion ~= nil and target ~= nil then
+                if target.CharacterHealth.GetAfflictionStrength('slow', 'simulacrum', true) > 0 and target.IsDead == false then
+                    illusion.AIController.SelectTarget(target.AiTarget, 1000.0)
+                else
+                    illusion.Kill(CauseOfDeathType.Unknown)
+                    Entity.Spawner.AddEntityToRemoveQueue(illusion)
+                    illusion.Remove()
+                    simulacrum_victims[illusion.ID] = nil
+                end
+            end
+        end
     end)
 
     Networking.Receive("obcillocoords", function(message, client)

@@ -10,4 +10,6 @@
     <Item file="%ModDir%/xml/spells.xml" />
     <Item file="%ModDir%/xml/items.xml" />
     <Jobs file="%ModDir%/xml/magejob.xml" />
+
+    <Character file="%ModDir%/xml/illusion_chimera.xml" />
 </contentpackage>
