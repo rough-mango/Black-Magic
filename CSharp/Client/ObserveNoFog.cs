@@ -3,6 +3,8 @@ using System.Reflection;
 using HarmonyLib;
 using Barotrauma;
 using Barotrauma.Items.Components;
+using Microsoft.Xna.Framework;
+using System.Reflection.PortableExecutable;
 
 namespace ObserveNoFog
 {
@@ -32,13 +34,27 @@ namespace ObserveNoFog
         {
             if (Character.Controlled == null)
                 return;
-
+            
             Item rightHandItem = Character.Controlled.Inventory.GetItemInLimbSlot(InvSlotType.RightHand);
 
             if (rightHandItem != null && rightHandItem.Name == "Observe" && PlayerInput.PrimaryMouseButtonHeld() == true)
             {
                 Barotrauma.Lights.LightManager.ViewTarget = null;
             }
+
+            if (Character.Controlled.Name == "Dom Cobb")
+            {
+                __instance.AmbientLight = Color.White;
+                __instance.LightingEnabled = false;
+                __instance.LosEnabled = true;
+            }
+            else
+            {
+                __instance.LightingEnabled = true;
+                __instance.LosEnabled = true;
+            }
+
+
         }
 
         public void OnLoadCompleted() { }

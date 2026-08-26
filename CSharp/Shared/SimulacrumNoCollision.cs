@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
+using Microsoft.Xna.Framework;
 using HarmonyLib;
 using Barotrauma;
 using Barotrauma.Extensions;
@@ -48,7 +49,11 @@ namespace SimulacrumNoCollision
                 Character shooter = __instance?.User ?? __instance?.Attacker;
                 if (IsAlwaysIgnoredCreature(character))
                 {
-                    shooter.CharacterHealth.ReduceAfflictionOnAllLimbs("simulacrum", 0.1f);
+                    if (shooter.CharacterHealth.GetAfflictionStrength("slow", "simulacrum", true) > 0)
+                    {
+                        shooter.CharacterHealth.ReduceAfflictionOnAllLimbs("simulacrum", 0.07f);
+                    }
+
                     __result = true;
                 }
             }

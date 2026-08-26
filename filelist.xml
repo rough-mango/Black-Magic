@@ -1,15 +1,15 @@
-<?xml version="1.0" encoding="utf-8"?>
-<contentpackage name="Black Magic" corepackage="false" gameversion="1.11.5">
-
-    <Other file="%ModDir%/sprites/Afflictions.png" />
-    <Other file="%ModDir%/sprites/circle.jpg" />
-    <Other file="%ModDir%/sprites/FactionItems.png" />
-    <Other file="%ModDir%/sprites/weapons_new.png" />
-
-    <Afflictions file="%ModDir%/xml/afflictions.xml" />
-    <Item file="%ModDir%/xml/spells.xml" />
-    <Item file="%ModDir%/xml/items.xml" />
-    <Jobs file="%ModDir%/xml/magejob.xml" />
-
-    <Character file="%ModDir%/xml/illusion_chimera.xml" />
+﻿<?xml version="1.0" encoding="utf-8"?>
+<contentpackage name="Black Magic" modversion="1.0.13" corepackage="False" gameversion="1.13.4.0">
+  <Other file="%ModDir%/sprites/Afflictions.png" />
+  <Other file="%ModDir%/sprites/circle.jpg" />
+  <Other file="%ModDir%/sprites/FactionItems.png" />
+  <Other file="%ModDir%/sprites/weapons_new.png" />
+  <Afflictions file="%ModDir%/xml/afflictions.xml" />
+  <Item file="%ModDir%/xml/spells.xml" />
+  <Item file="%ModDir%/xml/items.xml" />
+  <Jobs file="%ModDir%/xml/magejob.xml" />
+  <Character file="%ModDir%/xml/illusion_chimera.xml" />
+  <BeaconStation file="%ModDir%/BeaconStation_headspacetest.sub" />
+  <Structure file="%ModDir%/structure.xml" />
+  <BeaconStation file="%ModDir%/./headspace.sub" />
 </contentpackage>

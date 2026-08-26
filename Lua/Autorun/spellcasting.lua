@@ -16,6 +16,9 @@ if CLIENT then
     local observecharacter = ''
     local observecharacterindex = 0
     local tempobreak = false
+    local dominusanimation = false
+    local dominusanimation_flyin = false
+    local dominusanimation_zoomvalue = 1
 
     local frame = GUI.Frame(GUI.RectTransform(Vector2(1, 1)), nil)
     frame.CanBeFocused = false
@@ -70,6 +73,16 @@ if CLIENT then
         for _, characters in pairs(Character.CharacterList) do
             if characters.SpeciesName == "illusion_chimera" and Character.Controlled.CharacterHealth.GetAfflictionStrength('slow', 'simulacrum', true) == 0 then
                 characters.InvisibleTimer = 1
+            else
+                characters.InvisibleTimer = 0
+            end
+            if Character.Controlled.CharacterHealth.GetAfflictionStrength('slow', 'simulacrum', true) > 0 and characters.SpeciesName ~= "illusion_chimera" and characters.ID ~= Character.Controlled.ID then
+                local randomnumber = math.random(1, 80)
+                if randomnumber == 1 then
+                    characters.InvisibleTimer = 0
+                else
+                    characters.InvisibleTimer = 1
+                end
             end
         end
 
@@ -175,12 +188,12 @@ if CLIENT then
             elseif initiate_spell == true then
                 Timer.Wait(castspell, 100)
                 initiate_spell = false
-            elseif item2 == 'Backfire' or item2 == 'Ignis' or item2 == 'Sagitta' or item2 == 'Trickstus' or item2 == 'Restituo' or item2 == 'Memento' or item2 == 'Armis' or item2 == 'Telorum' or item2 == 'Percutiens' or item2 == 'Snarvindur' or item2 == 'Manus Dei' or item2 == 'Sanguine Restituo' or item2 == 'Crucio' or item2 == 'Obcillo' or item2 == 'Nocere' or item2 == 'Divello' or item2 == 'Observe' or item2 == 'Hystericus' or item2 == 'Simulacrum' then
+            elseif item2 == 'Backfire' or item2 == 'Ignis' or item2 == 'Sagitta' or item2 == 'Trickstus' or item2 == 'Restituo' or item2 == 'Memento' or item2 == 'Armis' or item2 == 'Telorum' or item2 == 'Percutiens' or item2 == 'Snarvindur' or item2 == 'Manus Dei' or item2 == 'Sanguine Restituo' or item2 == 'Crucio' or item2 == 'Obcillo' or item2 == 'Nocere' or item2 == 'Divello' or item2 == 'Observe' or item2 == 'Hystericus' or item2 == 'Simulacrum' or item2 == 'Dominus' then
                 cooldown = true
             end
 
             if item2 == 'Trickstus' and PlayerInput.PrimaryMouseButtonHeld() and uniquecast == false then
-                local closestchar = ''
+                
                 local closestdist = 2
                 for _, characters in pairs(Character.CharacterList) do
                     if characters.Name ~= Character.Controlled.Name and characters.CanHearCharacter(Character.Controlled) and characters.IsDead == false then
@@ -201,7 +214,7 @@ if CLIENT then
                 Networking.Send(message)
                 uniquecast = true
             elseif item2 == 'Hystericus' and PlayerInput.PrimaryMouseButtonHeld() and uniquecast == false then
-                local closestchar = ''
+                
                 local closestdist = 2
                 for _, characters in pairs(Character.CharacterList) do
                     if characters.Name ~= Character.Controlled.Name and characters.CanHearCharacter(Character.Controlled) and characters.IsDead == false then
@@ -222,7 +235,7 @@ if CLIENT then
                 Networking.Send(message)
                 uniquecast = true
             elseif item2 == 'Simulacrum' and PlayerInput.PrimaryMouseButtonHeld() and uniquecast == false then
-                local closestchar = ''
+                
                 local closestdist = 2
                 for _, characters in pairs(Character.CharacterList) do
                     if characters.Name ~= Character.Controlled.Name and characters.CanHearCharacter(Character.Controlled) and characters.IsDead == false then
@@ -242,8 +255,32 @@ if CLIENT then
                 message.WriteString(finalmessage)
                 Networking.Send(message)
                 uniquecast = true
+            elseif item2 == 'Dominus' and PlayerInput.PrimaryMouseButtonHeld() and uniquecast == false then
+                
+                local closestdist = 2
+                for _, characters in pairs(Character.CharacterList) do
+                    if characters.Name ~= Character.Controlled.Name and characters.CanHearCharacter(Character.Controlled) and characters.IsDead == false then
+                        local targetcharaposX = characters.WorldPosition.X
+                        local targetcharaposY = characters.WorldPosition.Y
+                        local controlledcursorposX = Character.Controlled.CursorWorldPosition.X
+                        local controlledcursorposY = Character.Controlled.CursorWorldPosition.Y
+                        local distance = math.floor(math.sqrt((targetcharaposX - controlledcursorposX)^2 + (targetcharaposY - controlledcursorposY)^2)/100)
+                        if distance < closestdist then
+                            closestdist = distance
+                            closestchar = characters.Name
+                        end
+                    end
+                end
+                local finalmessage = 'Dominus,' .. closestchar .. ',INITIAL'
+                local message = Networking.Start("spelleffect")
+                message.WriteString(finalmessage)
+                Networking.Send(message)
+                uniquecast = true
+                dominusanimation = true
+                Timer.Wait(controlinceptor, 1000)
+                
             elseif item2 == 'Crucio' and PlayerInput.PrimaryMouseButtonHeld() and uniquecast == false then
-                local closestchar = ''
+                
                 local closestdist = 2
                 for _, characters in pairs(Character.CharacterList) do
                     if characters.Name ~= Character.Controlled.Name and characters.CanHearCharacter(Character.Controlled) and characters.IsDead == false then
@@ -386,7 +423,7 @@ if CLIENT then
                     uniquecast = false
                 end
             elseif item2 == 'Divello' and PlayerInput.PrimaryMouseButtonHeld() and uniquecast == false then
-                local closestchar = ''
+                
                 local closestdist = 2
                 for _, characters in pairs(Character.CharacterList) do
                     if characters.Name ~= Character.Controlled.Name and characters.CanHearCharacter(Character.Controlled) and characters.IsDead == false then
@@ -502,6 +539,13 @@ if CLIENT then
             Networking.Send(message)
         end
 
+        function controlinceptor()
+            local finalmessage = 'Dominus,' .. closestchar .. ',CONTROL'
+            local message = Networking.Start("spelleffect")
+            message.WriteString(finalmessage)
+            Networking.Send(message)
+        end
+
     end)
 
     Hook.Add("think", "obcillo_followcurser", function () 
@@ -608,6 +652,38 @@ if CLIENT then
         end
     end)
 
+    Hook.Add("think", "dominusanimator", function ()
+        if dominusanimation == true then
+            for _, characters in pairs(Character.CharacterList) do
+                if characters.Name == closestchar then
+                    if dominusanimation_flyin == false then
+                        Game.GameScreen.Cam.position = characters.AnimController.GetLimb(LimbType.Head).WorldPosition
+                        Game.GameScreen.Cam.MaxZoom = 10
+                        dominusanimation_zoomvalue = dominusanimation_zoomvalue - 0.0099
+                        Game.GameScreen.Cam.Zoom = dominusanimation_zoomvalue
+                        print(tostring(dominusanimation_flyin) .. ": " .. Game.GameScreen.Cam.Zoom)
+                        if dominusanimation_zoomvalue <= 0.5 then
+                            dominusanimation_flyin = true
+                        end
+                    elseif dominusanimation_flyin == true then
+                        Game.GameScreen.Cam.position = characters.AnimController.GetLimb(LimbType.Head).WorldPosition
+                        Game.GameScreen.Cam.MaxZoom = 15
+                        dominusanimation_zoomvalue = dominusanimation_zoomvalue + 0.4
+                        Game.GameScreen.Cam.Zoom = dominusanimation_zoomvalue
+                        print(tostring(dominusanimation_flyin) .. ": " .. Game.GameScreen.Cam.Zoom)
+                        if dominusanimation_zoomvalue >= 5 then
+                            dominusanimation = false
+                            dominusanimation_flyin = false
+                        end
+                    end
+                end
+            end
+        else
+            dominusanimation_zoomvalue = 1
+            dominusanimation_flyin = false
+        end
+    end)
+
     Networking.Receive("tempobarupdater", function(message)
         recievedtempo = tonumber(message.ReadString())
         progressbar.BarSize = recievedtempo
@@ -617,9 +693,6 @@ if CLIENT then
             frame.AddToGUIUpdateList()
         end)
 
-        Hook.Patch("Barotrauma.SubEditorScreen", "AddToGUIUpdateList", function()
-            frame.AddToGUIUpdateList()
-        end)
     end)
 
     Networking.Receive("tempobreakcheck", function(message)
@@ -698,6 +771,9 @@ if SERVER then
     local hystericuslock2Prefab = ItemPrefab.GetItemPrefab("hystericuslock2")
     local simulacrumPrefab = ItemPrefab.GetItemPrefab("simulacrum")
     local simulacrumafflictionPrefab = AfflictionPrefab.Prefabs["simulacrum"]
+    local dominusPrefab = ItemPrefab.GetItemPrefab("dominus")
+    local dominustransitionPrefab = AfflictionPrefab.Prefabs["dominustransition"]
+    local dominuspressurePrefab = AfflictionPrefab.Prefabs["inceptorimmunity"]
 
     observeOriginalPos = {}
 
@@ -749,6 +825,7 @@ if SERVER then
         SSE = "Observe",
         SWSEE = "Hystericus",
         SESENES = "Simulacrum",
+        SSWSESENNW = "Dominus",
     }
 
     for key, value in pairs(spells) do
@@ -816,6 +893,8 @@ if SERVER then
     local hystericus_ticks = 0
 
     local simulacrum_victims = {}
+
+    local dominus_inceptors = {}
 
     local successfulcast = false
 
@@ -954,6 +1033,10 @@ if SERVER then
                             end)
                         elseif value == 'Simulacrum' then
                             Entity.Spawner.AddItemToSpawnQueue(simulacrumPrefab, character.Inventory, nil, nil, function(item)
+
+                            end)
+                        elseif value == 'Dominus' then
+                            Entity.Spawner.AddItemToSpawnQueue(dominusPrefab, character.Inventory, nil, nil, function(item)
 
                             end)
                         elseif value == 'Armis' then
@@ -1336,6 +1419,31 @@ if SERVER then
             illusion.AIController.SelectTarget(target.AiTarget, 1000.0)
             target.CharacterHealth.ApplyAffliction(target.AnimController.GetLimb(LimbType.Head), simulacrumafflictionPrefab.Instantiate(20))
             simulacrum_victims[illusion.ID] = target.ID
+        elseif spell == 'Dominus' and optional_cmd == 'INITIAL' then
+            dominus_inceptors[client.SteamID] = client.Character.Name
+            client.SetClientCharacter(nil)
+            for item in Submarine.Loaded do
+                if item.Info.Name == "headspace" then
+                    
+
+                    local info = CharacterInfo("human", "Dom Cobb", "Dom Cobb", JobPrefab.Get("subconscious"))
+                    local spawnPoint = WayPoint.SelectCrewSpawnPoints({info}, item)[1]
+                    local inceptor = Character.Create(info, spawnPoint.WorldPosition, info.Name, 0, false, false)
+                    inceptor.TeamID = CharacterTeamType.Team1
+                    inceptor.GiveJobItems(false)
+
+                    inceptor.CharacterHealth.ApplyAffliction(inceptor.AnimController.GetLimb(LimbType.Head), dominustransitionPrefab.Instantiate(100))
+                    inceptor.CharacterHealth.ApplyAffliction(inceptor.AnimController.GetLimb(LimbType.Head), dominuspressurePrefab.Instantiate(100))
+
+                end
+            end
+        
+        elseif spell == 'Dominus' and optional_cmd == 'CONTROL' then
+            for _, characters in pairs(Character.CharacterList) do
+                if characters.Name == 'Dom Cobb' then
+                    client.SetClientCharacter(characters)
+                end
+            end
 
         elseif spell == 'Sanguine' and target == 'START' then
             table.insert(sanguinecasters, client.Character.Name) 
@@ -1585,7 +1693,7 @@ if SERVER then
                 end
             end
             if illusion ~= nil and target ~= nil then
-                if target.CharacterHealth.GetAfflictionStrength('slow', 'simulacrum', true) > 0 and target.IsDead == false then
+                if target.CharacterHealth.GetAfflictionStrength('slow', 'simulacrum', true) > 0 and target.IsDead == false and target.IsUnconscious == false then
                     illusion.AIController.SelectTarget(target.AiTarget, 1000.0)
                 else
                     illusion.Kill(CauseOfDeathType.Unknown)
@@ -1644,4 +1752,34 @@ if SERVER then
             end
         end
     end)
+
+    Hook.Add("returndevice", function(effect, deltaTime, item, targets, worldPosition, element)
+        local user = item.ParentInventory.Owner
+        local userclient = ''
+        local ogcharacter = ''
+
+        for key, value in pairs(dominus_inceptors) do
+            for _, client in pairs(Client.ClientList) do
+                if client.SteamID == key then
+                    userclient = client
+                end
+            end
+            for _, character in pairs(Character.CharacterList) do
+                if character.Name == value then
+                    ogcharacter = character
+                end
+            end     
+        end
+
+        ogcharacter.CharacterHealth.ApplyAffliction(ogcharacter.AnimController.GetLimb(LimbType.Head), dominustransitionPrefab.Instantiate(100))
+        userclient.SetClientCharacter(nil)
+        userclient.SetClientCharacter(ogcharacter)
+
+        user.Kill(CauseOfDeathType.Unknown)
+        Entity.Spawner.AddEntityToRemoveQueue(user)
+        user.Remove()
+        dominus_inceptors[userclient.SteamID] = nil
+        
+    end)
+
 end

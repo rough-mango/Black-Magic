@@ -1,0 +1,5 @@
+<Structures>
+   <Structure name="WhiteVoid" identifier="WhiteVoid" category="Decorative" scale="0.5">
+     <Sprite texture="%ModDir%/sprites/transition.png" depth="0.845" premultiplyalpha="false" sourcerect="00,00,1024,1024" origin="0.5,0.5" resizehorizontal="true" resizevertical="true" />
+   </Structure>
+</Structures>
