@@ -61,7 +61,7 @@ if CLIENT then
 
 
         for affliction in Character.Controlled.CharacterHealth.GetAllAfflictions() do
-            if affliction.Prefab.Identifier == 'mindfog' then
+            if affliction.Prefab.Identifier == 'mindfog' or affliction.Prefab.Identifier == 'dominusperception' then
                 for _, characters in pairs(Character.CharacterList) do
                     if characters.Name ~= Character.Controlled.Name then
                         characters.InvisibleTimer = 1
@@ -661,7 +661,6 @@ if CLIENT then
                         Game.GameScreen.Cam.MaxZoom = 10
                         dominusanimation_zoomvalue = dominusanimation_zoomvalue - 0.0099
                         Game.GameScreen.Cam.Zoom = dominusanimation_zoomvalue
-                        print(tostring(dominusanimation_flyin) .. ": " .. Game.GameScreen.Cam.Zoom)
                         if dominusanimation_zoomvalue <= 0.5 then
                             dominusanimation_flyin = true
                         end
@@ -670,7 +669,6 @@ if CLIENT then
                         Game.GameScreen.Cam.MaxZoom = 15
                         dominusanimation_zoomvalue = dominusanimation_zoomvalue + 0.4
                         Game.GameScreen.Cam.Zoom = dominusanimation_zoomvalue
-                        print(tostring(dominusanimation_flyin) .. ": " .. Game.GameScreen.Cam.Zoom)
                         if dominusanimation_zoomvalue >= 5 then
                             dominusanimation = false
                             dominusanimation_flyin = false
@@ -706,6 +704,9 @@ if CLIENT then
 end
 
 if SERVER then
+    local roundhasstarted = false
+    local storageticks = 0
+
     local upcastPrefab = AfflictionPrefab.Prefabs["upcast"]
     local downcastPrefab = AfflictionPrefab.Prefabs["downcast"]
     local leftcastPrefab = AfflictionPrefab.Prefabs["leftcast"]
@@ -774,6 +775,13 @@ if SERVER then
     local dominusPrefab = ItemPrefab.GetItemPrefab("dominus")
     local dominustransitionPrefab = AfflictionPrefab.Prefabs["dominustransition"]
     local dominuspressurePrefab = AfflictionPrefab.Prefabs["inceptorimmunity"]
+    local dominussilencedPrefab = AfflictionPrefab.Prefabs["dominussilenced"]
+    local dominusblindnessPrefab = AfflictionPrefab.Prefabs["dominusblindness"]
+    local dominuspainPrefab = AfflictionPrefab.Prefabs["dominuspain"]
+    local dominusconsciousPrefab = AfflictionPrefab.Prefabs["dominusconscious"]
+    local dominusperceptionPrefab = AfflictionPrefab.Prefabs["dominusperception"]
+    local dominusarmsPrefab = AfflictionPrefab.Prefabs["dominusarms"]
+    local dominuslegsPrefab = AfflictionPrefab.Prefabs["dominuslegs"]
 
     observeOriginalPos = {}
 
@@ -894,7 +902,10 @@ if SERVER then
 
     local simulacrum_victims = {}
 
+    local illusionist_headspaces = {}
     local dominus_inceptors = {}
+    local dominus_victims = {}
+    local dominus_ticks = 0
 
     local successfulcast = false
 
@@ -1159,7 +1170,7 @@ if SERVER then
         for _, characters in pairs(Character.CharacterList) do
             if characters.IsBot == true then
                 for affliction in characters.CharacterHealth.GetAllAfflictions() do
-                    if affliction.Prefab.Identifier == 'mindfog' then
+                    if affliction.Prefab.Identifier == 'mindfog' or affliction.Prefab.Identifier == 'dominusperception' then
                         characters.AIController.objectiveManager.CurrentObjective.Abandon = true
                     end
                 end
@@ -1420,14 +1431,23 @@ if SERVER then
             target.CharacterHealth.ApplyAffliction(target.AnimController.GetLimb(LimbType.Head), simulacrumafflictionPrefab.Instantiate(20))
             simulacrum_victims[illusion.ID] = target.ID
         elseif spell == 'Dominus' and optional_cmd == 'INITIAL' then
+            local headspaceID = 0
             dominus_inceptors[client.SteamID] = client.Character.Name
+            
+            for key, value in pairs(illusionist_headspaces) do
+                if client.SteamID == key then
+                    headspaceID = value
+                end
+            end
+
             client.SetClientCharacter(nil)
-            for item in Submarine.Loaded do
-                if item.Info.Name == "headspace" then
+
+            for sub in Submarine.Loaded do
+                if tostring(sub.ID) == tostring(headspaceID) then
                     
 
                     local info = CharacterInfo("human", "Dom Cobb", "Dom Cobb", JobPrefab.Get("subconscious"))
-                    local spawnPoint = WayPoint.SelectCrewSpawnPoints({info}, item)[1]
+                    local spawnPoint = WayPoint.SelectCrewSpawnPoints({info}, sub)[1]
                     local inceptor = Character.Create(info, spawnPoint.WorldPosition, info.Name, 0, false, false)
                     inceptor.TeamID = CharacterTeamType.Team1
                     inceptor.GiveJobItems(false)
@@ -1435,6 +1455,168 @@ if SERVER then
                     inceptor.CharacterHealth.ApplyAffliction(inceptor.AnimController.GetLimb(LimbType.Head), dominustransitionPrefab.Instantiate(100))
                     inceptor.CharacterHealth.ApplyAffliction(inceptor.AnimController.GetLimb(LimbType.Head), dominuspressurePrefab.Instantiate(100))
 
+                    dominus_victims[sub.ID] = target.ID
+
+                    local wires = {}
+                    local count = 1
+
+                    for item in sub.GetItems(false) do
+                        if item.Prefab.Identifier == "headspace_emptycomp" then
+                            for emptycomp_connection in item.Connections do
+                                for wire in emptycomp_connection.Wires do
+                                    table.insert(wires, wire) 
+                                end
+                            end
+                        end
+                    end
+
+                    for item in sub.GetItems(false) do
+                        if item.Prefab.Identifier == "headspace_junctionbox_mind" then
+                            local connectionPanel = item.GetComponentString("ConnectionPanel")
+                            for connection in item.Connections do
+                                if connection.DefaultDisplayName ~= "power" then
+                                    connection.ClearConnections()
+                                end
+
+                                if connection.DefaultDisplayName == "Pain" then
+                                    local affliction = target.CharacterHealth.GetAfflictionStrength('slow', 'dominuspain', true)
+                                    if affliction == 0 then
+                                        connection.ConnectWire(wires[count])
+                                        print('pain')
+                                    else
+                                        AddDisconnectedWire(connectionPanel, wires[count])
+                                    end
+                                    count = count + 1
+                                elseif connection.DefaultDisplayName == "Conscious" then
+                                    local affliction = target.CharacterHealth.GetAfflictionStrength('slow', 'dominusconscious', true)
+                                    if affliction == 0 then
+                                        connection.ConnectWire(wires[count])
+                                        print('Conscious')
+                                    else
+                                        AddDisconnectedWire(connectionPanel, wires[count])
+                                    end
+                                    count = count + 1
+                                elseif connection.DefaultDisplayName == "Perception" then
+                                    local affliction = target.CharacterHealth.GetAfflictionStrength('slow', 'dominusperception', true)
+                                    if affliction == 0 then
+                                        connection.ConnectWire(wires[count])
+                                        print('Perception')
+                                    else
+                                        AddDisconnectedWire(connectionPanel, wires[count])
+                                    end
+                                    count = count + 1
+                                end
+                            end
+                        elseif item.Prefab.Identifier == "headspace_junctionbox_body" then
+                            local connectionPanel = item.GetComponentString("ConnectionPanel")
+                            for connection in item.Connections do
+                                if connection.DefaultDisplayName ~= "power" then
+                                    connection.ClearConnections()
+                                end
+
+                                if connection.DefaultDisplayName == "Arms" then
+                                    local affliction = target.CharacterHealth.GetAfflictionStrength('slow', 'dominusarms', true)
+                                    if affliction == 0 then
+                                        connection.ConnectWire(wires[count])
+                                        print('arms')
+                                    else
+                                        AddDisconnectedWire(connectionPanel, wires[count])
+                                    end
+                                    count = count + 1
+                                elseif connection.DefaultDisplayName == "Legs" then
+                                    local affliction = target.CharacterHealth.GetAfflictionStrength('slow', 'dominuslegs', true)
+                                    if affliction == 0 then
+                                        connection.ConnectWire(wires[count])
+                                        print('legs')
+                                    else
+                                        AddDisconnectedWire(connectionPanel, wires[count])
+                                    end
+                                    count = count + 1
+                                elseif connection.DefaultDisplayName == "Sight" then
+                                    local affliction = target.CharacterHealth.GetAfflictionStrength('slow', 'dominusblindness', true)
+                                    if affliction == 0 then
+                                        connection.ConnectWire(wires[count])
+                                        print('sight')
+                                    else
+                                        AddDisconnectedWire(connectionPanel, wires[count])
+                                    end
+                                    count = count + 1
+                                elseif connection.DefaultDisplayName == "Speech" then
+                                    local affliction = target.CharacterHealth.GetAfflictionStrength('slow', 'dominussilenced', true)
+                                    if affliction == 0 then
+                                        connection.ConnectWire(wires[count])
+                                        print('speech')
+                                    else
+                                        AddDisconnectedWire(connectionPanel, wires[count])
+                                    end
+                                    count = count + 1
+                                end
+                            end
+                        elseif item.Prefab.Identifier == "headspace_junctionbox_team" then
+                            for connection in item.Connections do
+                                if connection.DefaultDisplayName ~= "power" then
+                                    connection.ClearConnections()
+                                end
+
+                                if connection.DefaultDisplayName == "Friendly" and target.TeamID == 1 then
+                                    if target.TeamID == 1 then
+                                        connection.ConnectWire(wires[count])
+                                        count = count + 1
+                                        print('Friendly')
+                                    end
+                                end
+                                if connection.DefaultDisplayName == "Hostile" and target.TeamID == 2 then
+                                    if target.TeamID == 2 then
+                                        connection.ConnectWire(wires[count])
+                                        count = count + 1
+                                        print('Hostile')
+                                    end
+                                end
+                            end
+                        elseif item.Prefab.Identifier == "headspace_memorycomp_weapons" then
+                            for connection in item.Connections do
+                                if connection.DefaultDisplayName == "signal_in" then
+                                    local MemoryComponent = item.GetComponentString("MemoryComponent")
+                                    local signal = Signal(tostring(math.floor(target.GetSkillLevel("weapons"))), 0, nil, item, 1.0, 1.0)
+                                    MemoryComponent.ReceiveSignal(signal, connection)
+                                    print(MemoryComponent.Value)
+                                end
+                            end
+                        elseif item.Prefab.Identifier == "headspace_memorycomp_helm" then
+                            for connection in item.Connections do
+                                if connection.DefaultDisplayName == "signal_in" then
+                                    local MemoryComponent = item.GetComponentString("MemoryComponent")
+                                    local signal = Signal(tostring(math.floor(target.GetSkillLevel("helm"))), 0, nil, item, 1.0, 1.0)
+                                    MemoryComponent.ReceiveSignal(signal, connection)
+                                end
+                            end
+                        elseif item.Prefab.Identifier == "headspace_memorycomp_mechanics" then
+                            for connection in item.Connections do
+                                if connection.DefaultDisplayName == "signal_in" then
+                                    local MemoryComponent = item.GetComponentString("MemoryComponent")
+                                    local signal = Signal(tostring(math.floor(target.GetSkillLevel("mechanical"))), 0, nil, item, 1.0, 1.0)
+                                    MemoryComponent.ReceiveSignal(signal, connection)
+                                end
+                            end
+                        elseif item.Prefab.Identifier == "headspace_memorycomp_electrical" then
+                            for connection in item.Connections do
+                                if connection.DefaultDisplayName == "signal_in" then
+                                    local MemoryComponent = item.GetComponentString("MemoryComponent")
+                                    local signal = Signal(tostring(math.floor(target.GetSkillLevel("electrical"))), 0, nil, item, 1.0, 1.0)
+                                    MemoryComponent.ReceiveSignal(signal, connection)
+                                end
+                            end
+                        elseif item.Prefab.Identifier == "headspace_memorycomp_medicals" then
+                            for connection in item.Connections do
+                                if connection.DefaultDisplayName == "signal_in" then
+                                    local MemoryComponent = item.GetComponentString("MemoryComponent")
+                                    local signal = Signal(tostring(math.floor(target.GetSkillLevel("medical"))), 0, nil, item, 1.0, 1.0)
+                                    MemoryComponent.ReceiveSignal(signal, connection)
+                                end
+                            end
+                        end
+                    end
+                    print(count)
                 end
             end
         
@@ -1755,8 +1937,10 @@ if SERVER then
 
     Hook.Add("returndevice", function(effect, deltaTime, item, targets, worldPosition, element)
         local user = item.ParentInventory.Owner
+        local target = ''
         local userclient = ''
         local ogcharacter = ''
+        local currentheadspace = ''
 
         for key, value in pairs(dominus_inceptors) do
             for _, client in pairs(Client.ClientList) do
@@ -1771,6 +1955,46 @@ if SERVER then
             end     
         end
 
+        for key, value in pairs(illusionist_headspaces) do
+            if tostring(userclient.SteamID) == tostring(key) then
+                currentheadspace = illusionist_headspaces[userclient.SteamID]
+            end
+        end
+
+        for key, value in pairs(dominus_victims) do
+            if tostring(key) == tostring(currentheadspace) then
+                for _, character in pairs(Character.CharacterList) do
+                    if tostring(character.ID) == tostring(dominus_victims[key]) then
+                        target = character
+                    end
+                end
+                dominus_victims[key] = nil
+            end
+        end
+
+        for sub in Submarine.Loaded do
+            if tostring(sub.ID) == tostring(currentheadspace) then
+                for item in sub.GetItems(false) do
+                    if item.Prefab.Identifier == "headspace_memorycomp_weapons" then
+                        local MemoryComponent = item.GetComponentString("MemoryComponent")
+                        target.Info.SetSkillLevel("weapons", tonumber(MemoryComponent.Value), false)
+                    elseif item.Prefab.Identifier == "headspace_memorycomp_helm" then
+                        local MemoryComponent = item.GetComponentString("MemoryComponent")
+                        target.Info.SetSkillLevel("helm", tonumber(MemoryComponent.Value), false)
+                    elseif item.Prefab.Identifier == "headspace_memorycomp_mechanics" then
+                        local MemoryComponent = item.GetComponentString("MemoryComponent")
+                        target.Info.SetSkillLevel("mechanical", tonumber(MemoryComponent.Value), false)
+                    elseif item.Prefab.Identifier == "headspace_memorycomp_electrical" then
+                        local MemoryComponent = item.GetComponentString("MemoryComponent")
+                        target.Info.SetSkillLevel("electrical", tonumber(MemoryComponent.Value), false)
+                    elseif item.Prefab.Identifier == "headspace_memorycomp_medicals" then
+                        local MemoryComponent = item.GetComponentString("MemoryComponent")
+                        target.Info.SetSkillLevel("medical", tonumber(MemoryComponent.Value), false)
+                    end
+                end
+            end
+        end
+
         ogcharacter.CharacterHealth.ApplyAffliction(ogcharacter.AnimController.GetLimb(LimbType.Head), dominustransitionPrefab.Instantiate(100))
         userclient.SetClientCharacter(nil)
         userclient.SetClientCharacter(ogcharacter)
@@ -1781,5 +2005,265 @@ if SERVER then
         dominus_inceptors[userclient.SteamID] = nil
         
     end)
+
+    Hook.Add("roundEnd", "reset stuff", function ()
+        roundhasstarted = false
+    end)
+
+    Hook.Add("roundStart", "start stuff", function ()
+        roundhasstarted = true
+    end)
+
+    Hook.Add("think", "updateillusionist", function ()
+        if roundhasstarted == false then return end
+        storageticks = storageticks + 1
+        if storageticks < 35 then return end
+        storageticks = 0
+
+        local illusionists = 'ILLUSIONISTS:'
+        for _, character in pairs(Character.CharacterList) do
+            if character.Name == 'Rough Mango' then
+                if Util.FindClientCharacter(character) == nil then return end
+                local clientID = Util.FindClientCharacter(character).SteamID
+                illusionists = illusionists .. tostring(clientID) .. ':'
+            end
+        end
+        local finalstring = illusionists .. "\n"
+        File.Write('C:\\Program Files (x86)\\Steam\\steamapps\\common\\Barotrauma\\LocalMods\\BlackMagic\\CSHARP_OUTGOING.txt', finalstring)
+
+        for line in io.lines('C:\\Program Files (x86)\\Steam\\steamapps\\common\\Barotrauma\\LocalMods\\BlackMagic\\CSHARP_INCOMING_DOMINUS.txt') do
+            local result = mysplit(line,':')
+            if result[1] == "DOMINUS" then
+                local steamID = result[2]
+                local stationID = result[3]
+                illusionist_headspaces[steamID] = stationID
+            end
+        end
+        
+    end)
+
+    Hook.Add("think", "dominusupdater", function ()
+        if roundhasstarted == false then return end
+        dominus_ticks = dominus_ticks + 1
+        if dominus_ticks < 35 then return end
+        dominus_ticks = 0
+
+        for sub in Submarine.Loaded do
+            local targetcharacter = ''
+            for subid, targetid in pairs(dominus_victims) do
+                if tostring(sub.ID) == tostring(subid) then
+                    for _, character in pairs(Character.CharacterList) do
+                        if tostring(character.ID) == tostring(targetid) then
+                            targetcharacter = character
+                        end
+                    end
+
+                    for item in sub.GetItems(false) do
+                        if item.Prefab.Identifier == "headspace_junctionbox_team" then
+                            for connection in item.Connections do
+                                for wire in connection.Wires do
+                                    if connection.DefaultDisplayName == "Friendly" then
+                                        targetcharacter.TeamID = 1
+                                    elseif connection.DefaultDisplayName == "Hostile" then
+                                        targetcharacter.TeamID = 2
+                                    end
+                                end
+                            end
+                        elseif item.Prefab.Identifier == "headspace_junctionbox_body" then
+                            for connection in item.Connections do
+                                local activated = false
+                                for wire in connection.Wires do
+                                    activated = true
+                                end
+                                if connection.DefaultDisplayName == "Arms" then
+                                    if activated == false then
+                                        local affliction = targetcharacter.CharacterHealth.GetAfflictionStrength('slow', 'dominusarms', true)
+                                        if affliction == 0 then
+                                            targetcharacter.CharacterHealth.ApplyAffliction(targetcharacter.AnimController.GetLimb(LimbType.Head), dominusarmsPrefab.Instantiate(1))
+                                            print('unarmed')
+                                        end
+                                    elseif activated == true then
+                                        local affliction = targetcharacter.CharacterHealth.GetAfflictionStrength('slow', 'dominusarms', true)
+                                        if affliction == 1 then
+                                            targetcharacter.CharacterHealth.ApplyAffliction(targetcharacter.AnimController.GetLimb(LimbType.Head), dominusarmsPrefab.Instantiate(3))
+                                            print('armed')
+                                        end
+                                    end
+                                elseif connection.DefaultDisplayName == "Legs" then
+                                    if activated == false then
+                                        local affliction = targetcharacter.CharacterHealth.GetAfflictionStrength('slow', 'dominuslegs', true)
+                                        if affliction == 0 then
+                                            targetcharacter.CharacterHealth.ApplyAffliction(targetcharacter.AnimController.GetLimb(LimbType.Head), dominuslegsPrefab.Instantiate(1))
+                                            print('unlegged')
+                                        end
+                                    elseif activated == true then
+                                        local affliction = targetcharacter.CharacterHealth.GetAfflictionStrength('slow', 'dominuslegs', true)
+                                        if affliction == 1 then
+                                            targetcharacter.CharacterHealth.ApplyAffliction(targetcharacter.AnimController.GetLimb(LimbType.Head), dominuslegsPrefab.Instantiate(3))
+                                            print('legged')
+                                        end
+                                    end
+                                elseif connection.DefaultDisplayName == "Speech" then
+                                    if activated == false then
+                                        local affliction = targetcharacter.CharacterHealth.GetAfflictionStrength('slow', 'dominussilenced', true)
+                                        if affliction == 0 then
+                                            targetcharacter.CharacterHealth.ApplyAffliction(targetcharacter.AnimController.GetLimb(LimbType.Head), dominussilencedPrefab.Instantiate(1))
+                                            print('muted')
+                                        end
+                                    elseif activated == true then
+                                        local affliction = targetcharacter.CharacterHealth.GetAfflictionStrength('slow', 'dominussilenced', true)
+                                        if affliction == 1 then
+                                            targetcharacter.CharacterHealth.ApplyAffliction(targetcharacter.AnimController.GetLimb(LimbType.Head), dominussilencedPrefab.Instantiate(3))
+                                            print('unmuted')
+                                        end
+                                    end
+                                elseif connection.DefaultDisplayName == "Sight" then
+                                    if activated == false then
+                                        local affliction = targetcharacter.CharacterHealth.GetAfflictionStrength('slow', 'dominusblindness', true)
+                                        if affliction == 0 then
+                                            targetcharacter.CharacterHealth.ApplyAffliction(targetcharacter.AnimController.GetLimb(LimbType.Head), dominusblindnessPrefab.Instantiate(1))
+                                            print('blinded')
+                                        end
+                                    elseif activated == true then
+                                        local affliction = targetcharacter.CharacterHealth.GetAfflictionStrength('slow', 'dominusblindness', true)
+                                        if affliction == 1 then
+                                            targetcharacter.CharacterHealth.ApplyAffliction(targetcharacter.AnimController.GetLimb(LimbType.Head), dominusblindnessPrefab.Instantiate(3))
+                                            print('unblinded')
+                                        end
+                                    end
+                                end
+                            end
+                        elseif item.Prefab.Identifier == "headspace_junctionbox_mind" then
+                            for connection in item.Connections do
+                                local activated = false
+                                for wire in connection.Wires do
+                                    activated = true
+                                end
+                                
+                                if connection.DefaultDisplayName == "Pain" then
+                                    if activated == false then
+                                        local affliction = targetcharacter.CharacterHealth.GetAfflictionStrength('slow', 'dominuspain', true)
+                                        if affliction == 0 then
+                                            targetcharacter.CharacterHealth.ApplyAffliction(targetcharacter.AnimController.GetLimb(LimbType.Head), dominuspainPrefab.Instantiate(1))
+                                            print('unpained')
+                                        end
+                                    elseif activated == true then
+                                        local affliction = targetcharacter.CharacterHealth.GetAfflictionStrength('slow', 'dominuspain', true)
+                                        if affliction == 1 then
+                                            targetcharacter.CharacterHealth.ApplyAffliction(targetcharacter.AnimController.GetLimb(LimbType.Head), dominuspainPrefab.Instantiate(3))
+                                            print('pained')
+                                        end
+                                    end
+                                elseif connection.DefaultDisplayName == "Conscious" then
+                                    if activated == false then
+                                        local affliction = targetcharacter.CharacterHealth.GetAfflictionStrength('slow', 'dominusconscious', true)
+                                        if affliction == 0 then
+                                            targetcharacter.CharacterHealth.ApplyAffliction(targetcharacter.AnimController.GetLimb(LimbType.Head), dominusconsciousPrefab.Instantiate(1))
+                                            print('unconscious')
+                                        end
+                                    elseif activated == true then
+                                        local affliction = targetcharacter.CharacterHealth.GetAfflictionStrength('slow', 'dominusconscious', true)
+                                        if affliction == 1 then
+                                            targetcharacter.CharacterHealth.ApplyAffliction(targetcharacter.AnimController.GetLimb(LimbType.Head), dominusconsciousPrefab.Instantiate(3))
+                                            print('conscious')
+                                        end
+                                    end
+                                elseif connection.DefaultDisplayName == "Perception" then
+                                    if activated == false then
+                                        local affliction = targetcharacter.CharacterHealth.GetAfflictionStrength('slow', 'dominusperception', true)
+                                        if affliction == 0 then
+                                            targetcharacter.CharacterHealth.ApplyAffliction(targetcharacter.AnimController.GetLimb(LimbType.Head), dominusperceptionPrefab.Instantiate(1))
+                                            print('unperceptive')
+                                        end
+                                    elseif activated == true then
+                                        local affliction = targetcharacter.CharacterHealth.GetAfflictionStrength('slow', 'dominusperception', true)
+                                        if affliction == 1 then
+                                            targetcharacter.CharacterHealth.ApplyAffliction(targetcharacter.AnimController.GetLimb(LimbType.Head), dominusperceptionPrefab.Instantiate(3))
+                                            print('perceptive')
+                                        end
+                                    end
+                                end
+                            end
+                        elseif item.Prefab.Identifier == "headspace_junctionbox_skill" then
+                            for connection in item.Connections do
+                                if connection.DefaultDisplayName == "Weapons" then
+                                    local weaponstotal = 0
+                                    for wire in connection.Wires do
+                                        for memcomp in wire.connections do
+                                            if memcomp.item.Prefab.Identifier ~= "headspace_junctionbox_skill" then
+                                                local MemoryComponent = memcomp.item.GetComponentString("MemoryComponent")
+                                                weaponstotal = weaponstotal + tonumber(MemoryComponent.Value)
+                                            end
+                                        end
+                                    end
+                                    print(weaponstotal)
+                                    targetcharacter.Info.SetSkillLevel("weapons", tonumber(weaponstotal), false)
+                                elseif connection.DefaultDisplayName == "Helm" then
+                                    local helmtotal = 0
+                                    for wire in connection.Wires do
+                                        for memcomp in wire.connections do
+                                            if memcomp.item.Prefab.Identifier ~= "headspace_junctionbox_skill" then
+                                                local MemoryComponent = memcomp.item.GetComponentString("MemoryComponent")
+                                                helmtotal = helmtotal + tonumber(MemoryComponent.Value)
+                                            end
+                                        end
+                                    end
+                                    print(helmtotal)
+                                    targetcharacter.Info.SetSkillLevel("helm", tonumber(helmtotal), false)
+                                elseif connection.DefaultDisplayName == "Mechanics" then
+                                    local mechanicstotal = 0
+                                    for wire in connection.Wires do
+                                        for memcomp in wire.connections do
+                                            if memcomp.item.Prefab.Identifier ~= "headspace_junctionbox_skill" then
+                                                local MemoryComponent = memcomp.item.GetComponentString("MemoryComponent")
+                                                mechanicstotal = mechanicstotal + tonumber(MemoryComponent.Value)
+                                            end
+                                        end
+                                    end
+                                    print(mechanicstotal)
+                                    targetcharacter.Info.SetSkillLevel("mechanical", tonumber(mechanicstotal), false)
+                                elseif connection.DefaultDisplayName == "Electrical" then
+                                    local electricaltotal = 0
+                                    for wire in connection.Wires do
+                                        for memcomp in wire.connections do
+                                            if memcomp.item.Prefab.Identifier ~= "headspace_junctionbox_skill" then
+                                                local MemoryComponent = memcomp.item.GetComponentString("MemoryComponent")
+                                                electricaltotal = electricaltotal + tonumber(MemoryComponent.Value)
+                                            end
+                                        end
+                                    end
+                                    print(electricaltotal)
+                                    targetcharacter.Info.SetSkillLevel("electrical", tonumber(electricaltotal), false)
+                                elseif connection.DefaultDisplayName == "Medical" then
+                                    local medicaltotal = 0
+                                    for wire in connection.Wires do
+                                        for memcomp in wire.connections do
+                                            if memcomp.item.Prefab.Identifier ~= "headspace_junctionbox_skill" then
+                                                local MemoryComponent = memcomp.item.GetComponentString("MemoryComponent")
+                                                medicaltotal = medicaltotal + tonumber(MemoryComponent.Value)
+                                            end
+                                        end
+                                    end
+                                    print(medicaltotal)
+                                    targetcharacter.Info.SetSkillLevel("medical", tonumber(medicaltotal), false)
+                                end
+                            end
+                        end
+                    end
+                end
+            end
+        end
+    end)
+
+    function mysplit(inputstr, sep)
+        if sep == nil then
+            sep = "%s"
+        end
+        local t = {}
+        for str in string.gmatch(inputstr, "([^"..sep.."]+)") do
+            table.insert(t, str)
+        end
+        return t
+    end
 
 end

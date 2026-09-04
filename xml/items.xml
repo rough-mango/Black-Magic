@@ -36,7 +36,7 @@
     </CustomInterface>
   </Item>
 
-  <Item name="Limb Control" identifier="headspace_junctionbox_limb" tags="junctionbox" category="Electrical,Machine" description="" scale="0.5" allowedlinks="gap,door" linkable="true" damagedbyexplosions="true" explosiondamagemultiplier="0.2" GrabWhenSelected="true">
+  <Item name="Body Control" identifier="headspace_junctionbox_body" tags="junctionbox" category="Electrical,Machine" description="" scale="0.5" allowedlinks="gap,door" linkable="true" damagedbyexplosions="true" explosiondamagemultiplier="0.2" GrabWhenSelected="true">
     <Upgrade gameversion="0.10.0.0" scale="*0.667"/>
     <Sprite texture="signalcomp.png" sourcerect="264,1,110,176" depth="0.8" canflipx="false" origin="0.5,0.5" />
     <UpgradePreviewSprite texture="Content/UI/WeaponUI.png" sourcerect="99,961,28,32" origin="0.5,0.45" />
@@ -64,10 +64,10 @@
       <GuiFrame relativesize="0.2,0.32" minsize="400,350" maxsize="480,420" anchor="Center" style="ConnectionPanel" />
       <RequiredItem items="screwdriver" type="Equipped" />
       <output name="power" displayname="connection.power" maxwires="1"/>
-      <output name="LeftLeg" displayname="LeftLeg" maxwires="1"/>
-      <output name="RightLeg" displayname="RightLeg" maxwires="1"/>
-      <output name="LeftArm" displayname="LeftArm" maxwires="1"/>
-      <output name="RightArm" displayname="RightArm" maxwires="1"/>
+      <output name="Arms" displayname="Arms" maxwires="1"/>
+      <output name="Legs" displayname="Legs" maxwires="1"/>
+      <output name="Sight" displayname="Sight" maxwires="1"/>
+      <output name="Speech" displayname="Speech" maxwires="1"/>
     </ConnectionPanel>
     <Repairable selectkey="Action" header="electricalrepairsheader" deteriorationspeed="0.1" mindeteriorationdelay="120" maxdeteriorationdelay="720" mindeteriorationcondition="0" RepairThreshold="80" fixDurationHighSkill="5" fixDurationLowSkill="25" msg="ItemMsgRepairScrewdriver" hudpriority="10">
       <GuiFrame relativesize="0.2,0.16" minsize="400,180" maxsize="480,280" anchor="Center" relativeoffset="0.0,0.27" style="ItemUI" />
@@ -167,8 +167,8 @@
       <RequiredItem items="screwdriver" type="Equipped" />
       <output name="power" displayname="connection.power" />
       <output name="Pain" displayname="Pain" maxwires="1"/>
-      <output name="Sight" displayname="Sight" maxwires="1"/>
-      <output name="Speech" displayname="Speech" maxwires="1"/>
+      <output name="Conscious" displayname="Conscious" maxwires="1"/>
+      <output name="Perception" displayname="Perception" maxwires="1"/>
     </ConnectionPanel>
     <Repairable selectkey="Action" header="electricalrepairsheader" deteriorationspeed="0.1" mindeteriorationdelay="120" maxdeteriorationdelay="720" mindeteriorationcondition="0" RepairThreshold="80" fixDurationHighSkill="5" fixDurationLowSkill="25" msg="ItemMsgRepairScrewdriver" hudpriority="10">
       <GuiFrame relativesize="0.2,0.16" minsize="400,180" maxsize="480,280" anchor="Center" relativeoffset="0.0,0.27" style="ItemUI" />
@@ -340,14 +340,7 @@
     <ConnectionPanel selectkey="Action" canbeselected="true" msg="ItemMsgRewireScrewdriver" hudpriority="10">
       <GuiFrame relativesize="0.4,0.62" minsize="400,350" maxsize="960,840" anchor="Center" style="ConnectionPanel" />
       <RequiredItem items="screwdriver" type="Equipped" />
-      <input name="POWER" displayname="" />
-      <input name="POWER" displayname="" />
-      <input name="POWER" displayname="" />
-      <input name="POWER" displayname="" />
-
-      <input name="POWER" displayname="" displayorderoverride="2" />
-      <input name="POWER" displayname="" displayorderoverride="2" />
-      <input name="POWER" displayname="" displayorderoverride="2"/>
+      <input name="POWER" displayname="" maxwires="8"/>
     </ConnectionPanel>
   </Item>
 

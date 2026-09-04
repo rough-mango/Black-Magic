@@ -708,6 +708,71 @@
         </StatusEffect>
       </Effect>
     </Affliction>
+
+    <Affliction identifier="dominussilenced" showiconthreshold="0" showinhealthscannerthreshold="1000" maxstrength="100" type="slow">
+      <Effect minstrength="2" maxstrength="3" strengthchange="-999">
+        <StatusEffect target="Character" canspeak="true" />
+      </Effect>
+      <Effect minstrength="0" maxstrength="1" >
+        <StatusEffect target="Character" />
+      </Effect>
+    </Affliction>
+
+    <Affliction identifier="dominuspain" showiconthreshold="0" showinhealthscannerthreshold="1000" maxstrength="100" type="slow">
+      <Effect minstrength="2" maxstrength="3" strengthchange="-999">
+      </Effect>
+      <Effect minstrength="0" maxstrength="1" resistancefor="damage,stun" minresistance="0.25" maxresistance="0.25">
+        <StatusEffect target="Character">
+          <Affliction identifier="psychosis" strength="1"/> 
+          <Affliction identifier="cerebralhypoxia" strength="1.5"/> 
+        </StatusEffect>
+        <StatusEffect target="Character" setvalue="true">
+          <Affliction identifier="analgesia" strength="20"/> 
+        </StatusEffect>
+      </Effect>
+    </Affliction>
+
+    <Affliction identifier="dominusconscious" showiconthreshold="0" showinhealthscannerthreshold="1000" maxstrength="100" type="slow">
+      <Effect minstrength="2" maxstrength="3" strengthchange="-999">
+      </Effect>
+      <Effect minstrength="0" maxstrength="1" >
+        <StatusEffect target="Character" setvalue="true">
+          <Affliction identifier="stun" strength="3"/> 
+        </StatusEffect>
+      </Effect>
+    </Affliction>
+
+    <Affliction identifier="dominusperception" showiconthreshold="0" showinhealthscannerthreshold="1000" maxstrength="100" type="slow">
+      <Effect minstrength="2" maxstrength="3" strengthchange="-999">
+      </Effect>
+      <Effect minstrength="0" maxstrength="1" >
+      </Effect>
+    </Affliction>
+
+    <Affliction identifier="dominuslegs" showiconthreshold="0" showinhealthscannerthreshold="1000" maxstrength="100" type="slow">
+      <Effect minstrength="2" maxstrength="3" strengthchange="-999">
+      </Effect>
+      <Effect minstrength="0" maxstrength="1" minspeedmultiplier="0" maxspeedmultiplier="0" setvalue="true" >
+      </Effect>
+    </Affliction>
+
+    <Affliction identifier="dominusarms" showiconthreshold="0" showinhealthscannerthreshold="1000" maxstrength="100" type="slow">
+      <Effect minstrength="2" maxstrength="3" strengthchange="-999">
+      </Effect>
+      <Effect minstrength="0" maxstrength="1" >
+        <StatusEffect target="Character" lockhands="true" setvalue="true"/>
+      </Effect>
+    </Affliction>
+
+    <Affliction identifier="dominusblindness" showiconthreshold="0" showinhealthscannerthreshold="1000" maxstrength="100" type="slow">
+      <Effect minstrength="2" maxstrength="3" strengthchange="-999">
+        <StatusEffect target="Character" canspeak="true" />
+      </Effect>
+      <Effect minstrength="0" maxstrength="1" >
+        <StatusEffect target="Character" />
+      </Effect>
+      <AfflictionOverlay texture="%ModDir%/sprites/blind.png" />
+    </Affliction>
     
     <Affliction
         name="SPELLCASTNG"
