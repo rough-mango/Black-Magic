@@ -773,6 +773,23 @@
       </Effect>
       <AfflictionOverlay texture="%ModDir%/sprites/blind.png" />
     </Affliction>
+
+    <Affliction identifier="veloanimation" showiconthreshold="0" showinhealthscannerthreshold="1000" maxstrength="100" type="slow">
+      <Effect minstrength="2" maxstrength="3" strengthchange="-999">
+      </Effect>
+      <Effect minstrength="0" maxstrength="1" strengthchange="-0.005">
+      </Effect>
+    </Affliction>
+
+    <Affliction identifier="velohidden" showiconthreshold="0" showinhealthscannerthreshold="1000" maxstrength="17" type="slow">
+      <Effect minstrength="16" maxstrength="17" strengthchange="-999" />
+      <Effect minstrength="0" maxstrength="15" strengthchange="-1">
+        <StatusEffect target="Character" indetectable="true" />
+        <StatusEffect target="Character" type="OnDamaged">
+          <ReduceAffliction identifier="velohidden" strength="999"/> 
+        </StatusEffect >
+      </Effect>
+    </Affliction>
     
     <Affliction
         name="SPELLCASTNG"

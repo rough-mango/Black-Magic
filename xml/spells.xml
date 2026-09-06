@@ -228,6 +228,48 @@
     <SkillRequirementHint identifier="weapons" level="30" />
   </Item>
 
+<Item name="Velo" identifier="velo" category="Equipment" Tags="smallitem,weapon,gun,mountableweapon" cargocontaineridentifier="metalcrate" Scale="0.5" nonplayerteaminteractable="True">
+    <Upgrade gameversion="0.10.0.0" scale="0.5" />
+    <Sprite texture="Content/Items/Tools/tools.png" sourcerect="154,22,158,77" depth="0.55" origin="999,999" />
+    <Body width="150" height="77" density="25" />
+    <RangedWeapon reload="1" />
+    <Holdable slots="RightHand" controlpose="true" aimpos="40,-10" handle2="0,0" msg="ItemMsgPickUpSelect" >
+        <StatusEffect type="OnUse" target="This" aimpos="45,15" Interval="10">
+        </StatusEffect>
+
+        <StatusEffect type="OnUse" target="This" aimpos="45,15"  delay="0.3" Interval="10">
+          <ParticleEmitter particle="scannerdot" scalemultiplier="1,1" anglemax="360" emitinterval="0.01" particleamount="10" particlespersecond="50" colormultiplier="0,50,255,255" />
+        </StatusEffect>
+
+        <StatusEffect type="OnUse" target="Character" delay="0.3" Interval="10">
+          <Affliction identifier="veloanimation" strength="1" />
+        </StatusEffect>
+
+        <StatusEffect type="Always" target="Character" >
+          <Conditional veloanimation="gt 0" />
+          <ParticleEmitter particle="scannerdot" scalemultiplier="1,1" anglemax="360" emitinterval="0.07" particleamount="10" particlespersecond="50" colormultiplier="0,50,255,255" />
+        </StatusEffect>
+
+        <StatusEffect type="OnUse" target="This" aimpos="10,-10" delay="0.6" Interval="10"/>
+
+        <StatusEffect type="OnUse" target="This" delay="0.8" Interval="10">
+          <ParticleEmitter particle="mist" scalemultiplier="3,3" anglemax="360" emitinterval="0.01" particleamount="10" particlespersecond="50"/>
+        </StatusEffect>
+
+        <StatusEffect type="OnUse" target="Character" delay="0.8">
+          <ReduceAffliction identifier="veloanimation" strength="999"/>
+          <Affliction identifier="velohidden" strength="15" /> 
+        </StatusEffect>
+
+        <StatusEffect type="OnUse" target="This" delay="0.8" Interval="10">
+          <Remove/>
+        </StatusEffect>
+        <Remove/>
+        
+    </Holdable>
+    <aitarget sightrange="5000" soundrange="500" fadeouttime="5" />
+  </Item>
+
 <Item name="Armis Ball" identifier="armisball" category="Weapon" maxstacksize="32" maxstacksizecharacterinventory="6" interactthroughwalls="true" cargocontaineridentifier="metalcrate" tags="mediumitem,harpoonammo,handheldammo" Scale="0.5" nonplayerteaminteractable="True" >
     <InventoryIcon texture="Content/Items/InventoryIconAtlas.png" sourcerect="320,968,55,55" origin="0.5,0.5" />
     <Sprite texture="%ModDir%/sprites/weapons_new.png" sourcerect="85,368,1,1" depth="0.55" origin="0.5,0.5" />

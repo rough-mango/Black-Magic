@@ -73,8 +73,8 @@ if CLIENT then
         for _, characters in pairs(Character.CharacterList) do
             if characters.SpeciesName == "illusion_chimera" and Character.Controlled.CharacterHealth.GetAfflictionStrength('slow', 'simulacrum', true) == 0 then
                 characters.InvisibleTimer = 1
-            else
-                characters.InvisibleTimer = 0
+            elseif characters.CharacterHealth.GetAfflictionStrength('slow', 'velohidden', true) > 0 then
+                characters.InvisibleTimer = 1
             end
             if Character.Controlled.CharacterHealth.GetAfflictionStrength('slow', 'simulacrum', true) > 0 and characters.SpeciesName ~= "illusion_chimera" and characters.ID ~= Character.Controlled.ID then
                 local randomnumber = math.random(1, 80)
@@ -188,7 +188,7 @@ if CLIENT then
             elseif initiate_spell == true then
                 Timer.Wait(castspell, 100)
                 initiate_spell = false
-            elseif item2 == 'Backfire' or item2 == 'Ignis' or item2 == 'Sagitta' or item2 == 'Trickstus' or item2 == 'Restituo' or item2 == 'Memento' or item2 == 'Armis' or item2 == 'Telorum' or item2 == 'Percutiens' or item2 == 'Snarvindur' or item2 == 'Manus Dei' or item2 == 'Sanguine Restituo' or item2 == 'Crucio' or item2 == 'Obcillo' or item2 == 'Nocere' or item2 == 'Divello' or item2 == 'Observe' or item2 == 'Hystericus' or item2 == 'Simulacrum' or item2 == 'Dominus' then
+            elseif item2 == 'Backfire' or item2 == 'Ignis' or item2 == 'Sagitta' or item2 == 'Trickstus' or item2 == 'Restituo' or item2 == 'Memento' or item2 == 'Armis' or item2 == 'Telorum' or item2 == 'Percutiens' or item2 == 'Snarvindur' or item2 == 'Manus Dei' or item2 == 'Sanguine Restituo' or item2 == 'Crucio' or item2 == 'Obcillo' or item2 == 'Nocere' or item2 == 'Divello' or item2 == 'Observe' or item2 == 'Hystericus' or item2 == 'Simulacrum' or item2 == 'Dominus' or item2 == 'Velo' then
                 cooldown = true
             end
 
@@ -723,6 +723,7 @@ if SERVER then
     local mementoPrefab = ItemPrefab.GetItemPrefab("memento")
     local armisPrefab = ItemPrefab.GetItemPrefab("armis")
     local armisballPrefab = ItemPrefab.GetItemPrefab("armisball")
+    local veloPrefab = ItemPrefab.GetItemPrefab("velo")
     local telorumPrefab = ItemPrefab.GetItemPrefab("telorum")
     local snarvindurPrefab = ItemPrefab.GetItemPrefab("snarvindur")
 
@@ -817,6 +818,7 @@ if SERVER then
         ESENNWNE = "Trickstus",
         ENEENW = "Restituo",
         ESE = "Armis",
+        ESSEENNESSSW = "Velo",
         ENESSWSE = "Telorum",
         EESWSEENN = "Memento",
         ENEES = "Snarvindur",
@@ -834,6 +836,17 @@ if SERVER then
         SWSEE = "Hystericus",
         SESENES = "Simulacrum",
         SSWSESENNW = "Dominus",
+    }
+
+    local riddles = {
+        ["What has roots as nobody sees,\nIs taller than trees,\nUp, up it goes,\nAnd yet never grows?\n"] = "mountain",
+        ["Thirty white horses on a red hill,\nFirst they champ,\nThen they stamp,\nThen they stand still.\n"] = "teeth",
+        ["Voiceless it cries,\nWingless flutters,\nToothless bites,\nMouthless mutters.\n"] = "wind",
+        ['An eye in a blue face\nSaw an eye in a green face.\n"That eye is like to this eye"\nSaid the first eye,\n"But in low place,\nNot in high place."\n'] = "sun",
+        ['It cannot be seen, cannot be felt,\nCannot be heard, cannot be smelt.\nIt lies behind stars and under hills,\nAnd empty holes it fills.\nIt comes first and follows after,\nEnds life, kills laughter.\n'] = "darkness",
+        ['A box without hinges, key, or lid,\nYet golden treasure inside is hid.\n'] = "egg",
+        ['Alive without breath,\nAs cold as death;\nNever thirsty, ever drinking,\nAll in mail never clinking.\n'] = "fish",
+        ['This thing all things devours:\nBirds, beasts, trees, flowers;\nGnaws iron, bites steel;\nSlays king, ruins town,\nAnd beats high mountain down.\n'] = "time"
     }
 
     for key, value in pairs(spells) do
@@ -1062,6 +1075,10 @@ if SERVER then
 
                                 end)
                             end)
+                        elseif value == 'Velo' then
+                            Entity.Spawner.AddItemToSpawnQueue(veloPrefab, character.Inventory, nil, nil, function(item)
+
+                            end)
                         elseif value == 'Sanguine Restituo' then
                             Entity.Spawner.AddItemToSpawnQueue(sanguinerestituoPrefab, character.Inventory, nil, nil, function(item)
 
@@ -1174,6 +1191,15 @@ if SERVER then
                         characters.AIController.objectiveManager.CurrentObjective.Abandon = true
                     end
                 end
+
+                --if characters.AIController.objectiveManager.CurrentObjective ~= nil then
+                    --if characters.AIController.objectiveManager.CurrentObjective.Identifier == "combat" then
+                        --if characters.AIController.objectiveManager.CurrentObjective.Enemy.CharacterHealth.GetAfflictionStrength('slow', 'velohidden', true) > 0 then
+                            --characters.AIController.objectiveManager.CurrentObjective.Abandon = true
+                        --end
+                    --end
+                --end
+
             end
         end
     end)
@@ -1460,6 +1486,8 @@ if SERVER then
                     local wires = {}
                     local count = 1
 
+                    local skillwires = {}
+
                     for item in sub.GetItems(false) do
                         if item.Prefab.Identifier == "headspace_emptycomp" then
                             for emptycomp_connection in item.Connections do
@@ -1467,6 +1495,51 @@ if SERVER then
                                     table.insert(wires, wire) 
                                 end
                             end
+                        elseif item.Prefab.Identifier == "headspace_memorycomp_weapons" then
+                            for memcomp_connection in item.Connections do
+                                for wire in memcomp_connection.Wires do
+                                    skillwires["weapons"] = wire
+                                end
+                            end
+                        elseif item.Prefab.Identifier == "headspace_memorycomp_helm" then
+                            for memcomp_connection in item.Connections do
+                                for wire in memcomp_connection.Wires do
+                                    skillwires["helm"] = wire
+                                end
+                            end
+                        elseif item.Prefab.Identifier == "headspace_memorycomp_mechanics" then
+                            for memcomp_connection in item.Connections do
+                                for wire in memcomp_connection.Wires do
+                                    skillwires["mechanical"] = wire
+                                end
+                            end
+                        elseif item.Prefab.Identifier == "headspace_memorycomp_electrical" then
+                            for memcomp_connection in item.Connections do
+                                for wire in memcomp_connection.Wires do
+                                    skillwires["electrical"] = wire
+                                end
+                            end
+                        elseif item.Prefab.Identifier == "headspace_memorycomp_medicals" then
+                            for memcomp_connection in item.Connections do
+                                for wire in memcomp_connection.Wires do
+                                    skillwires["medical"] = wire
+                                end
+                            end
+                        end
+                    end
+
+
+                    local targetIndex = math.random(1, 8)
+                    local currentIndex = 0
+                    local riddle = ''
+                    local riddleanswer = ''
+
+                    for key, value in pairs(riddles) do
+                        currentIndex = currentIndex + 1
+                        if currentIndex == targetIndex then
+                            riddle = key
+                            riddleanswer = value
+                            break
                         end
                     end
 
@@ -1573,11 +1646,29 @@ if SERVER then
                                     end
                                 end
                             end
+                        elseif item.Prefab.Identifier == "headspace_junctionbox_skill" then
+                            for connection in item.Connections do
+                                if connection.DefaultDisplayName ~= "power" then
+                                    connection.ClearConnections()
+                                end
+
+                                if connection.DefaultDisplayName == "Weapons" then
+                                    connection.ConnectWire(skillwires["weapons"])
+                                elseif connection.DefaultDisplayName == "Helm" then
+                                    connection.ConnectWire(skillwires["helm"])
+                                elseif connection.DefaultDisplayName == "Mechanics" then
+                                    connection.ConnectWire(skillwires["mechanical"])
+                                elseif connection.DefaultDisplayName == "Electrical" then
+                                    connection.ConnectWire(skillwires["electrical"])
+                                elseif connection.DefaultDisplayName == "Medical" then
+                                    connection.ConnectWire(skillwires["medical"])
+                                end
+                            end
                         elseif item.Prefab.Identifier == "headspace_memorycomp_weapons" then
                             for connection in item.Connections do
                                 if connection.DefaultDisplayName == "signal_in" then
                                     local MemoryComponent = item.GetComponentString("MemoryComponent")
-                                    local signal = Signal(tostring(math.floor(target.GetSkillLevel("weapons"))), 0, nil, item, 1.0, 1.0)
+                                    local signal = Signal(tostring(math.floor(target.Info.Job.GetSkillLevel("weapons"))), 0, nil, item, 1.0, 1.0)
                                     MemoryComponent.ReceiveSignal(signal, connection)
                                     print(MemoryComponent.Value)
                                 end
@@ -1586,7 +1677,7 @@ if SERVER then
                             for connection in item.Connections do
                                 if connection.DefaultDisplayName == "signal_in" then
                                     local MemoryComponent = item.GetComponentString("MemoryComponent")
-                                    local signal = Signal(tostring(math.floor(target.GetSkillLevel("helm"))), 0, nil, item, 1.0, 1.0)
+                                    local signal = Signal(tostring(math.floor(target.Info.Job.GetSkillLevel("helm"))), 0, nil, item, 1.0, 1.0)
                                     MemoryComponent.ReceiveSignal(signal, connection)
                                 end
                             end
@@ -1594,7 +1685,7 @@ if SERVER then
                             for connection in item.Connections do
                                 if connection.DefaultDisplayName == "signal_in" then
                                     local MemoryComponent = item.GetComponentString("MemoryComponent")
-                                    local signal = Signal(tostring(math.floor(target.GetSkillLevel("mechanical"))), 0, nil, item, 1.0, 1.0)
+                                    local signal = Signal(tostring(math.floor(target.Info.Job.GetSkillLevel("mechanical"))), 0, nil, item, 1.0, 1.0)
                                     MemoryComponent.ReceiveSignal(signal, connection)
                                 end
                             end
@@ -1602,7 +1693,7 @@ if SERVER then
                             for connection in item.Connections do
                                 if connection.DefaultDisplayName == "signal_in" then
                                     local MemoryComponent = item.GetComponentString("MemoryComponent")
-                                    local signal = Signal(tostring(math.floor(target.GetSkillLevel("electrical"))), 0, nil, item, 1.0, 1.0)
+                                    local signal = Signal(tostring(math.floor(target.Info.Job.GetSkillLevel("electrical"))), 0, nil, item, 1.0, 1.0)
                                     MemoryComponent.ReceiveSignal(signal, connection)
                                 end
                             end
@@ -1610,7 +1701,23 @@ if SERVER then
                             for connection in item.Connections do
                                 if connection.DefaultDisplayName == "signal_in" then
                                     local MemoryComponent = item.GetComponentString("MemoryComponent")
-                                    local signal = Signal(tostring(math.floor(target.GetSkillLevel("medical"))), 0, nil, item, 1.0, 1.0)
+                                    local signal = Signal(tostring(math.floor(target.Info.Job.GetSkillLevel("medical"))), 0, nil, item, 1.0, 1.0)
+                                    MemoryComponent.ReceiveSignal(signal, connection)
+                                end
+                            end
+                        elseif item.Prefab.Identifier == "headspace_memorycomp_riddlequestion" then
+                            for connection in item.Connections do
+                                if connection.DefaultDisplayName == "signal_in" then
+                                    local MemoryComponent = item.GetComponentString("MemoryComponent")
+                                    local signal = Signal(tostring(riddle), 0, nil, item, 1.0, 1.0)
+                                    MemoryComponent.ReceiveSignal(signal, connection)
+                                end
+                            end
+                        elseif item.Prefab.Identifier == "headspace_memorycomp_riddle" then
+                            for connection in item.Connections do
+                                if connection.DefaultDisplayName == "signal_in" then
+                                    local MemoryComponent = item.GetComponentString("MemoryComponent")
+                                    local signal = Signal(tostring(riddleanswer), 0, nil, item, 1.0, 1.0)
                                     MemoryComponent.ReceiveSignal(signal, connection)
                                 end
                             end
@@ -2196,7 +2303,6 @@ if SERVER then
                                             end
                                         end
                                     end
-                                    print(weaponstotal)
                                     targetcharacter.Info.SetSkillLevel("weapons", tonumber(weaponstotal), false)
                                 elseif connection.DefaultDisplayName == "Helm" then
                                     local helmtotal = 0
@@ -2208,7 +2314,6 @@ if SERVER then
                                             end
                                         end
                                     end
-                                    print(helmtotal)
                                     targetcharacter.Info.SetSkillLevel("helm", tonumber(helmtotal), false)
                                 elseif connection.DefaultDisplayName == "Mechanics" then
                                     local mechanicstotal = 0
@@ -2220,7 +2325,6 @@ if SERVER then
                                             end
                                         end
                                     end
-                                    print(mechanicstotal)
                                     targetcharacter.Info.SetSkillLevel("mechanical", tonumber(mechanicstotal), false)
                                 elseif connection.DefaultDisplayName == "Electrical" then
                                     local electricaltotal = 0
@@ -2232,7 +2336,6 @@ if SERVER then
                                             end
                                         end
                                     end
-                                    print(electricaltotal)
                                     targetcharacter.Info.SetSkillLevel("electrical", tonumber(electricaltotal), false)
                                 elseif connection.DefaultDisplayName == "Medical" then
                                     local medicaltotal = 0
@@ -2244,7 +2347,6 @@ if SERVER then
                                             end
                                         end
                                     end
-                                    print(medicaltotal)
                                     targetcharacter.Info.SetSkillLevel("medical", tonumber(medicaltotal), false)
                                 end
                             end
