@@ -37,7 +37,7 @@ namespace ObserveNoFog
             
             Item rightHandItem = Character.Controlled.Inventory.GetItemInLimbSlot(InvSlotType.RightHand);
 
-            if (rightHandItem != null && rightHandItem.Name == "Observe" && PlayerInput.PrimaryMouseButtonHeld() == true)
+            if (rightHandItem != null && (rightHandItem.Name == "Observe" || rightHandItem.Name == "Dominus Observe") && PlayerInput.PrimaryMouseButtonHeld() == true)
             {
                 Barotrauma.Lights.LightManager.ViewTarget = null;
             }

@@ -313,16 +313,15 @@
         <Affliction identifier="stun" strength="0.5" />
         <StatusEffect type="OnUse" target="UseTarget">
           <Conditional entitytype="eq Character"/>
-          <Sound file="Content/Sounds/Damage/LimbSlash1.ogg" selectionmode="random" range="500" />
-          <Sound file="Content/Sounds/Damage/LimbSlash2.ogg" range="500" />
-          <Sound file="Content/Sounds/Damage/LimbSlash3.ogg" range="500" />
-          <Sound file="Content/Sounds/Damage/LimbSlash4.ogg" range="500" />
-          <Sound file="Content/Sounds/Damage/LimbSlash5.ogg" range="500" />
-          <Sound file="Content/Sounds/Damage/LimbSlash6.ogg" range="500" />
+          <Sound file="%ModDir%/sounds/telorum_hit.ogg" volume="1" selectionmode="random" range="500" />
         </StatusEffect>
 
       </Attack>
     
+    <StatusEffect type="Always" target="This" Interval="100">
+      <Sound file="%ModDir%/sounds/telorum_summon.ogg" volume="2" selectionmode="random" range="500" />
+    </StatusEffect>
+
     <StatusEffect type="Always" target="This" Condition="-4" />
     <StatusEffect type="OnBroken" target="This">
       <ParticleEmitter particle="hologramsphere" particlespersecond="100" anglemin="-10" anglemax="10" scalemin="0.1" scalemax="0.25" copyentityangle="true" />
@@ -574,6 +573,18 @@
     <Body width="150" height="77" density="25" />
     <RangedWeapon reload="1" />
     <Holdable canbepicked="true" canBeCombined="false" removeOnCombined="false" slots="RightHand" handle1="-10,10" aimpos="35,23" holdangle="0" holdpos="30,-5" aimable="false" swingwhenaiming="false" swingamount="6,3" swingspeed="0.2" msg="ItemMsgPickUpSelect">
+      <StatusEffect type="OnUse" target="This" aimpos="35,10">
+      </StatusEffect>
+    </Holdable>
+    <aitarget sightrange="5000" soundrange="500" fadeouttime="5" />
+  </Item>
+
+<Item name="Dominus Observe" identifier="dominus_observe" category="Equipment" Tags="smallitem,weapon,gun,mountableweapon" cargocontaineridentifier="metalcrate" Scale="0.5">
+    <Upgrade gameversion="0.10.0.0" scale="0.5" />
+    <Sprite texture="Content/Items/Tools/tools.png" sourcerect="154,22,158,77" depth="0.55" origin="999,999" />
+    <Body width="150" height="77" density="25" />
+    <RangedWeapon reload="1" />
+    <Holdable canbepicked="true" canBeCombined="false" removeOnCombined="false" slots="Any,RightHand" handle1="-10,10" aimpos="35,23" holdangle="0" holdpos="30,-5" aimable="false" swingwhenaiming="false" swingamount="6,3" swingspeed="0.2" msg="ItemMsgPickUpSelect">
       <StatusEffect type="OnUse" target="This" aimpos="35,10">
       </StatusEffect>
     </Holdable>

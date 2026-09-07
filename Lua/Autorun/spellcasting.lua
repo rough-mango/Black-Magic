@@ -13,7 +13,9 @@ if CLIENT then
     local obcillo_victim_isdead = false
     local index = 1
     local observing = false
+    local dominusobserving = false
     local observecharacter = ''
+    local observe_snapback = false
     local observecharacterindex = 0
     local tempobreak = false
     local dominusanimation = false
@@ -111,7 +113,18 @@ if CLIENT then
                     frame.AddToGUIUpdateList()
                 end)
             else
-                return 
+                if Character.Controlled.Inventory.GetItemInLimbSlot(InvSlotType.RightHand) == nil then return end
+                local item2 = Character.Controlled.Inventory.GetItemInLimbSlot(InvSlotType.RightHand).Name
+                if item2 == 'Dominus Observe' and Character.Controlled.IsRagdolled == false and Character.Controlled.IsKnockedDown == false and Character.Controlled.IsUnconscious == false then
+                    if PlayerInput.SecondaryMouseButtonHeld() and PlayerInput.PrimaryMouseButtonHeld() then
+                        dominusobserving = true
+                    else
+                        dominusobserving = false
+                    end
+                else
+                    dominusobserving = false
+                end
+                return
             end
         end
 
@@ -271,7 +284,7 @@ if CLIENT then
                         end
                     end
                 end
-                local finalmessage = 'Dominus,' .. closestchar .. ',INITIAL'
+                local finalmessage = 'Dominus,' .. observetarget.Name .. ',INITIAL'
                 local message = Networking.Start("spelleffect")
                 message.WriteString(finalmessage)
                 Networking.Send(message)
@@ -540,7 +553,7 @@ if CLIENT then
         end
 
         function controlinceptor()
-            local finalmessage = 'Dominus,' .. closestchar .. ',CONTROL'
+            local finalmessage = 'Dominus,' .. observetarget.Name .. ',CONTROL'
             local message = Networking.Start("spelleffect")
             message.WriteString(finalmessage)
             Networking.Send(message)
@@ -635,9 +648,11 @@ if CLIENT then
             end
 
             print(index .. '/' .. #Character.CharacterList)
+            
+            observetarget = Character.CharacterList[index]
+            local observetarget_location = observetarget.WorldPosition
 
-            local observetarget = Character.CharacterList[index].WorldPosition
-            Game.GameScreen.Cam.position = observetarget
+            Game.GameScreen.Cam.position = observetarget_location
         elseif PlayerInput.PrimaryMouseButtonHeld() == false and uniquecast == true and observing == true or tempobreak == true then
             uniquecast = false
             tempobreak = false
@@ -649,13 +664,34 @@ if CLIENT then
             message.WriteString("UNEQUIP")
             Networking.Send(message)
             index = observecharacterindex
+            Game.GameScreen.Cam.position = observecharacter.WorldPosition
+        elseif dominusobserving == true and PlayerInput.PrimaryMouseButtonHeld() == true and observe_snapback == false then
+            local finalmessage = 'Observe_Dominus,' .. observecharacter.Name .. ',START'
+            local message = Networking.Start("spelleffect")
+            message.WriteString(finalmessage)
+            Networking.Send(message)
+            Game.GameScreen.Cam.position = observetarget.WorldPosition
+            observe_snapback = true
+        elseif dominusobserving == true and PlayerInput.PrimaryMouseButtonHeld() == false then
+            local finalmessage = 'Observe_Dominus,' .. observecharacter.Name .. ',STOP'
+            local message = Networking.Start("spelleffect")
+            message.WriteString(finalmessage)
+            Networking.Send(message)
+            dominusobserving = false
+        elseif observe_snapback == true and dominusobserving == false then
+            Game.GameScreen.Cam.position = observecharacter.WorldPosition
+            observe_snapback = false
+        end
+
+        if dominusobserving == true then
+            Game.GameScreen.Cam.position = observetarget.WorldPosition
         end
     end)
 
     Hook.Add("think", "dominusanimator", function ()
         if dominusanimation == true then
             for _, characters in pairs(Character.CharacterList) do
-                if characters.Name == closestchar then
+                if characters.Name == observetarget.Name then
                     if dominusanimation_flyin == false then
                         Game.GameScreen.Cam.position = characters.AnimController.GetLimb(LimbType.Head).WorldPosition
                         Game.GameScreen.Cam.MaxZoom = 10
@@ -931,6 +967,7 @@ if SERVER then
     Networking.Receive("spellcast", function(message, client)
         newmagecast = true
         local recieved = message.ReadString()
+        print('RECIEVED: ' .. tostring(recieved))
         local character = client.Character
         if recieved ~= 'CAST' and recieved ~= 'INITIAL' and recieved ~= 'COOLDOWN' and recieved ~= 'EQUIP' and recieved ~= 'UNEQUIP' and recieved ~= 'SHIELD_ON' and recieved ~= 'SHIELD_OFF' then
             for key, value in pairs(magicians) do
@@ -1448,6 +1485,13 @@ if SERVER then
             print('observe stop')
             client.SetClientCharacter(target)
             observer[client.SteamID] = nil
+        
+        elseif spell == 'Observe_Dominus' and optional_cmd == "START" then
+            client.SetClientCharacter(nil)
+        
+        elseif spell == 'Observe_Dominus' and optional_cmd == "STOP" then
+            client.SetClientCharacter(target) 
+
         elseif spell == 'Hystericus' then
             -- TODO: per character cooldown so you cant spam it
             target.CharacterHealth.ApplyAffliction(target.AnimController.GetLimb(LimbType.Head), hystericusv1Prefab.Instantiate(6.05))

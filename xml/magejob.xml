@@ -55,6 +55,7 @@
       <Item identifier="screwdriver" equip="false" />
       <Item identifier="wrench" equip="false" />
       <Item identifier="returndevice" equip="false" />
+      <Item identifier="dominus_observe" equip="false" />
     </ItemSet>
   </Job>
 </Jobs>
