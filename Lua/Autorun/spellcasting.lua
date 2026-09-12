@@ -21,6 +21,13 @@ if CLIENT then
     local dominusanimation = false
     local dominusanimation_flyin = false
     local dominusanimation_zoomvalue = 1
+    local deflight = false
+    local inflight = false
+    local flight_xvelocity = 0
+    local flight_yvelocity = 0
+    local moving = false
+    local wasanorb = false
+    local euruslastpos = nil
 
     local frame = GUI.Frame(GUI.RectTransform(Vector2(1, 1)), nil)
     frame.CanBeFocused = false
@@ -75,8 +82,10 @@ if CLIENT then
         for _, characters in pairs(Character.CharacterList) do
             if characters.SpeciesName == "illusion_chimera" and Character.Controlled.CharacterHealth.GetAfflictionStrength('slow', 'simulacrum', true) == 0 then
                 characters.InvisibleTimer = 1
-            elseif characters.CharacterHealth.GetAfflictionStrength('slow', 'velohidden', true) > 0 then
+            elseif characters.CharacterHealth.GetAfflictionStrength('slow', 'velohidden', true) > 0 or characters.CharacterHealth.GetAfflictionStrength('slow', 'flight', true) > 0 then
                 characters.InvisibleTimer = 1
+            elseif characters.CharacterHealth.GetAfflictionStrength('slow', 'flightimmunity', true) > 0 then
+                characters.InvisibleTimer = 0.01
             end
             if Character.Controlled.CharacterHealth.GetAfflictionStrength('slow', 'simulacrum', true) > 0 and characters.SpeciesName ~= "illusion_chimera" and characters.ID ~= Character.Controlled.ID then
                 local randomnumber = math.random(1, 80)
@@ -201,7 +210,7 @@ if CLIENT then
             elseif initiate_spell == true then
                 Timer.Wait(castspell, 100)
                 initiate_spell = false
-            elseif item2 == 'Backfire' or item2 == 'Ignis' or item2 == 'Sagitta' or item2 == 'Trickstus' or item2 == 'Restituo' or item2 == 'Memento' or item2 == 'Armis' or item2 == 'Telorum' or item2 == 'Percutiens' or item2 == 'Snarvindur' or item2 == 'Manus Dei' or item2 == 'Sanguine Restituo' or item2 == 'Crucio' or item2 == 'Obcillo' or item2 == 'Nocere' or item2 == 'Divello' or item2 == 'Observe' or item2 == 'Hystericus' or item2 == 'Simulacrum' or item2 == 'Dominus' or item2 == 'Velo' then
+            elseif item2 == 'Backfire' or item2 == 'Ignis' or item2 == 'Sagitta' or item2 == 'Trickstus' or item2 == 'Restituo' or item2 == 'Memento' or item2 == 'Armis' or item2 == 'Telorum' or item2 == 'Percutiens' or item2 == 'Snarvindur' or item2 == 'Manus Dei' or item2 == 'Sanguine Restituo' or item2 == 'Crucio' or item2 == 'Obcillo' or item2 == 'Nocere' or item2 == 'Divello' or item2 == 'Observe' or item2 == 'Hystericus' or item2 == 'Simulacrum' or item2 == 'Dominus' or item2 == 'Velo' or item2 == 'Eurus' then
                 cooldown = true
             end
 
@@ -648,7 +657,7 @@ if CLIENT then
             end
 
             print(index .. '/' .. #Character.CharacterList)
-            
+
             observetarget = Character.CharacterList[index]
             local observetarget_location = observetarget.WorldPosition
 
@@ -718,6 +727,44 @@ if CLIENT then
         end
     end)
 
+    Hook.Add("think", "eurusfunction", function ()
+        if Character.Controlled == nil then return end
+        if Character.Controlled.SpeciesName == "flightorb" and inflight == true then
+            euruslastpos = Character.Controlled.WorldPosition
+            wasanorb = true
+            local oldmoving = moving
+            moving = false
+            if PlayerInput.KeyDown(Keys.W) then
+                moving = true
+            elseif PlayerInput.KeyDown(Keys.A) then
+                moving = true
+            elseif PlayerInput.KeyDown(Keys.S) then
+                moving = true
+            elseif PlayerInput.KeyDown(Keys.D) then
+                moving = true
+            else
+                moving = false
+            end
+            if moving ~= oldmoving then
+                local finalmessage = Character.Controlled.ID ..  ',' .. tostring(moving)
+                local message = Networking.Start("eurusmovementchecker")
+                message.WriteString(finalmessage)
+                Networking.Send(message)
+            end
+        elseif wasanorb == true then
+            --Game.GameScreen.Cam.position = euruslastpos
+            wasanorb = false
+        end
+    end)
+
+    Networking.Receive("eurusantispam", function(message)
+        local cleanmessage = message.ReadString()
+
+        if cleanmessage == "eurus" then
+            inflight = true
+        end
+    end)
+
     Networking.Receive("tempobarupdater", function(message)
         recievedtempo = tonumber(message.ReadString())
         progressbar.BarSize = recievedtempo
@@ -762,6 +809,10 @@ if SERVER then
     local veloPrefab = ItemPrefab.GetItemPrefab("velo")
     local telorumPrefab = ItemPrefab.GetItemPrefab("telorum")
     local snarvindurPrefab = ItemPrefab.GetItemPrefab("snarvindur")
+    local eurusPrefab = ItemPrefab.GetItemPrefab("eurus")
+    local flightPrefab = AfflictionPrefab.Prefabs["flight"]
+    local flightimmunityPrefab = AfflictionPrefab.Prefabs["flightimmunity"]
+    local flightanimationPrefab = AfflictionPrefab.Prefabs["flightanimation"]
 
     local percutiensPrefab = ItemPrefab.GetItemPrefab("percutiens")
     local manusdeiPrefab = ItemPrefab.GetItemPrefab("manusdei")
@@ -858,6 +909,7 @@ if SERVER then
         ENESSWSE = "Telorum",
         EESWSEENN = "Memento",
         ENEES = "Snarvindur",
+        ENNE = "Eurus",
         
         NENWWSWNNE = "Percutiens",
         NWNNESEENESS = "Manus Dei",
@@ -893,6 +945,9 @@ if SERVER then
 
     local magicians = {}
     local newmagecast = true
+
+    local eurus_users = {}
+    local eurus_inflight = {}
 
     local memories = {}
 
@@ -946,6 +1001,8 @@ if SERVER then
     local observer = {}
     local observe_ticks = 0
 
+    local eurus_ticks = 0
+
     local hystericus_victims = {}
     local hystericus_ticks = 0
 
@@ -960,6 +1017,12 @@ if SERVER then
 
     Hook.Patch("Barotrauma.HumanAIController", "IsFriendly", {"Barotrauma.Character", "Barotrauma.Character", "System.Boolean", "System.Boolean"}, function(instance, ptable)
         if ptable["other"].SpeciesName == "illusion_chimera" and ptable["me"].CharacterHealth.GetAfflictionStrength('slow', 'simulacrum', true) == 0 then
+            return true
+        end
+    end, Hook.HookMethodType.After)
+
+    Hook.Patch("Barotrauma.HumanAIController", "IsFriendly", {"Barotrauma.Character", "Barotrauma.Character", "System.Boolean", "System.Boolean"}, function(instance, ptable)
+        if ptable["other"].CharacterHealth.GetAfflictionStrength('slow', 'flightimmunity', true) == 1 then
             return true
         end
     end, Hook.HookMethodType.After)
@@ -1058,6 +1121,10 @@ if SERVER then
                             end)
                         elseif value == 'Telorum' then
                             Entity.Spawner.AddItemToSpawnQueue(telorumPrefab, character.Inventory, nil, nil, function(item)
+
+                            end)
+                        elseif value == 'Eurus' then
+                            Entity.Spawner.AddItemToSpawnQueue(eurusPrefab, character.Inventory, nil, nil, function(item)
 
                             end)
                         elseif value == 'Percutiens' then
@@ -1306,6 +1373,56 @@ if SERVER then
         end
     end)
 
+    Hook.Add("think", "eurustempo", function ()
+        eurus_ticks = eurus_ticks + 1
+        if eurus_ticks < 60 then return end
+        eurus_ticks = 0
+
+        for _, characters in pairs(Character.CharacterList) do
+            if characters.IsHumanoid == true then
+                if characters.CharacterHealth.GetAfflictionStrength('slow', 'flightimmunity', true) == 1 then
+                    if characters.IsRemotelyControlled == false then
+                        tempo[characters.Name] = tempo[characters.Name] + 1
+                        if tempo[characters.Name] >= 100 then
+                            tempo[characters.Name] = 70
+                            characters.CharacterHealth.ApplyAffliction(characters.AnimController.GetLimb(LimbType.Head), manashieldPrefab.Instantiate(3))
+                            characters.CharacterHealth.ApplyAffliction(characters.AnimController.GetLimb(LimbType.Head), bleedingPrefab.Instantiate(85))
+                            characters.CharacterHealth.ApplyAffliction(characters.AnimController.GetLimb(LimbType.Head), internaldamagePrefab.Instantiate(20))
+                            characters.CharacterHealth.ApplyAffliction(characters.AnimController.GetLimb(LimbType.Head), neurotraumaPrefab.Instantiate(20))
+                            characters.CharacterHealth.ApplyAffliction(characters.AnimController.GetLimb(LimbType.Head), tempobreakPrefab.Instantiate(10))
+                            local flightorb = nil
+                            for flightid, characterid in pairs(eurus_users) do
+                                if tostring(characterid) == tostring(characters.ID) then
+                                    for _, flighorbcharacter in pairs(Character.CharacterList) do
+                                        if tostring(flighorbcharacter.ID) == tostring(flightid) then
+                                            flightorb = flighorbcharacter
+                                        end
+                                    end
+                                end
+                            end
+
+                            local client = Util.FindClientCharacter(flightorb)
+
+                            characters.TeleportTo(flightorb.WorldPosition)
+
+                            Timer.Wait(function()
+                                client.SetClientCharacter(characters)
+                                eurus_users[flightorb.ID] = nil
+                                flightorb.Kill(CauseOfDeathType.Unknown)
+                                Entity.Spawner.AddEntityToRemoveQueue(flightorb)
+                                flightorb.Remove()
+                            end, 50)
+
+                            characters.CharacterHealth.ApplyAffliction(characters.AnimController.GetLimb(LimbType.Torso), flightanimationPrefab.Instantiate(1))
+
+                            characters.CharacterHealth.ApplyAffliction(characters.AnimController.GetLimb(LimbType.Torso), flightimmunityPrefab.Instantiate(3.5))
+                        end
+                    end
+                end
+            end
+        end
+    end)
+
     Hook.Add("think", "tempodecay", function ()
         tempoticks = tempoticks + 1
         if tempoticks < 20 then return end
@@ -1334,7 +1451,11 @@ if SERVER then
                     end
                 end
                 if client.Character == nil then return end
-                if key == client.Character.Name and value >= 0 then
+                if client.Character.SpeciesName == 'flightorb' and value >= 0 then
+                    local message = Networking.Start("tempobarupdater")
+                    message.WriteString(tempo[key]/100)
+                    Networking.Send(message, client.Connection)
+                elseif key == client.Character.Name and value >= 0 then
                     local message = Networking.Start("tempobarupdater")
                     message.WriteString(tempo[key]/100)
                     Networking.Send(message, client.Connection)
@@ -1361,6 +1482,8 @@ if SERVER then
                     for _, characters in pairs(Character.CharacterList) do
                         if characters.Name == value then
                             target = characters
+                        elseif tostring(characters.ID) == tostring(value) then
+                            target = characters
                         end
                     end
                 else
@@ -1378,6 +1501,23 @@ if SERVER then
         if spell == 'Trickstus' then
             target.CharacterHealth.ApplyAffliction(target.AnimController.GetLimb(LimbType.Head), trickstusafflictionPrefab.Instantiate(10))
             target.AIController.objectiveManager.CurrentObjective.Abandon = true
+        elseif spell == 'Eurus' and optional_cmd == "STOP" then
+            local user = ''
+            for _, characters in pairs(Character.CharacterList) do
+                if characters.ID == eurus_users[target.ID] then
+                    user = characters
+                end
+            end
+            user.CharacterHealth.ApplyAffliction(user.AnimController.GetLimb(LimbType.Torso), flightimmunityPrefab.Instantiate(3))
+            user.TeleportTo(target.WorldPosition)
+            client.SetClientCharacter(user)
+
+            eurus_users[target.ID] = nil
+            target.Kill(CauseOfDeathType.Unknown)
+            Entity.Spawner.AddEntityToRemoveQueue(target)
+            target.Remove()
+
+
         elseif spell == 'Cruciatus' and target ~= "STOP" then
             if target.Health < 0 then
                 cruciatus_victims[client.Character.Name] = target.Name
@@ -1878,6 +2018,50 @@ if SERVER then
         
     end)
 
+    Hook.Add("think", "eurusspell", function ()
+
+        for _, characters in pairs(Character.CharacterList) do
+            if characters.CharacterHealth.GetAfflictionStrength('slow', 'flight', true) > 0 then
+                --local direction = Vector2.Normalize(Vector2(value.X,value.Y - 20) - characters.WorldPosition)
+                --print(direction)
+                
+                --characters.AnimController.MainLimb.body.ApplyForce(direction * -3000)
+                if eurus_inflight[tostring(characters.ID)] == "false" then
+                    characters.AnimController.Collider.FarseerBody.IgnoreGravity = true
+                elseif eurus_inflight[tostring(characters.ID)] == "true" then
+                    characters.AnimController.Collider.FarseerBody.IgnoreGravity = false
+                end
+                characters.AnimController.Collider.farseerBody.Awake = true
+                --for _, character in pairs(Character.CharacterList) do
+                    --if tostring(character.ID) == tostring(eurus_users[characters.ID]) then
+                        --character.TeleportTo(characters.WorldPosition)
+                    --end
+                --end
+            end
+        end
+        
+    end)
+
+    Networking.Receive("eurusmovementchecker", function(message, client)
+        local recieved = message.ReadString()
+        local target = ''
+        local moving = false
+        local result = {}
+        for item in string.gmatch(recieved, "([^,]+)") do
+            table.insert(result, item)
+        end
+
+        for index, value in ipairs(result) do
+            if index == 1 then
+                target = value
+            elseif index == 2 then
+                moving = value
+            end
+        end
+
+        eurus_inflight[target] = moving
+    end)
+
     Hook.Add("think", "nocerespell", function ()
 
         for key, value in pairs(nocere_victims) do
@@ -1907,7 +2091,7 @@ if SERVER then
                 end
             end
         end
-        
+
     end)
     
     Hook.Add("think", "hystericusspam", function ()
@@ -2085,6 +2269,58 @@ if SERVER then
             end
         end
     end)
+    
+    Hook.Add("eurushook", function(effect, deltaTime, item, targets, worldPosition, element)
+        local user = item.ParentInventory.Owner
+        local userclient = Util.FindClientCharacter(user)
+        local flightorb = Character.Create("flightorb", user.WorldPosition, "???", nil, 0, false, true)
+        eurus_users[flightorb.ID] = user.ID
+        flightorb.CharacterHealth.ApplyAffliction(flightorb.AnimController.GetLimb(LimbType.Torso), flightPrefab.Instantiate(1))
+        user.CharacterHealth.ApplyAffliction(user.AnimController.GetLimb(LimbType.Torso), flightimmunityPrefab.Instantiate(1))
+        user.CharacterHealth.ApplyAffliction(user.AnimController.GetLimb(LimbType.Torso), flightanimationPrefab.Instantiate(1))
+        userclient.SetClientCharacter(flightorb)
+        local message = Networking.Start("eurusantispam")
+        message.WriteString("eurus")
+        Networking.Send(message, userclient.Connection)
+    end)
+
+    Hook.Add("eurusleave", function(effect, deltaTime, item, targets, worldPosition, element)
+        local washurt = false
+        local flightorb = nil
+        if tostring(item) == 'flightorb' then
+            flightorb = item
+            washurt = true
+        else
+            flightorb = item.ParentInventory.Owner
+        end
+        local client = Util.FindClientCharacter(flightorb)
+        local user = nil
+        for _, character in pairs(Character.CharacterList) do
+            if tostring(character.ID) == tostring(eurus_users[flightorb.ID]) then
+                user = character
+            end
+        end
+
+        if user == nil then return end
+
+        user.TeleportTo(flightorb.WorldPosition)
+
+        Timer.Wait(function()
+            client.SetClientCharacter(user)
+            eurus_users[flightorb.ID] = nil
+            flightorb.Kill(CauseOfDeathType.Unknown)
+            Entity.Spawner.AddEntityToRemoveQueue(flightorb)
+            flightorb.Remove()
+        end, 50)
+
+        user.CharacterHealth.ApplyAffliction(user.AnimController.GetLimb(LimbType.Torso), flightanimationPrefab.Instantiate(1))
+
+        if washurt == true then
+            user.CharacterHealth.ApplyAffliction(user.AnimController.GetLimb(LimbType.Torso), flightimmunityPrefab.Instantiate(3.5))
+        else
+            user.CharacterHealth.ApplyAffliction(user.AnimController.GetLimb(LimbType.Torso), flightimmunityPrefab.Instantiate(3))
+        end
+    end)
 
     Hook.Add("returndevice", function(effect, deltaTime, item, targets, worldPosition, element)
         local user = item.ParentInventory.Owner
@@ -2163,34 +2399,6 @@ if SERVER then
 
     Hook.Add("roundStart", "start stuff", function ()
         roundhasstarted = true
-    end)
-
-    Hook.Add("think", "updateillusionist", function ()
-        if roundhasstarted == false then return end
-        storageticks = storageticks + 1
-        if storageticks < 35 then return end
-        storageticks = 0
-
-        local illusionists = 'ILLUSIONISTS:'
-        for _, character in pairs(Character.CharacterList) do
-            if character.Name == 'Rough Mango' then
-                if Util.FindClientCharacter(character) == nil then return end
-                local clientID = Util.FindClientCharacter(character).SteamID
-                illusionists = illusionists .. tostring(clientID) .. ':'
-            end
-        end
-        local finalstring = illusionists .. "\n"
-        File.Write('C:\\Program Files (x86)\\Steam\\steamapps\\common\\Barotrauma\\LocalMods\\BlackMagic\\CSHARP_OUTGOING.txt', finalstring)
-
-        for line in io.lines('C:\\Program Files (x86)\\Steam\\steamapps\\common\\Barotrauma\\LocalMods\\BlackMagic\\CSHARP_INCOMING_DOMINUS.txt') do
-            local result = mysplit(line,':')
-            if result[1] == "DOMINUS" then
-                local steamID = result[2]
-                local stationID = result[3]
-                illusionist_headspaces[steamID] = stationID
-            end
-        end
-        
     end)
 
     Hook.Add("think", "dominusupdater", function ()

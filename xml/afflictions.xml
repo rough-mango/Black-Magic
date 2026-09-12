@@ -790,6 +790,45 @@
         </StatusEffect >
       </Effect>
     </Affliction>
+
+    <Affliction identifier="flight" showiconthreshold="0" showinhealthscannerthreshold="1000" maxstrength="3" type="slow">
+      <Effect minstrength="2" maxstrength="3" strengthchange="-999" />
+      <Effect minstrength="0" maxstrength="1">
+        <StatusEffect target="Character" targetlimbs="Torso" setvalue="true" minspeedmultiplier="5" maxspeedmultiplier="5">
+          <ParticleEmitter particle="flightsphere1" AngleMax="360" ScaleMultiplier="0.5,0.5" EmitInterval="50" ParticleAmount="5" ParticlesPerSecond="20" ColorMultiplier="255,255,255,255" />
+          <ParticleEmitter particle="flightsmoke" AngleMax="360" ScaleMultiplier="0.5,0.5" EmitInterval="10" ParticleAmount="1" ParticlesPerSecond="20" ColorMultiplier="255,255,255,255" />
+          <ParticleEmitter particle="flightsphere2" AngleMax="360" ScaleMin="0.3" ScaleMax="0.3" ScaleMultiplier="0.2,0.2" EmitInterval="1" ParticleAmount="1" ParticlesPerSecond="20" ColorMultiplier="255,255,255,255" />
+        </StatusEffect>
+      </Effect>
+    </Affliction>
+
+    <Affliction identifier="flightanimation" showiconthreshold="0" showinhealthscannerthreshold="1000" maxstrength="1" type="slow">
+      <Effect minstrength="0" maxstrength="1" strengthchange="-2">
+        <StatusEffect target="Character" targetlimbs="Torso" setvalue="true">
+          <ParticleEmitter particle="flightsphere1" AngleMax="360" ScaleMultiplier="1,1" EmitInterval="50" ParticleAmount="5" ParticlesPerSecond="20" ColorMultiplier="255,255,255,255" />
+          <ParticleEmitter particle="flightsmoke" AngleMax="360" ScaleMultiplier="1,1" EmitInterval="10" ParticleAmount="1" ParticlesPerSecond="20" ColorMultiplier="255,255,255,255" />
+          <ParticleEmitter particle="flightsphere2" AngleMax="360" ScaleMin="0.3" ScaleMax="0.3" ScaleMultiplier="0.6,0.6" EmitInterval="1" ParticleAmount="1" ParticlesPerSecond="20" ColorMultiplier="255,255,255,255" />
+        </StatusEffect>
+      </Effect>
+    </Affliction>
+
+    <Affliction identifier="flightimmunity" showiconthreshold="1000" showinhealthscannerthreshold="1000" maxstrength="6" type="slow">
+      <Effect minstrength="4" maxstrength="6" strengthchange="-1" >
+        <StatusEffect target="Character">
+          <Affliction identifier="stun" strength="5"/>
+          <ParticleEmitter particle="flightsmoke" AngleMax="360" ScaleMultiplier="1,1" EmitInterval="10" ParticleAmount="1" ParticlesPerSecond="20" ColorMultiplier="255,255,255,255" /> 
+          <ParticleEmitter particle="flightsphere1" AngleMax="360" ScaleMultiplier="1,1" EmitInterval="50" ParticleAmount="5" ParticlesPerSecond="20" ColorMultiplier="255,255,255,255" />
+          <Explosion range="100.0" force="10.0" flames="false" shockwave="false" sparks="false" underwaterbubble="false" />
+        </StatusEffect>
+      </Effect>
+      <Effect minstrength="2" maxstrength="3" strengthchange="-999">
+      </Effect>
+      <Effect minstrength="0" maxstrength="1" >
+        <StatusEffect target="Character" setvalue="true">
+          <Affliction identifier="pressurestabilized" strength="1"/> 
+        </StatusEffect>
+      </Effect>
+    </Affliction>
     
     <Affliction
         name="SPELLCASTNG"

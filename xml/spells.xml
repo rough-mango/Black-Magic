@@ -139,6 +139,31 @@
     <aitarget sightrange="5000" soundrange="500" fadeouttime="5" />
   </Item>
 
+<Item name="Eurus" identifier="eurus" category="Equipment" Tags="smallitem,weapon,gun,mountableweapon" cargocontaineridentifier="metalcrate" Scale="0.5" nonplayerteaminteractable="True">
+    <Upgrade gameversion="0.10.0.0" scale="0.5" />
+    <Sprite texture="Content/Items/Tools/tools.png" sourcerect="154,22,158,77" depth="0.55" origin="999,999" />
+    <Body width="150" height="77" density="25" />
+    <RangedWeapon reload="1" />
+    <Holdable slots="RightHand" controlpose="true" aimpos="40,15" handle2="0,0" msg="ItemMsgPickUpSelect" >
+    <StatusEffect type="OnUse" target="This" aimpos="40,15"/>
+
+        <StatusEffect type="OnUse" target="This" delay="0.3" aimpos="60,30" />
+        <StatusEffect type="OnUse" target="This" delay="0.35" aimpos="60,0" />
+        <StatusEffect type="OnUse" target="This" delay="0.4" aimpos="60,-30" />
+        <StatusEffect type="OnUse" target="This" delay="0.45" aimpos="100,-100" />
+        <StatusEffect type="OnUse" target="This" delay="0.5" aimpos="-100,0" />
+        <StatusEffect type="OnUse" target="This" delay="0.55" aimpos="-70,30" />
+        <StatusEffect type="OnUse" target="This" delay="0.6" aimpos="0,60" />
+        <StatusEffect type="OnUse" target="This" delay="0.8" aimpos="10,-10" />
+
+        <StatusEffect type="OnUse" target="Character" delay="0.9" interval="10">
+          <Hook name="eurushook" custom="thing" />
+          <Remove/>
+        </StatusEffect>
+    </Holdable>
+    <aitarget sightrange="5000" soundrange="500" fadeouttime="5" />
+  </Item>
+
 <Item name="Restituo" identifier="restituo" category="Equipment" Tags="smallitem,weldingequipment,tool,mountableweapon" cargocontaineridentifier="metalcrate" description="" Scale="0.5" nonplayerteaminteractable="True" >
     <InventoryIcon texture="Content/Items/InventoryIconAtlas.png" sourcerect="64,64,64,64" origin="0.5,0.5" />
     <Sprite texture="Content/Items/Tools/tools.png" sourcerect="0,3,152,88" depth="0.55" origin="999,999" />

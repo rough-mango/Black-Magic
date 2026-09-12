@@ -16,6 +16,24 @@
     </Holdable>
   </Item>
 
+  <Item name="" identifier="flightstopper" aliases="flightstopper" category="Equipment" tags="smallitem" cargocontaineridentifier="metalcrate" description="" scale="0.4" nonplayerteaminteractable="True">
+    <Sprite name="Captain's Cap 1" texture="Content/Items/Jobgear/headgears.png" depth="0.6" sourcerect="12,130,89,50" origin="0.5,0.5" />
+    <Body width="59" height="40" density="15" />
+    <Wearable limbtype="Head" slots="Any,Head" msg="ItemMsgPickUpSelect">
+      <sprite name="Captain's Cap 1 Wearable" texture="Content/Items/Jobgear/headgears.png" limb="Head" hidewearablesoftype="Hair" inheritlimbdepth="true" inheritscale="true" ignorelimbscale="true" scale="0.7" hidelimb="false" sourcerect="12,130,89,50" origin="0.5,1.0" />
+      <SkillModifier skillidentifier="helm" skillvalue="10" />
+      <damagemodifier afflictionidentifiers="blunttrauma,lacerations,bitewounds" armorsector="0.0,360.0" damagemultiplier="0.9" />
+    </Wearable>
+    <CustomInterface canbeselected="false" drawhudwhenequipped="true" allowuioverlap="true">
+      <GuiFrame relativesize="0.14,0.15" anchor="CenterLeft" pivot="BottomLeft" relativeoffset="0.006,0.19" style="ItemUI" />
+      <Button text="ABITO">
+        <StatusEffect target="This" type="OnUse" stackable="true">
+          <Hook name="eurusleave" custom="thing" />
+        </StatusEffect>
+      </Button>
+    </CustomInterface>
+  </Item>
+
   <Item name="Return Device" identifier="returndevice" category="Equipment" tags="mediumitem,clothing,mobilecontainer" scale="0.5" cargocontaineridentifier="metalcrate" allowasextracargo="true" description="" >
     <InventoryIcon texture="Content/Items/InventoryIconAtlas.png" sourcerect="64,0,64,64" origin="0.5,0.5" />
     <Sprite texture="Content/Items/Tools/tools.png" sourcerect="227,163,48,24" depth="0.55" origin="0.5,0.5" />

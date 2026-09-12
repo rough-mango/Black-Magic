@@ -15,10 +15,16 @@ namespace SimulacrumNoCollision
         private readonly Harmony harmony;
 
         private static readonly Identifier[] AlwaysIgnoredSpecies = new[] { "illusion_chimera".ToIdentifier() };
+        private static readonly Identifier[] AlwaysIgnoredSpeciesFlight = new[] { "illusion_chimera".ToIdentifier() };
 
         private static bool IsAlwaysIgnoredCreature(Character character)
         {
             return character != null && AlwaysIgnoredSpecies.Contains(character.SpeciesName);
+        }
+
+        private static bool IsAlwaysIgnoredCreatureFlight(Character character)
+        {
+            return character != null && AlwaysIgnoredSpeciesFlight.Contains(character.SpeciesName);
         }
 
         public SimulacrumNoCollisionPatch()
@@ -56,6 +62,10 @@ namespace SimulacrumNoCollision
 
                     __result = true;
                 }
+                else if (character.CharacterHealth.GetAfflictionStrength("slow", "flightimmunity", true) > 0)
+                {
+                    __result = true;
+                }
             }
         }
 
@@ -65,6 +75,7 @@ namespace SimulacrumNoCollision
             static bool Prefix(Character __instance, Limb hitLimb, ref AttackResult __result)
             {
                 if (!IsAlwaysIgnoredCreature(__instance)) { return true; }
+                if (__instance.CharacterHealth.GetAfflictionStrength("slow", "flightimmunity", true) == 0) { return true; }
 
                 __result = new AttackResult(new List<Affliction>(), hitLimb);
                 return false;
