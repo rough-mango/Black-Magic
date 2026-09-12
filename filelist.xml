@@ -8,8 +8,8 @@
   <Item file="%ModDir%/xml/spells.xml" />
   <Item file="%ModDir%/xml/items.xml" />
   <Jobs file="%ModDir%/xml/magejob.xml" />
-  <Character file="%ModDir%/xml/illusion_chimera.xml" />
-  <Character file="%ModDir%/xml/flightorb.xml" />
+  <Character file="%ModDir%/xml/illusion_chimera/illusion_chimera.xml" />
+  <Character file="%ModDir%/xml/flightorb/flightorb.xml" />
   <BeaconStation file="%ModDir%/BeaconStation_headspacetest.sub" />
   <Structure file="%ModDir%/structure.xml" />
   <BeaconStation file="%ModDir%/./headspace.sub" />

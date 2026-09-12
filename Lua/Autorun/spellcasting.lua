@@ -1018,11 +1018,7 @@ if SERVER then
     Hook.Patch("Barotrauma.HumanAIController", "IsFriendly", {"Barotrauma.Character", "Barotrauma.Character", "System.Boolean", "System.Boolean"}, function(instance, ptable)
         if ptable["other"].SpeciesName == "illusion_chimera" and ptable["me"].CharacterHealth.GetAfflictionStrength('slow', 'simulacrum', true) == 0 then
             return true
-        end
-    end, Hook.HookMethodType.After)
-
-    Hook.Patch("Barotrauma.HumanAIController", "IsFriendly", {"Barotrauma.Character", "Barotrauma.Character", "System.Boolean", "System.Boolean"}, function(instance, ptable)
-        if ptable["other"].CharacterHealth.GetAfflictionStrength('slow', 'flightimmunity', true) == 1 then
+        elseif ptable["other"].CharacterHealth.GetAfflictionStrength('slow', 'flightimmunity', true) == 1 then
             return true
         end
     end, Hook.HookMethodType.After)
