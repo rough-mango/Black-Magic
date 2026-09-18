@@ -97,7 +97,7 @@
 
 <Item name="Sagitta Spear" identifier="sagittaspear" category="Weapon" maxstacksize="32" maxstacksizecharacterinventory="6" interactthroughwalls="true" cargocontaineridentifier="metalcrate" tags="mediumitem,harpoonammo,handheldammo" Scale="0.5" nonplayerteaminteractable="True" >
     <InventoryIcon texture="Content/Items/InventoryIconAtlas.png" sourcerect="320,968,55,55" origin="0.5,0.5" />
-    <Sprite texture="%ModDir%/sprites/weapons_new.png" sourcerect="85,368,168,11" depth="0.55" origin="0.5,0.5" />
+    <Sprite texture="%ModDir%/sprites/magicsheet.png" sourcerect="85,368,168,12" depth="0.55" origin="0.5,0.5" />
     <Body width="160" height="10" density="30" />
     <Pickable slots="Any" msg="ItemMsgPickUpSelect" />
     <Projectile characterusable="false" launchimpulse="5" sticktocharacters="true" sticktoitems="true" sticktostructures="true" sticktodeflective="true" sticktodoors="true" sticktolighttargets="true">
@@ -105,6 +105,7 @@
         <Affliction identifier="lacerations" strength="25" />
         <Affliction identifier="bleeding" strength="25" />
         <Affliction identifier="stun" strength="0.5" />
+        <Sound file="%ModDir%/sounds/sagittahit.ogg" loop="true" volume="3" dontmuffle="false" />
       </Attack>
       <StatusEffect type="OnActive" target="UseTarget,This" checkconditionalalways="true" comparison="And" disabledeltatime="true">
         <Conditional Snapped="false" />
@@ -117,6 +118,8 @@
       </StatusEffect>
       <StatusEffect type="OnPicked" target="This">
         <Remove />
+      </StatusEffect>
+      <StatusEffect type="OnImpact" target="This">
       </StatusEffect>
     </Projectile>
     <Upgrade gameversion="0.10.0.0" scale="0.5" />
@@ -164,6 +167,34 @@
     <aitarget sightrange="5000" soundrange="500" fadeouttime="5" />
   </Item>
 
+<Item name="Augere" identifier="augere" category="Equipment" Tags="smallitem,simpletool,tool,electricalrepairtool,screwdriveritem,electricalrepairtool,screwdriveritem" cargocontaineridentifier="metalcrate" Scale="0.5" nonplayerteaminteractable="True">
+    <Upgrade gameversion="0.10.0.0" scale="0.5" />
+    <Sprite texture="Content/Items/Tools/tools.png" sourcerect="154,22,158,77" depth="0.55" origin="999,999" />
+    <Body width="150" height="77" density="25" />
+    <RangedWeapon reload="1" />
+    <Holdable slots="RightHand" controlpose="true" aimpos="40,15" handle2="0,0" msg="ItemMsgPickUpSelect" >
+      <StatusEffect type="OnUse" target="This" aimpos="60,15" SpeedMultiplier="0" setvalue="true" >
+        <ParticleEmitter particle="augeredot1" AngleMax="360" ScaleMultiplier="1,1" ParticlesPerSecond="2" ColorMultiplier="255,255,255,255" />
+      </StatusEffect>
+    </Holdable>
+    <aitarget sightrange="5000" soundrange="500" fadeouttime="5" />
+  </Item>
+
+<Item name="Augere Pulse" identifier="augerepulse" description="" category="Weapon" Tags="smallitem,explosive,demolitionsexpert" maxstacksize="32" maxstacksizecharacterinventory="8" Scale="0.5" cargocontaineridentifier="explosivecrate" impactsoundtag="impact_soft" nonplayerteaminteractable="True">
+    <InventoryIcon texture="Content/Items/InventoryIconAtlas.png" sourcerect="960,69,64,56" origin="0.5,0.5" />
+    <Sprite texture="Content/Items/Weapons/weapons_new.png" depth="0.55" sourcerect="204,476,50,34" origin="999,999" />
+    <Body width="50" height="30" density="0" gravityscale="0.01" />
+    <Throwable characterusable="false" slots="Any,RightHand,LeftHand" canbecombined="true" removeoncombined="true" throwforce="3.5" aimpos="35,-10" msg="ItemMsgPickUpSelect">
+      <StatusEffect type="Always" target="This" Condition="-200" >
+        <ParticleEmitter particle="augerepulse1" AngleMax="360" ScaleMultiplier="1,1" ParticlesPerSecond="3" ColorMultiplier="255,255,255,255" />
+        <ParticleEmitter particle="augeresmoke1" AngleMax="360" ScaleMultiplier="1,1" ParticlesPerSecond="3" ColorMultiplier="255,255,255,255" />
+      </StatusEffect>
+      <StatusEffect type="OnBroken" target="This">
+        <Remove />
+      </StatusEffect>
+    </Throwable>
+  </Item>
+
 <Item name="Restituo" identifier="restituo" category="Equipment" Tags="smallitem,weldingequipment,tool,mountableweapon" cargocontaineridentifier="metalcrate" description="" Scale="0.5" nonplayerteaminteractable="True" >
     <InventoryIcon texture="Content/Items/InventoryIconAtlas.png" sourcerect="64,64,64,64" origin="0.5,0.5" />
     <Sprite texture="Content/Items/Tools/tools.png" sourcerect="0,3,152,88" depth="0.55" origin="999,999" />
@@ -179,6 +210,30 @@
       <sound file="Content/Items/Tools/WeldingLoop.ogg" type="OnUse" range="500.0" loop="true" />
       <StatusEffect type="OnUse" targettype="This" Condition="-15.0" />
       <StatusEffect type="OnBroken" targettype="This" >
+        <Remove />
+      </StatusEffect>
+      <Fixable identifier="structure" />
+      <NonFixable identifier="thalamus,ice" />
+      <LightComponent LightColor="255,229,178,100" Range="150" Flicker="0.5">
+        <sprite texture="Content/Items/Electricity/lightsprite.png" origin="0.5,0.5" />
+      </LightComponent>
+    </RepairTool>
+  </Item>
+
+<Item name="Restituo" identifier="exemplum_restituo" category="Equipment" Tags="smallitem,weldingequipment,tool,mountableweapon" cargocontaineridentifier="metalcrate" description="" Scale="0.5" >
+    <InventoryIcon texture="Content/Items/InventoryIconAtlas.png" sourcerect="64,64,64,64" origin="0.5,0.5" />
+    <Sprite texture="Content/Items/Tools/tools.png" sourcerect="0,3,152,88" depth="0.55" origin="999,999" />
+    <Body width="150" height="60" density="25" />
+    <Holdable slots="Any,RightHand+LeftHand" controlpose="true" aimpos="60,0" msg="ItemMsgPickUpSelect" />
+    <RepairTool firedamage="10.0" structurefixamount="2.0" range="300" barrelpos="0,0" particles="weld" repairmultiple="true" repairthroughwalls="false" combatpriority="3" levelwallfixamount="-0.425" targetforce="10">
+      <ParticleEmitterHitStructure particle="GlowDot" particlespersecond="60" emitinterval="0.7" particleamount="10" scalemin="0.9" scalemax="1.0" anglemin="0" anglemax="360" velocitymin="10" velocitymax="50" />
+      <ParticleEmitterHitStructure particle="MistSmoke" particlespersecond="20" anglemin="-10" anglemax="10" velocitymin="0" velocitymax="50" />
+      <ParticleEmitterHitStructure particle="fixfoam" anglemax="360" velocitymin="20" velocitymax="20" particlespersecond="10" />
+      <ParticleEmitterHitItem identifiers="door,hatch,ductblock" particle="weldspark" particlespersecond="200" anglemin="-40" anglemax="40" velocitymin="200" velocitymax="800" />
+      <ParticleEmitterHitItem identifiers="door,hatch,ductblock" particle="MistSmoke" particlespersecond="20" anglemin="-10" anglemax="10" velocitymin="10" velocitymax="100" />
+      <ParticleEmitterHitCharacter particle="fleshsmoke" particlespersecond="3" anglemin="-5" anglemax="5" velocitymin="0" velocitymax="50" />
+      <sound file="Content/Items/Tools/WeldingLoop.ogg" type="OnUse" range="500.0" loop="true" />
+      <StatusEffect type="OnInserted" targettype="This" >
         <Remove />
       </StatusEffect>
       <Fixable identifier="structure" />
@@ -303,6 +358,7 @@
     <Projectile characterusable="false" launchimpulse="25" sticktocharacters="true" sticktoitems="true" sticktostructures="true" sticktodeflective="true" sticktodoors="true" sticktolighttargets="true">
       <Attack structuredamage="0" itemdamage="0" targetforce="-25" severlimbsprobability="0">
         <Affliction identifier="stun" strength="2" />
+        <Sound file="%ModDir%/sounds/armishit.ogg" loop="true" volume="3" dontmuffle="false" />
       </Attack>
 
       <StatusEffect type="OnImpact" target="This" >
@@ -511,6 +567,36 @@
     </RepairTool>
   </Item>
 
+<Item name="Clavis" identifier="clavis" category="Equipment" Tags="smallitem,weapon,gun,mountableweapon" cargocontaineridentifier="metalcrate" Scale="0.5" nonplayerteaminteractable="True">
+    <Upgrade gameversion="0.10.0.0" scale="0.5" />
+    <Sprite texture="Content/Items/Tools/tools.png" sourcerect="154,22,158,77" depth="0.55" origin="999,999" />
+    <Body width="150" height="77" density="25" />
+    <RangedWeapon reload="0.00001" />
+    <Holdable slots="RightHand" controlpose="false" aimpos="40,0" handle2="0,0" msg="ItemMsgPickUpSelect" >
+
+        <StatusEffect type="OnUse" target="Character" SpeedMultiplier="0" setvalue="true" aimpos="40,0" >
+          <ParticleEmitter particle="clavis1" AngleMax="360" ScaleMultiplier="1,1" ParticlesPerSecond="8" ColorMultiplier="255,255,255,255" />
+        </StatusEffect>
+
+        <StatusEffect type="Always" target="This,Character" aimpos="60,0" >
+          <Conditional leftclavis="gt 0" />
+          <Sound file="%ModDir%/sounds/handsign.ogg" loop="true" volume="3" dontmuffle="false" />
+        </StatusEffect>
+
+        <StatusEffect type="Always" target="This,Character" aimpos="40,15" >
+          <Conditional upclavis="gt 0" />
+          <Sound file="%ModDir%/sounds/handsign.ogg" loop="true" volume="3" dontmuffle="false" />
+        </StatusEffect>
+
+        <StatusEffect type="Always" target="This,Character" aimpos="40,-20" >
+          <Conditional downclavis="gt 0" />
+          <Sound file="%ModDir%/sounds/handsign.ogg" loop="true" volume="3" dontmuffle="false" />
+        </StatusEffect>
+
+    </Holdable>
+    <aitarget sightrange="5000" soundrange="500" fadeouttime="5" />
+  </Item>
+
 <Item name="Sanguine Restituo" identifier="sanguinerestituo" category="Equipment" Tags="smallitem,weldingequipment,tool,mountableweapon" cargocontaineridentifier="metalcrate" description="" Scale="0.5" nonplayerteaminteractable="True" >
     <InventoryIcon texture="Content/Items/InventoryIconAtlas.png" sourcerect="64,64,64,64" origin="0.5,0.5" />
     <Sprite texture="Content/Items/Tools/tools.png" sourcerect="0,3,152,88" depth="0.55" origin="999,999" />
@@ -525,6 +611,166 @@
         <ParticleEmitter particle="blooddrop" particlespersecond="80" scalemin="0.7" scalemax="0.55" velocitymin="0" velocitymax="40" anglemin="0" anglemax="360" collisionradius="10" usecollision="True" deleteoncollision="False" />
       </StatusEffect>
     </Holdable>
+  </Item>
+
+<Item name="Exemplum" identifier="exemplum" category="Equipment" Tags="smallitem,weapon,gun,mountableweapon" cargocontaineridentifier="metalcrate" Scale="0.5" nonplayerteaminteractable="True">
+    <Upgrade gameversion="0.10.0.0" scale="0.5" />
+    <Sprite texture="Content/Items/Tools/tools.png" sourcerect="154,22,158,77" depth="0.55" origin="999,999" />
+    <Body width="150" height="77" density="25" />
+    <RangedWeapon reload="1" />
+    <Holdable slots="RightHand" controlpose="true" aimpos="40,15" handle2="0,0" msg="ItemMsgPickUpSelect" >
+        <StatusEffect type="OnUse" target="This" aimpos="50,15"/>
+
+        <StatusEffect type="Always" target="This" >
+          <ParticleEmitter particle="exemplum1" AngleMax="360" ScaleMultiplier="0.1,0.1" ParticleAmount="5" ParticlesPerSecond="5" ColorMultiplier="255,255,255,255" />
+        </StatusEffect>
+
+        <StatusEffect type="OnUse" target="This" delay="0.1" Interval="10">
+          <Sound file="%ModDir%/sounds/snap.ogg" loop="false" volume="3" dontmuffle="false" />
+          <ParticleEmitter particle="exemplum2" AngleMax="360" ScaleMultiplier="0.3,0.3" ParticleAmount="1" ParticlesPerSecond="5" ColorMultiplier="255,255,255,255" />
+        </StatusEffect>
+        <StatusEffect type="OnUse" target="This" delay="0.3" >
+          <Remove />
+        </StatusEffect>
+    </Holdable>
+    <aitarget sightrange="5000" soundrange="500" fadeouttime="5" />
+  </Item>
+
+<Item name="Trabem Mortis" identifier="trabemmortis" category="Equipment" Tags="smallitem,cuttingequipment,tool,mountableweapon" cargocontaineridentifier="metalcrate" description="" Scale="0.5" impactsoundtag="impact_metal_light">
+    <InventoryIcon texture="Content/Items/InventoryIconAtlas.png" sourcerect="704,0,64,64" origin="0.5,0.5" />
+    <Sprite texture="Content/Items/Tools/tools.png" sourcerect="0,166,159,87" depth="0.55" origin="999,999" />
+    <Body radius="40" width="60" density="25" />
+    <Holdable slots="RightHand" controlpose="true" aimpos="60,0" handle1="-60,-21" handle2="-21,-20" msg="ItemMsgPickUpSelect" >
+      <StatusEffect type="OnUse" target="This" >
+        <ParticleEmitter particle="trabemmortissphere" AngleMax="360" ScaleMin="0.2" ScaleMax="0.2" ScaleMultiplier="0.1,0.1" ParticleAmount="1" ParticlesPerSecond="1" ColorMultiplier="255,255,255,255" UseTracerPoints="True" />
+      </StatusEffect>
+      <StatusEffect type="OnUse" target="This" interval="20">
+        <sound file="%ModDir%/sounds/trabemfire.ogg" type="OnUse" range="750.0" loop="false" />
+      </StatusEffect>
+    </Holdable>
+    <RepairTool firedamage="10.0" structurefixamount="-50" range="9999" barrelpos="0,0" combatpriority="5" repairmultiple="true" repairthroughwalls="true" maxoverlappingwalldist="0.0" repairthroughholes="true" levelwallfixamount="-50.0" targetforce="1000">
+      <StatusEffect type="OnSuccess" targettype="UseTarget" targets="weldable" Stuck="-100.0" />
+      <StatusEffect type="OnSuccess" targettype="UseTarget" Condition="-100.0" />
+      <StatusEffect type="OnSuccess" targettype="Limb" severlimbsprobability="1">      
+        <Affliction identifier="burn" amount="160.0" />
+        <Affliction identifier="lacerations" amount="160.0" />
+        <Affliction identifier="stun" amount="10.0" />
+      </StatusEffect>
+      <ParticleEmitter particle="trabemmortisbeam" ScaleMultiplier="0.5,0.5" copyentityangle="true" ParticleAmount="1" ParticlesPerSecond="1" />
+      <ParticleEmitterHitStructure particle="plasmaspark" particlespersecond="100" anglemin="-40" anglemax="40" velocitymin="100" velocitymax="800" />
+      <ParticleEmitterHitStructure particle="plasmasmoke" particlespersecond="3" anglemin="-5" anglemax="5" velocitymin="10" velocitymax="20" />
+      <ParticleEmitterHitItem identifiers="door,hatch,ductblock" particle="plasmaspark" particlespersecond="100" anglemin="-40" anglemax="40" velocitymin="100" velocitymax="800" />
+      <ParticleEmitterHitItem identifiers="door,hatch,ductblock" particle="plasmasmoke" particlespersecond="3" anglemin="-5" anglemax="5" velocitymin="10" velocitymax="100" />
+      <ParticleEmitterHitItem identifiers="ore" particle="iceshards" particlespersecond="5" anglemin="-40" anglemax="40" velocitymin="10" velocitymax="300" scalemin="0.5" scalemax="1.0" />
+      <ParticleEmitterHitCharacter particle="fleshsmoke" particlespersecond="3" anglemin="-5" anglemax="5" velocitymin="0" velocitymax="50" />
+      <sound file="%ModDir%/sounds/trabem.ogg" volume="5" type="OnUse" range="750.0" loop="true" />
+      <Fixable identifier="structure" />
+      <LightComponent LightColor="204,178,255,100" range="150" Flicker="0.5">
+        <sprite texture="Content/Items/Electricity/lightsprite.png" origin="0.5,0.5" />
+      </LightComponent>      
+      <LightComponent LightColor="1.0,1.0,1.0,1.0" range="999" Flicker="0">
+        <LightTexture texture="%ModDir%/sprites/trabemmortistest.png" origin="-0.001, 0.5" size="1.0,0.5" />
+      </LightComponent>
+      <StatusEffect type="OnUse" targettype="This" Condition="-15.0" />
+
+      <StatusEffect type="OnBroken" target="This">
+        <Remove />
+      </StatusEffect>
+    </RepairTool>
+    <aitarget sightrange="2000" soundrange="500" fadeouttime="3" />
+  </Item>
+
+<Item name="Nuclei Ruina" identifier="nucleiruina" category="Equipment" Tags="smallitem,weapon,gun,mountableweapon" cargocontaineridentifier="metalcrate" Scale="0.5" nonplayerteaminteractable="True">
+    <Upgrade gameversion="0.10.0.0" scale="0.5" />
+    <Sprite texture="Content/Items/Tools/tools.png" sourcerect="154,22,158,77" depth="0.55" origin="999,999" />
+    <Body width="150" height="77" density="25" />
+    <RangedWeapon reload="1" />
+    <Holdable slots="RightHand" controlpose="true" aimpos="25,-10" handle2="0,0" msg="ItemMsgPickUpSelect" >
+
+        <StatusEffect type="Always" target="This">
+          <ParticleEmitter particle="nasonovsparkles" AngleMax="360" ScaleMultiplier="1,1" ParticleAmount="1" ParticlesPerSecond="1" ColorMultiplier="255,255,255,255" />
+        </StatusEffect>
+
+        <StatusEffect type="OnUse" target="This" Interval="10" aimpos="50,-10">
+          <Sound file="%ModDir%/sounds/snap.ogg" loop="false" volume="3" dontmuffle="false" />
+        </StatusEffect>
+        <StatusEffect type="OnUse" target="This" delay="0.3" Interval="10">
+          <Remove/>
+        </StatusEffect>
+    </Holdable>
+    <RangedWeapon reload="0.1" launchimpulse="0.2" barrelpos="85,14" spread="0" unskilledspread="0" combatPriority="60" drawhudwhenequipped="true" crosshairscale="0.2">
+      <Crosshair texture="Content/Items/Weapons/Crosshairs.png" sourcerect="0,256,256,256" />
+      <CrosshairPointer texture="Content/Items/Weapons/Crosshairs.png" sourcerect="256,256,256,256" />
+      <RequiredItems items="harpoonammo" type="Contained" msg="ItemMsgSpearRequired" />
+      <RequiredSkill identifier="weapons" level="30" />
+    </RangedWeapon>
+    <ItemContainer itempos="0,0" iteminterval="0,0" hideitems="false" capacity="1" maxstacksize="1" containedstateindicatorslot="0" containedstateindicatorstyle="spear" containedspritedepths="0.551,0.552,0.553,0.554,0.555,0.556">
+      <Containable items="harpoonammo" />
+      <SlotIcon slotindex="0" texture="Content/UI/StatusMonitorUI.png" sourcerect="0,448,64,64" origin="0.5,0.5" />
+      <SlotIcon slotindex="1" texture="Content/UI/StatusMonitorUI.png" sourcerect="320,448,64,64" origin="0.5,0.5" />   
+    </ItemContainer>
+    <aitarget sightrange="5000" soundrange="500" fadeouttime="5" />
+  </Item>
+
+<Item name="Nucleus" identifier="nucleusball" category="Weapon" maxstacksize="32" maxstacksizecharacterinventory="6" interactthroughwalls="true" cargocontaineridentifier="metalcrate" tags="mediumitem,harpoonammo,handheldammo" Scale="0.5" nonplayerteaminteractable="True" >
+    <InventoryIcon texture="Content/Items/InventoryIconAtlas.png" sourcerect="320,968,55,55" origin="0.5,0.5" />
+    <Sprite texture="%ModDir%/sprites/weapons_new.png" sourcerect="85,368,1,1" depth="0.55" origin="0.5,0.5" />
+    <Body width="160" height="10" density="30" gravityscale="0" />
+    <Pickable slots="Any" msg="ItemMsgPickUpSelect" />
+    <Projectile characterusable="false" launchimpulse="3" sticktocharacters="true" sticktoitems="true" sticktostructures="true" sticktodeflective="true" sticktodoors="true" sticktolighttargets="true">
+      <Attack structuredamage="0" itemdamage="0" targetforce="-25" severlimbsprobability="0">
+        <Affliction identifier="stun" strength="2" />
+      </Attack>
+
+      <StatusEffect type="OnImpact" target="This" delay="1" >
+        <Explosion range="100.0" force="-1000" shockwave="false" smoke="false" flames="false" sparks="false" underwaterbubble="false" camerashake="0.0" />
+        <ParticleEmitter particle="nucleiruina1" AngleMax="360" ScaleMultiplier="2,2" ParticleAmount="5" ParticlesPerSecond="5" ColorMultiplier="255,255,255,255" />
+        <ParticleEmitter particle="nucleiruina2" AngleMax="360" ScaleMultiplier="0.5,0.5" ParticleAmount="5" ParticlesPerSecond="5" ColorMultiplier="255,255,255,255" />
+        <ParticleEmitter particle="nucleiruina3" AngleMax="360" ScaleMultiplier="1,1" ParticleAmount="5" ParticlesPerSecond="2" ColorMultiplier="255,255,255,255" />
+      </StatusEffect>
+      <StatusEffect type="OnImpact" target="This" delay="1.5" >
+        <Explosion range="100.0" force="-1000" shockwave="false" smoke="false" flames="false" sparks="false" underwaterbubble="false" camerashake="0.0" />
+        <ParticleEmitter particle="nucleiruina1" AngleMax="360" ScaleMultiplier="2,2" ParticleAmount="5" ParticlesPerSecond="5" ColorMultiplier="255,255,255,255" />
+        <ParticleEmitter particle="nucleiruina2" AngleMax="360" ScaleMultiplier="0.5,0.5" ParticleAmount="5" ParticlesPerSecond="5" ColorMultiplier="255,255,255,255" />
+        <ParticleEmitter particle="nucleiruina3" AngleMax="360" ScaleMultiplier="1,1" ParticleAmount="5" ParticlesPerSecond="2" ColorMultiplier="255,255,255,255" />
+      </StatusEffect>
+      <StatusEffect type="OnImpact" target="This" delay="2" >
+        <Explosion range="100.0" force="-1000" shockwave="false" smoke="false" flames="false" sparks="false" underwaterbubble="false" camerashake="0.0" />
+        <ParticleEmitter particle="nucleiruina1" AngleMax="360" ScaleMultiplier="2,2" ParticleAmount="5" ParticlesPerSecond="5" ColorMultiplier="255,255,255,255" />
+        <ParticleEmitter particle="nucleiruina2" AngleMax="360" ScaleMultiplier="0.5,0.5" ParticleAmount="5" ParticlesPerSecond="5" ColorMultiplier="255,255,255,255" />
+        <ParticleEmitter particle="nucleiruina3" AngleMax="360" ScaleMultiplier="1,1" ParticleAmount="5" ParticlesPerSecond="2" ColorMultiplier="255,255,255,255" />
+      </StatusEffect>
+      <StatusEffect type="OnImpact" target="This" delay="2.5" >
+        <Explosion range="100.0" force="-1000" shockwave="false" smoke="false" flames="false" sparks="false" underwaterbubble="false" camerashake="0.0" />
+        <ParticleEmitter particle="nucleiruina1" AngleMax="360" ScaleMultiplier="5,5" ParticleAmount="20" ParticlesPerSecond="20" ColorMultiplier="255,255,255,255" />
+        <ParticleEmitter particle="nucleiruina2" AngleMax="360" ScaleMultiplier="1,1" ParticleAmount="20" ParticlesPerSecond="20" ColorMultiplier="255,255,255,255" />
+        <ParticleEmitter particle="nucleiruina3" AngleMax="360" ScaleMultiplier="1,1" ParticleAmount="5" ParticlesPerSecond="2" ColorMultiplier="255,255,255,255" />
+      </StatusEffect>
+
+      <StatusEffect type="OnImpact" target="This" delay="3" >
+        <Explosion range="1500.0" structuredamage="600" itemdamage="1000" ballastfloradamage="1000" force="50.0" severlimbsprobability="2" debris="true" decal="explosion" decalsize="1.0" camerashake="1000" camerashakerange="50000" flashrange="10000" flashduration="10.0" screencolor="255,255,255,255" screencolorrange="5000" screencolorduration="10.0" penetration="0.6">
+          <Affliction identifier="explosiondamage" strength="1000" />
+          <Affliction identifier="burn" strength="1000" />
+          <Affliction identifier="radiationsickness" strength="100" />
+          <Affliction identifier="bleeding" strength="40" probability="0.05" dividebylimbcount="false" />
+          <Affliction identifier="stun" strength="30" />
+        </Explosion>
+        <ParticleEmitter particle="underwaterexplosion" anglemin="0" anglemax="360" particleamount="3" velocitymin="0" velocitymax="0" scalemin="15" scalemax="15" />
+        <SpawnItem identifier="nuclearaftereffectemitter" spawnposition="This" />
+      </StatusEffect>
+
+      <StatusEffect type="OnNotContained" target="This" Condition="-10" />
+      <StatusEffect type="OnBroken" target="This">
+        <Remove />
+      </StatusEffect>
+      <StatusEffect type="OnPicked" target="This">
+        <Remove />
+      </StatusEffect>
+      <StatusEffect type="Always" target="This" >
+        <ParticleEmitter particle="nucleiruina1" AngleMax="360" ScaleMultiplier="0.5,0.5" ParticleAmount="3" ParticlesPerSecond="5" ColorMultiplier="255,255,255,255" />
+      </StatusEffect>
+    </Projectile>
+    <Upgrade gameversion="0.10.0.0" scale="0.5" />
   </Item>
 
 <Item name="Crucio" identifier="cruciatus" category="Equipment" Tags="smallitem,weldingequipment,tool,mountableweapon" cargocontaineridentifier="metalcrate" description="" Scale="0.5" nonplayerteaminteractable="True" >

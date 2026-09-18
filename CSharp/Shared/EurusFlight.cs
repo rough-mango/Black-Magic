@@ -39,7 +39,7 @@ namespace EurusFlight
             {
                 Character character = __instance.Character;
                 if (character == null) { return; }
-                if (character.SpeciesName != "flightorb".ToIdentifier()) { return; }
+                if (character.SpeciesName != "flightorb".ToIdentifier() && character.SpeciesName != "matosade_worm".ToIdentifier()) { return; }
 
                 __instance.inWater = true;
                 __instance.headInWater = true;
@@ -56,7 +56,7 @@ namespace EurusFlight
             static void Postfix(AnimController __instance, ref bool __result)
             {
                 if (__instance?.Character == null) { return; }
-                if (__instance.Character.SpeciesName != "flightorb".ToIdentifier()) { return; }
+                if (__instance.Character.SpeciesName != "flightorb".ToIdentifier() && __instance.character.SpeciesName != "matosade_worm".ToIdentifier()) { return; }
                 __result = false;
             }
         }

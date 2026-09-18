@@ -149,6 +149,51 @@
     </Affliction>
 
     <Affliction
+        name="UPCLAVIS"
+        identifier="upclavis"
+        description="magic time"
+        type="slow" 
+        limbspecific="false" 
+        indicatorlimb="Head" 
+        activationthreshold="0" 
+        showiconthreshold="0.05" 
+        showinhealthscannerthreshold="0.05" 
+        maxstrength="10">
+        <icon texture="%ModDir%/sprites/Afflictions.png" sourcerect="768,0,128,128" origin="0,0"/> <!-- I stole this from Real Sonar -->
+        <Effect minstrength="0" maxstrength="10" strengthchange="-1" />
+    </Affliction>
+
+    <Affliction
+        name="DOWNCLAVIS"
+        identifier="downclavis"
+        description="magic time"
+        type="slow" 
+        limbspecific="false" 
+        indicatorlimb="Head" 
+        activationthreshold="0" 
+        showiconthreshold="0.05" 
+        showinhealthscannerthreshold="0.05" 
+        maxstrength="10">
+        <icon texture="%ModDir%/sprites/Afflictions.png" sourcerect="768,0,128,128" origin="0,0"/> <!-- I stole this from Real Sonar -->
+        <Effect minstrength="0" maxstrength="10" strengthchange="-1" />
+    </Affliction>
+
+    <Affliction
+        name="LEFTCLAVIS"
+        identifier="leftclavis"
+        description="magic time"
+        type="slow" 
+        limbspecific="false" 
+        indicatorlimb="Head" 
+        activationthreshold="0" 
+        showiconthreshold="0.05" 
+        showinhealthscannerthreshold="0.05" 
+        maxstrength="10">
+        <icon texture="%ModDir%/sprites/Afflictions.png" sourcerect="768,0,128,128" origin="0,0"/> <!-- I stole this from Real Sonar -->
+        <Effect minstrength="0" maxstrength="10" strengthchange="-1" />
+    </Affliction>
+
+    <Affliction
         name="SANGUINE"
         identifier="sanguine"
         description="magic time"
@@ -823,9 +868,38 @@
       </Effect>
       <Effect minstrength="2" maxstrength="3" strengthchange="-999">
       </Effect>
-      <Effect minstrength="0" maxstrength="1" >
-        <StatusEffect target="Character" setvalue="true">
+      <Effect minstrength="0" maxstrength="1" MinResistance="100" MaxResistance="100" resistancefor="damage,stun,bleeding,burn" >
+        <StatusEffect target="Character" setvalue="true" >
           <Affliction identifier="pressurestabilized" strength="1"/> 
+        </StatusEffect>
+      </Effect>
+    </Affliction>
+
+    <Affliction identifier="exemplumshadow" showiconthreshold="0" showinhealthscannerthreshold="1000" maxstrength="100" type="slow" >
+      <Effect minstrength="98" maxstrength="100" strengthchange="-1" minspeedmultiplier="0" maxspeedmultiplier="0" setvalue="true">
+        <StatusEffect type="Always" target="Character" targetlimbs="Head" >
+          <ParticleEmitter particle="exemplum1" AngleMax="360" ScaleMultiplier="0.9,0.9" ParticleAmount="1" ParticlesPerSecond="1" CopyEntityAngle="True" CopyTargetAngle="True" ColorMultiplier="255,255,255,255" />
+        </StatusEffect>
+        <StatusEffect type="Always" target="Character" targetlimbs="Torso" >
+          <ParticleEmitter particle="exemplum1" AngleMax="360" ScaleMultiplier="0.9,0.9" ParticleAmount="1" ParticlesPerSecond="1" CopyEntityAngle="True" CopyTargetAngle="True" ColorMultiplier="255,255,255,255" />
+        </StatusEffect>
+        <StatusEffect type="Always" target="Character" targetlimbs="LeftLeg" >
+          <ParticleEmitter particle="exemplum1" AngleMax="360" ScaleMultiplier="0.9,0.9" ParticleAmount="1" ParticlesPerSecond="1" CopyEntityAngle="True" CopyTargetAngle="True" ColorMultiplier="255,255,255,255" />
+        </StatusEffect>
+      </Effect>
+      <Effect minstrength="96" maxstrength="97" strengthchange="-1" minspeedmultiplier="0" maxspeedmultiplier="0" setvalue="true">
+      </Effect>
+      <Effect minstrength="3" maxstrength="95" strengthchange="-1" >
+      </Effect>
+      <Effect minstrength="0" maxstrength="2" strengthchange="-1" minspeedmultiplier="0" maxspeedmultiplier="0" setvalue="true" >
+        <StatusEffect type="Always" target="Character" targetlimbs="Head" >
+          <ParticleEmitter particle="exemplum1" AngleMax="360" ScaleMultiplier="0.9,0.9" ParticleAmount="1" ParticlesPerSecond="1" CopyEntityAngle="True" CopyTargetAngle="True" ColorMultiplier="255,255,255,255" />
+        </StatusEffect>
+        <StatusEffect type="Always" target="Character" targetlimbs="Torso" >
+          <ParticleEmitter particle="exemplum1" AngleMax="360" ScaleMultiplier="0.9,0.9" ParticleAmount="1" ParticlesPerSecond="1" CopyEntityAngle="True" CopyTargetAngle="True" ColorMultiplier="255,255,255,255" />
+        </StatusEffect>
+        <StatusEffect type="Always" target="Character" targetlimbs="LeftLeg" >
+          <ParticleEmitter particle="exemplum1" AngleMax="360" ScaleMultiplier="0.9,0.9" ParticleAmount="1" ParticlesPerSecond="1" CopyEntityAngle="True" CopyTargetAngle="True" ColorMultiplier="255,255,255,255" />
         </StatusEffect>
       </Effect>
     </Affliction>

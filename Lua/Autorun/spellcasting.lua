@@ -28,6 +28,7 @@ if CLIENT then
     local moving = false
     local wasanorb = false
     local euruslastpos = nil
+    local lastselected = nil
 
     local frame = GUI.Frame(GUI.RectTransform(Vector2(1, 1)), nil)
     frame.CanBeFocused = false
@@ -82,8 +83,8 @@ if CLIENT then
         for _, characters in pairs(Character.CharacterList) do
             if characters.SpeciesName == "illusion_chimera" and Character.Controlled.CharacterHealth.GetAfflictionStrength('slow', 'simulacrum', true) == 0 then
                 characters.InvisibleTimer = 1
-            elseif characters.CharacterHealth.GetAfflictionStrength('slow', 'velohidden', true) > 0 or characters.CharacterHealth.GetAfflictionStrength('slow', 'flight', true) > 0 then
-                characters.InvisibleTimer = 1
+            elseif characters.CharacterHealth.GetAfflictionStrength('slow', 'velohidden', true) > 0 or characters.CharacterHealth.GetAfflictionStrength('slow', 'flight', true) > 0 or characters.CharacterHealth.GetAfflictionStrength('slow', 'exemplumshadow', true) > 98 then
+                characters.InvisibleTimer = 0.01
             elseif characters.CharacterHealth.GetAfflictionStrength('slow', 'flightimmunity', true) > 0 then
                 characters.InvisibleTimer = 0.01
             end
@@ -210,7 +211,7 @@ if CLIENT then
             elseif initiate_spell == true then
                 Timer.Wait(castspell, 100)
                 initiate_spell = false
-            elseif item2 == 'Backfire' or item2 == 'Ignis' or item2 == 'Sagitta' or item2 == 'Trickstus' or item2 == 'Restituo' or item2 == 'Memento' or item2 == 'Armis' or item2 == 'Telorum' or item2 == 'Percutiens' or item2 == 'Snarvindur' or item2 == 'Manus Dei' or item2 == 'Sanguine Restituo' or item2 == 'Crucio' or item2 == 'Obcillo' or item2 == 'Nocere' or item2 == 'Divello' or item2 == 'Observe' or item2 == 'Hystericus' or item2 == 'Simulacrum' or item2 == 'Dominus' or item2 == 'Velo' or item2 == 'Eurus' then
+            elseif item2 == 'Backfire' or item2 == 'Ignis' or item2 == 'Sagitta' or item2 == 'Trickstus' or item2 == 'Restituo' or item2 == 'Memento' or item2 == 'Armis' or item2 == 'Telorum' or item2 == 'Percutiens' or item2 == 'Snarvindur' or item2 == 'Manus Dei' or item2 == 'Sanguine Restituo' or item2 == 'Crucio' or item2 == 'Obcillo' or item2 == 'Nocere' or item2 == 'Divello' or item2 == 'Observe' or item2 == 'Hystericus' or item2 == 'Simulacrum' or item2 == 'Dominus' or item2 == 'Velo' or item2 == 'Eurus' or item2 == 'Augere' or item2 == 'Exemplum' or item2 == 'Trabem Mortis' or item2 == 'Nuclei Ruina' or item2 == 'Clavis' then
                 cooldown = true
             end
 
@@ -277,6 +278,15 @@ if CLIENT then
                 message.WriteString(finalmessage)
                 Networking.Send(message)
                 uniquecast = true
+
+            elseif item2 == 'Exemplum' and PlayerInput.PrimaryMouseButtonHeld() and uniquecast == false then
+                
+                local finalmessage = 'Exemplum,' .. Character.Controlled.Name
+                local message = Networking.Start("spelleffect")
+                message.WriteString(finalmessage)
+                Networking.Send(message)
+                uniquecast = true
+
             elseif item2 == 'Dominus' and PlayerInput.PrimaryMouseButtonHeld() and uniquecast == false then
                 
                 local closestdist = 2
@@ -505,7 +515,7 @@ if CLIENT then
         elseif tomeequip == true then
             if Character.Controlled.Inventory.GetItemInLimbSlot(InvSlotType.RightHand) == nil then return end
             local item2 = Character.Controlled.Inventory.GetItemInLimbSlot(InvSlotType.RightHand).Name
-            if item2 ~= 'Memento' and item2 ~= 'Sanguine Restituo' and item2 ~= 'Crucio' and item2 ~= 'Obcillo' and item2 ~= 'Nocere' then
+            if item2 ~= 'Memento' and item2 ~= 'Sanguine Restituo' and item2 ~= 'Crucio' and item2 ~= 'Obcillo' and item2 ~= 'Nocere' and item2 ~= 'Augere' then
                 local message = Networking.Start("spellcast")
                 message.WriteString("UNEQUIP")
                 Networking.Send(message)
@@ -546,6 +556,14 @@ if CLIENT then
                 message.WriteString("UNEQUIP")
                 Networking.Send(message)
                 uniquecast = false
+            elseif item2 == 'Augere' then
+                local finalmessage = 'Augere,' .. Character.Controlled.Name .. ',' .. 'nil'
+                local message = Networking.Start("spelleffect")
+                message.WriteString(finalmessage)
+                Networking.Send(message)
+                local message = Networking.Start("spellcast")
+                message.WriteString("UNEQUIP")
+                Networking.Send(message)
             end
             --menu.Visible = not menu.Visible
             menu_tempo.Visible = not menu_tempo.Visible
@@ -765,6 +783,30 @@ if CLIENT then
         end
     end)
 
+    Hook.Add("think", "augerefunction", function ()
+        if Character.Controlled == nil then return end
+        if Character.Controlled.Inventory.GetItemInLimbSlot(InvSlotType.RightHand) == nil then return end
+        local item = Character.Controlled.Inventory.GetItemInLimbSlot(InvSlotType.RightHand).Name
+        if item == 'Augere' then
+            if PlayerInput.PrimaryMouseButtonHeld() then
+                local selected = Character.Controlled.FocusedItem
+                if selected ~= lastselected then
+                    local finalmessage = 'Augere,' .. Character.Controlled.Name .. ',' .. tostring(selected.ID)
+                    local message = Networking.Start("spelleffect")
+                    message.WriteString(finalmessage)
+                    Networking.Send(message)
+                end
+                lastselected = selected
+            elseif lastselected ~= nil then
+                lastselected = nil
+                local finalmessage = 'Augere,' .. Character.Controlled.Name .. ',' .. 'nil'
+                local message = Networking.Start("spelleffect")
+                message.WriteString(finalmessage)
+                Networking.Send(message)
+            end
+        end
+    end)
+
     Networking.Receive("tempobarupdater", function(message)
         recievedtempo = tonumber(message.ReadString())
         progressbar.BarSize = recievedtempo
@@ -813,12 +855,21 @@ if SERVER then
     local flightPrefab = AfflictionPrefab.Prefabs["flight"]
     local flightimmunityPrefab = AfflictionPrefab.Prefabs["flightimmunity"]
     local flightanimationPrefab = AfflictionPrefab.Prefabs["flightanimation"]
+    local augerePrefab = ItemPrefab.GetItemPrefab("augere")
+    local augerepulsePrefab = ItemPrefab.GetItemPrefab("augerepulse")
+
+    local clavisPrefab = ItemPrefab.GetItemPrefab("clavis")
 
     local percutiensPrefab = ItemPrefab.GetItemPrefab("percutiens")
     local manusdeiPrefab = ItemPrefab.GetItemPrefab("manusdei")
     local manusdeifireballPrefab = ItemPrefab.GetItemPrefab("manusdeifireball")
     local sanguinerestituoPrefab = ItemPrefab.GetItemPrefab("sanguinerestituo")
     local sanguineafflictionPrefab = AfflictionPrefab.Prefabs["sanguine"]
+    local exemplumPrefab = ItemPrefab.GetItemPrefab("exemplum")
+    local exemplumshadowPrefab = AfflictionPrefab.Prefabs["exemplumshadow"]
+    local trabemmortisPrefab = ItemPrefab.GetItemPrefab("trabemmortis")
+    local nucleiruinaPrefab = ItemPrefab.GetItemPrefab("nucleiruina")
+    local nucleusPrefab = ItemPrefab.GetItemPrefab("nucleus")
 
     local cruciatusPrefab = ItemPrefab.GetItemPrefab("cruciatus")
     local cruciatusafflictionPrefabv1 = AfflictionPrefab.Prefabs["cruciatusv1"]
@@ -910,10 +961,16 @@ if SERVER then
         EESWSEENN = "Memento",
         ENEES = "Snarvindur",
         ENNE = "Eurus",
+        EESS = "Augere",
+
+        WWNW = "Clavis",
         
         NENWWSWNNE = "Percutiens",
         NWNNESEENESS = "Manus Dei",
         NNWSWNNEEESENNENWWSS = "Sanguine Restituo",
+        NWWNENWWSWNNNEESEN = "Exemplum",
+        NEENESENNWWNWSWSWNNNENNWNEEESE = "Trabem Mortis",
+        NNESENNWWSWNNWNEES = "Nuclei Ruina",
 
         SESW = "Cruciatus",
         SWWSEN = "Obcillo",
@@ -1002,6 +1059,9 @@ if SERVER then
     local observe_ticks = 0
 
     local eurus_ticks = 0
+
+    local augere_users = {}
+    local augere_ticks = 0
 
     local hystericus_victims = {}
     local hystericus_ticks = 0
@@ -1123,6 +1183,14 @@ if SERVER then
                             Entity.Spawner.AddItemToSpawnQueue(eurusPrefab, character.Inventory, nil, nil, function(item)
 
                             end)
+                        elseif value == 'Augere' then
+                            Entity.Spawner.AddItemToSpawnQueue(augerePrefab, character.Inventory, nil, nil, function(item)
+
+                            end)
+                        elseif value == 'Clavis' then
+                            Entity.Spawner.AddItemToSpawnQueue(clavisPrefab, character.Inventory, nil, nil, function(item)
+
+                            end)
                         elseif value == 'Percutiens' then
                             Entity.Spawner.AddItemToSpawnQueue(percutiensPrefab, character.Inventory, nil, nil, function(item)
 
@@ -1182,6 +1250,20 @@ if SERVER then
                         elseif value == 'Sanguine Restituo' then
                             Entity.Spawner.AddItemToSpawnQueue(sanguinerestituoPrefab, character.Inventory, nil, nil, function(item)
 
+                            end)
+                        elseif value == 'Exemplum' then
+                            Entity.Spawner.AddItemToSpawnQueue(exemplumPrefab, character.Inventory, nil, nil, function(item)
+
+                            end)
+                        elseif value == 'Trabem Mortis' then
+                            Entity.Spawner.AddItemToSpawnQueue(trabemmortisPrefab, character.Inventory, nil, nil, function(item)
+
+                            end)
+                        elseif value == 'Nuclei Ruina' then
+                            Entity.Spawner.AddItemToSpawnQueue(nucleiruinaPrefab, character.Inventory, nil, nil, function(item)
+                                Entity.Spawner.AddItemToSpawnQueue(nucleusPrefab, item.OwnInventory, nil, nil, function(item2)
+
+                                end)
                             end)
                         elseif value == 'Memento' then
                             Entity.Spawner.AddItemToSpawnQueue(mementoPrefab, character.Inventory, nil, nil, function(item)
@@ -1512,7 +1594,49 @@ if SERVER then
             target.Kill(CauseOfDeathType.Unknown)
             Entity.Spawner.AddEntityToRemoveQueue(target)
             target.Remove()
-
+        
+        elseif spell == 'Augere' then
+            if optional_cmd == 'nil' then
+                if augere_users[target.ID] ~= nil then
+                    local augereitem = nil
+                    for _, item in pairs(Item.ItemList) do
+                        if tostring(item.ID) == tostring(augere_users[target.ID]) then
+                            augereitem = item
+                        end
+                    end
+                    if augereitem.Prefab.Identifier == 'engine' or augereitem.Prefab.Identifier == 'largeengine' then
+                        local engineGui = augereitem.GetComponentString("Engine")
+                        engineGui.MaxForce = engineGui.MaxForce - 300
+                    elseif augereitem.Prefab.Identifier == 'pump' or augereitem.Prefab.Identifier == 'smallpump' then
+                        local pumpGui = augereitem.GetComponentString("Pump")
+                        pumpGui.MaxFlow = pumpGui.MaxFlow - 300
+                    elseif augereitem.Prefab.Identifier == 'reactor1' then
+                        local reactorGui = augereitem.GetComponentString("Reactor")
+                        reactorGui.MaxPowerOutput = reactorGui.MaxPowerOutput - 300
+                        reactorGui.MeltdownDelay = reactorGui.MeltdownDelay - 300
+                    end
+                end
+                augere_users[target.ID] = nil
+            else
+                augere_users[target.ID] = optional_cmd
+                local augereitem = nil
+                for _, item in pairs(Item.ItemList) do
+                    if tostring(item.ID) == tostring(optional_cmd) then
+                        augereitem = item
+                    end
+                end
+                if augereitem.Prefab.Identifier == 'engine' or augereitem.Prefab.Identifier == 'largeengine' then
+                    local engineGui = augereitem.GetComponentString("Engine")
+                    engineGui.MaxForce = engineGui.MaxForce + 300
+                elseif augereitem.Prefab.Identifier == 'pump' or augereitem.Prefab.Identifier == 'smallpump' then
+                    local pumpGui = augereitem.GetComponentString("Pump")
+                    pumpGui.MaxFlow = pumpGui.MaxFlow + 300
+                elseif augereitem.Prefab.Identifier == 'reactor1' then
+                    local reactorGui = augereitem.GetComponentString("Reactor")
+                    reactorGui.MaxPowerOutput = reactorGui.MaxPowerOutput + 300
+                    reactorGui.MeltdownDelay = reactorGui.MeltdownDelay + 300
+                end
+            end
 
         elseif spell == 'Cruciatus' and target ~= "STOP" then
             if target.Health < 0 then
@@ -1925,6 +2049,18 @@ if SERVER then
                     client.Character.CharacterHealth.ApplyAffliction(client.Character.AnimController.GetLimb(LimbType.Head), sanguineafflictionPrefab.Instantiate(3))
                 end
             end
+        elseif spell == 'Exemplum' then
+            local info = CharacterInfo("human", "Clone 1", "Clone 1", JobPrefab.Get("clone"))
+            local clone = Character.Create(info, Vector2(target.CurrentHull.WorldPosition.X + 40, target.CurrentHull.WorldPosition.Y), info.Name, 0, false, true)
+            clone.TeamID = CharacterTeamType.Team1
+            clone.GiveJobItems(false)
+            clone.CharacterHealth.ApplyAffliction(clone.AnimController.GetLimb(LimbType.Head), exemplumshadowPrefab.Instantiate(100))
+
+            local info2 = CharacterInfo("human", "Clone 2", "Clone 2", JobPrefab.Get("clone"))
+            local clone2 = Character.Create(info2, Vector2(target.CurrentHull.WorldPosition.X - 40, target.CurrentHull.WorldPosition.Y), info2.Name, 0, false, true)
+            clone2.TeamID = CharacterTeamType.Team1
+            clone2.GiveJobItems(false)
+            clone2.CharacterHealth.ApplyAffliction(clone2.AnimController.GetLimb(LimbType.Head), exemplumshadowPrefab.Instantiate(100))
         end
 
         function delayedHystericus()
@@ -1971,6 +2107,32 @@ if SERVER then
         end
     end)
 
+    Hook.Add("think", "exemplumspell", function ()
+
+        for _, characters in pairs(Character.CharacterList) do
+            if characters.JobIdentifier == "clone" and characters.CharacterHealth.GetAfflictionStrength('slow', 'exemplumshadow', true) == 0 then
+                characters.Kill(CauseOfDeathType.Unknown)
+                Entity.Spawner.AddEntityToRemoveQueue(characters)
+                characters.Remove()
+            end
+        end
+
+        for _, item in pairs(Item.ItemList) do
+            if item.Prefab.Identifier == 'exemplum_screwdriver' or item.Prefab.Identifier == 'exemplum_wrench' or item.Prefab.Identifier == 'exemplum_restituo' then
+                if item.ParentInventory == nil then
+                    Entity.Spawner.AddEntityToRemoveQueue(item)
+                    item.Remove()
+                elseif item.ParentInventory.Owner.Prefab.Identifier == 'human' then
+                    if item.ParentInventory.Owner.JobIdentifier ~= "clone" then
+                        Entity.Spawner.AddEntityToRemoveQueue(item)
+                        item.Remove()
+                    end
+                end
+            end
+        end
+        
+    end)
+
     Hook.Add("think", "cruciatusspell", function ()
         cruciatus_ticks = cruciatus_ticks + 1
         if cruciatus_ticks < 70 then return end
@@ -2012,6 +2174,39 @@ if SERVER then
             end
         end
         
+    end)
+
+    Hook.Add("think", "augerespell", function ()
+        augere_ticks = augere_ticks + 1
+        if augere_ticks < 50 then return end
+        augere_ticks = 0
+        for characterid, itemid in pairs(augere_users) do
+            local augereitem = nil
+            for _, item in pairs(Item.ItemList) do
+                if tostring(item.ID) == tostring(itemid) then
+                    augereitem = item
+                end
+            end
+            augereitem.Condition = augereitem.Condition + 7.5
+            Entity.Spawner.AddItemToSpawnQueue(augerepulsePrefab, augereitem.WorldPosition, nil, nil, function(item)
+
+            end)
+            for _, characters in pairs(Character.CharacterList) do
+                if characters.IsHumanoid == true then
+                    if tostring(characters.ID) == tostring(characterid) then
+                        tempo[characters.Name] = tempo[characters.Name] + 5
+                        if tempo[characters.Name] >= 100 then
+                            tempo[characters.Name] = 70
+                            characters.CharacterHealth.ApplyAffliction(characters.AnimController.GetLimb(LimbType.Head), manashieldPrefab.Instantiate(3))
+                            characters.CharacterHealth.ApplyAffliction(characters.AnimController.GetLimb(LimbType.Head), bleedingPrefab.Instantiate(85))
+                            characters.CharacterHealth.ApplyAffliction(characters.AnimController.GetLimb(LimbType.Head), internaldamagePrefab.Instantiate(20))
+                            characters.CharacterHealth.ApplyAffliction(characters.AnimController.GetLimb(LimbType.Head), neurotraumaPrefab.Instantiate(20))
+                            characters.CharacterHealth.ApplyAffliction(characters.AnimController.GetLimb(LimbType.Head), tempobreakPrefab.Instantiate(10))
+                        end
+                    end
+                end
+            end
+        end
     end)
 
     Hook.Add("think", "eurusspell", function ()
