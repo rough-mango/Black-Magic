@@ -574,23 +574,25 @@
     <RangedWeapon reload="0.00001" />
     <Holdable slots="RightHand" controlpose="false" aimpos="40,0" handle2="0,0" msg="ItemMsgPickUpSelect" >
 
-        <StatusEffect type="OnUse" target="Character" SpeedMultiplier="0" setvalue="true" aimpos="40,0" >
+        <StatusEffect type="OnUse" target="Character" SpeedMultiplier="0" setvalue="true" >
           <ParticleEmitter particle="clavis1" AngleMax="360" ScaleMultiplier="1,1" ParticlesPerSecond="8" ColorMultiplier="255,255,255,255" />
         </StatusEffect>
 
+        <StatusEffect type="Always" target="Character" aimpos="40,0" />
+
         <StatusEffect type="Always" target="This,Character" aimpos="60,0" >
           <Conditional leftclavis="gt 0" />
-          <Sound file="%ModDir%/sounds/handsign.ogg" loop="true" volume="3" dontmuffle="false" />
+          <Sound file="%ModDir%/sounds/snap.ogg" loop="false" volume="3" dontmuffle="false" />
         </StatusEffect>
 
         <StatusEffect type="Always" target="This,Character" aimpos="40,15" >
           <Conditional upclavis="gt 0" />
-          <Sound file="%ModDir%/sounds/handsign.ogg" loop="true" volume="3" dontmuffle="false" />
+          <Sound file="%ModDir%/sounds/snap.ogg" loop="false" volume="3" dontmuffle="false" />
         </StatusEffect>
 
         <StatusEffect type="Always" target="This,Character" aimpos="40,-20" >
           <Conditional downclavis="gt 0" />
-          <Sound file="%ModDir%/sounds/handsign.ogg" loop="true" volume="3" dontmuffle="false" />
+          <Sound file="%ModDir%/sounds/snap.ogg" loop="false" volume="3" dontmuffle="false" />
         </StatusEffect>
 
     </Holdable>

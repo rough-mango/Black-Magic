@@ -807,6 +807,49 @@ if CLIENT then
         end
     end)
 
+    local doors = {
+        "door",
+        "windoweddoor",
+        "hatch",
+        "doorwbuttons",
+        "windoweddoorwbuttons",
+        "hatchwbuttons",
+        "smalldoor",
+    }
+
+    Hook.Add("think", "clavisfunction", function ()
+        if Character.Controlled == nil then return end
+        if Character.Controlled.Inventory.GetItemInLimbSlot(InvSlotType.RightHand) == nil then return end
+        local item = Character.Controlled.Inventory.GetItemInLimbSlot(InvSlotType.RightHand).Name
+        if item == 'Clavis' then
+            if PlayerInput.PrimaryMouseButtonHeld() then
+                local selected = Character.Controlled.FocusedItem
+                if selected == nil then return end
+                if selected.Prefab == nil then return end
+                for index, value in ipairs(doors) do
+                    if selected.Prefab.Identifier == value then
+                        if PlayerInput.KeyHit(Keys.W) then
+                            local finalmessage = 'Clavis,' .. selected.ID .. ',' .. 'TOGGLESTATE'
+                            local message = Networking.Start("spelleffect")
+                            message.WriteString(finalmessage)
+                            Networking.Send(message)
+                        elseif PlayerInput.KeyHit(Keys.A) then
+                            local finalmessage = 'Clavis,' .. selected.ID .. ',' .. 'TOGGLEWELD'
+                            local message = Networking.Start("spelleffect")
+                            message.WriteString(finalmessage)
+                            Networking.Send(message)
+                        elseif PlayerInput.KeyHit(Keys.S) then
+                            local finalmessage = 'Clavis,' .. selected.ID .. ',' .. 'DESTROY'
+                            local message = Networking.Start("spelleffect")
+                            message.WriteString(finalmessage)
+                            Networking.Send(message)
+                        end
+                    end
+                end
+            end
+        end
+    end)
+
     Networking.Receive("tempobarupdater", function(message)
         recievedtempo = tonumber(message.ReadString())
         progressbar.BarSize = recievedtempo
@@ -859,6 +902,9 @@ if SERVER then
     local augerepulsePrefab = ItemPrefab.GetItemPrefab("augerepulse")
 
     local clavisPrefab = ItemPrefab.GetItemPrefab("clavis")
+    local upclavisPrefab = AfflictionPrefab.Prefabs["upclavis"]
+    local downclavisPrefab = AfflictionPrefab.Prefabs["downclavis"]
+    local leftclavisPrefab = AfflictionPrefab.Prefabs["leftclavis"]
 
     local percutiensPrefab = ItemPrefab.GetItemPrefab("percutiens")
     local manusdeiPrefab = ItemPrefab.GetItemPrefab("manusdei")
@@ -1544,7 +1590,7 @@ if SERVER then
 
     Networking.Receive("spelleffect", function(message, client)
         local recieved = message.ReadString()
-        local target = ''
+        local target = nil
         local spell = ''
         local optional_cmd = ''
         local result = {}
@@ -1562,6 +1608,11 @@ if SERVER then
                             target = characters
                         elseif tostring(characters.ID) == tostring(value) then
                             target = characters
+                        end
+                    end
+                    for _, item in pairs(Item.ItemList) do
+                        if tostring(item.ID) == tostring(value) then
+                            target = item
                         end
                     end
                 else
@@ -1636,6 +1687,27 @@ if SERVER then
                     reactorGui.MaxPowerOutput = reactorGui.MaxPowerOutput + 300
                     reactorGui.MeltdownDelay = reactorGui.MeltdownDelay + 300
                 end
+            end
+        
+        elseif spell == 'Clavis' then 
+            local doorGui = target.GetComponentString("Door")
+            if optional_cmd == "TOGGLESTATE" then
+                if doorGui.IsOpen == false then
+                    doorGui.ShouldBeOpen = true
+                elseif doorGui.IsOpen == true then
+                    doorGui.ShouldBeOpen = false
+                end
+                client.Character.CharacterHealth.ApplyAffliction(client.Character.AnimController.GetLimb(LimbType.Torso), upclavisPrefab.Instantiate(0.1))
+            elseif optional_cmd == "TOGGLEWELD" then
+                if doorGui.Stuck ~= 100 then
+                    doorGui.Stuck = 100
+                elseif doorGui.Stuck == 100 then
+                    doorGui.Stuck = 0
+                end
+                client.Character.CharacterHealth.ApplyAffliction(client.Character.AnimController.GetLimb(LimbType.Torso), leftclavisPrefab.Instantiate(0.1))
+            elseif optional_cmd == "DESTROY" then
+                target.Condition = 0
+                client.Character.CharacterHealth.ApplyAffliction(client.Character.AnimController.GetLimb(LimbType.Torso), downclavisPrefab.Instantiate(0.1))
             end
 
         elseif spell == 'Cruciatus' and target ~= "STOP" then
@@ -2194,7 +2266,7 @@ if SERVER then
             for _, characters in pairs(Character.CharacterList) do
                 if characters.IsHumanoid == true then
                     if tostring(characters.ID) == tostring(characterid) then
-                        tempo[characters.Name] = tempo[characters.Name] + 5
+                        tempo[characters.Name] = tempo[characters.Name] + 2
                         if tempo[characters.Name] >= 100 then
                             tempo[characters.Name] = 70
                             characters.CharacterHealth.ApplyAffliction(characters.AnimController.GetLimb(LimbType.Head), manashieldPrefab.Instantiate(3))
