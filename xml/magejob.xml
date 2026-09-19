@@ -53,7 +53,7 @@
     <ItemSet>
       <Item identifier="exemplum_screwdriver" equip="false" />
       <Item identifier="exemplum_wrench" equip="false" />
-      <Item identifier="exemplum_restituo" equip="false" />
+      <Item identifier="exemplum_repair" equip="false" />
     </ItemSet>
   </Job>
 </Jobs>

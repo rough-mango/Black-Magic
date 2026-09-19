@@ -220,7 +220,7 @@
     </RepairTool>
   </Item>
 
-<Item name="Restituo" identifier="exemplum_restituo" category="Equipment" Tags="smallitem,weldingequipment,tool,mountableweapon" cargocontaineridentifier="metalcrate" description="" Scale="0.5" >
+<Item name="exemplumrepairtool" identifier="exemplum_repair" category="Equipment" Tags="smallitem,weldingequipment,tool,mountableweapon" cargocontaineridentifier="metalcrate" description="" Scale="0.5" >
     <InventoryIcon texture="Content/Items/InventoryIconAtlas.png" sourcerect="64,64,64,64" origin="0.5,0.5" />
     <Sprite texture="Content/Items/Tools/tools.png" sourcerect="0,3,152,88" depth="0.55" origin="999,999" />
     <Body width="150" height="60" density="25" />
@@ -597,6 +597,33 @@
 
     </Holdable>
     <aitarget sightrange="5000" soundrange="500" fadeouttime="5" />
+  </Item>
+
+<Item name="Flammula" identifier="flammula" category="Equipment" maxstacksize="32" maxstacksizecharacterinventory="8" cargocontaineridentifier="metalcrate" Scale="0.5" tags="smallitem,light,provocative" impactsoundtag="impact_soft" isshootable="true" damagedbymonsters="true" health="50" ondamagedthreshold="2" nonplayerteaminteractable="True">
+    <InventoryIcon texture="Content/Items/InventoryIconAtlas.png" sourcerect="640,0,64,64" origin="0.5,0.5" />
+    <Sprite texture="Content/Items/Tools/tools.png" sourcerect="227,204,54,18" depth="0.55" origin="999,999" />
+    <Body width="50" height="15" density="10" gravityscale="0"/>
+    <Throwable slots="RightHand" holdpos="0,0" handle1="0,0" holdangle="90" throwforce="2.0" aimpos="35,-10" msg="ItemMsgPickUpSelect" DisableWhenRangedWeaponEquipped="true">
+      <StatusEffect type="OnUse" targettype="This" targetitemcomponent="LightComponent" IsOn="true" DontCleanUp="True">
+        <Conditional IsOn="eq False" targetitemcomponent="LightComponent" />
+        <sound file="Content/Items/Tools/FlareIgnite.ogg" range="800.0" />
+      </StatusEffect>
+      <!-- Easier to damage flares when not in water, as they're harder for creatures to hit -->
+      <StatusEffect type="OnDamaged" target="This" Condition="-40">
+        <Conditional InWater="false"/>
+      </StatusEffect>
+    </Throwable>
+    <LightComponent LightColor="255,0.0,0.0,255" Flicker="0.5" range="600" IsOn="false">
+      <StatusEffect type="OnActive" targettype="This" Condition="-0.125" />
+      <StatusEffect type="OnActive" targettype="This">
+        <Conditional PhysicsBodyActive="eq true" />
+        <ParticleEmitter particle="flammula2"  particlespersecond="5" anglemin="70" anglemax="100" scalemin="0.4" scalemax="0.4" />
+      </StatusEffect>
+      <StatusEffect type="OnBroken" targettype="This" IsOn="false" />
+      <sound file="Content/Items/Tools/FlareLoop.ogg" type="OnActive" range="800.0" loop="true" />
+    </LightComponent>
+    <AiTarget sightrange="4000"/>
+    <Upgrade gameversion="0.10.0.0" scale="0.5" />
   </Item>
 
 <Item name="Sanguine Restituo" identifier="sanguinerestituo" category="Equipment" Tags="smallitem,weldingequipment,tool,mountableweapon" cargocontaineridentifier="metalcrate" description="" Scale="0.5" nonplayerteaminteractable="True" >
