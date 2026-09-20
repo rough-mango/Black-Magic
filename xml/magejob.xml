@@ -14,11 +14,12 @@
       <sprite texture="Content/UI/CommandUIAtlas.png" sourcerect="612,669,28,28" origin="0.5,0.5"/>
     </JobiconSmall>
     <Skills>
-      <Skill identifier="helm" level="0,0" primary="true" pvplevel="65" pricemultiplier="20"/>
+      <Skill identifier="helm" level="0,0" pvplevel="65" pricemultiplier="20"/>
       <Skill identifier="weapons" level="0,0" pvplevel="55"/>
       <Skill identifier="mechanical" level="0,0" pvplevel="50"/>
       <Skill identifier="electrical" level="0,0" pvplevel="50"/>
       <Skill identifier="medical" level="0,0" pvplevel="50" pricemultiplier="10"/>
+      <Skill identifier="magic" level="20,20" primary="true" />
     </Skills>
     <ItemSet>
       <Item identifier="idcard" equip="true" showpreview="false"/>

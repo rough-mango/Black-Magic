@@ -211,7 +211,7 @@ if CLIENT then
             elseif initiate_spell == true then
                 Timer.Wait(castspell, 100)
                 initiate_spell = false
-            elseif item2 == 'Backfire' or item2 == 'Ignis' or item2 == 'Sagitta' or item2 == 'Trickstus' or item2 == 'Restituo' or item2 == 'Memento' or item2 == 'Armis' or item2 == 'Telorum' or item2 == 'Percutiens' or item2 == 'Snarvindur' or item2 == 'Manus Dei' or item2 == 'Sanguine Restituo' or item2 == 'Crucio' or item2 == 'Obcillo' or item2 == 'Nocere' or item2 == 'Divello' or item2 == 'Observe' or item2 == 'Hystericus' or item2 == 'Simulacrum' or item2 == 'Dominus' or item2 == 'Velo' or item2 == 'Eurus' or item2 == 'Augere' or item2 == 'Exemplum' or item2 == 'Trabem Mortis' or item2 == 'Nuclei Ruina' or item2 == 'Clavis' or item2 == 'Flammula' then
+            elseif item2 == 'Backfire' or item2 == 'Ignis' or item2 == 'Sagitta' or item2 == 'Trickstus' or item2 == 'Restituo' or item2 == 'Memento' or item2 == 'Armis' or item2 == 'Telorum' or item2 == 'Percutiens' or item2 == 'Snarvindur' or item2 == 'Manus Dei' or item2 == 'Sanguine Restituo' or item2 == 'Crucio' or item2 == 'Obcillo' or item2 == 'Nocere' or item2 == 'Divello' or item2 == 'Observe' or item2 == 'Hystericus' or item2 == 'Simulacrum' or item2 == 'Dominus' or item2 == 'Velo' or item2 == 'Eurus' or item2 == 'Augere' or item2 == 'Exemplum' or item2 == 'Trabem Mortis' or item2 == 'Nuclei Ruina' or item2 == 'Clavis' or item2 == 'Flammula' or item2 == 'penicillus' then
                 cooldown = true
             end
 
@@ -907,6 +907,13 @@ if SERVER then
     local downclavisPrefab = AfflictionPrefab.Prefabs["downclavis"]
     local leftclavisPrefab = AfflictionPrefab.Prefabs["leftclavis"]
     local flammulaPrefab = ItemPrefab.GetItemPrefab("flammula")
+    local penicillusPrefab = ItemPrefab.GetItemPrefab("penicillus")
+    local bluepaintPrefab = ItemPrefab.GetItemPrefab("bluepaint")
+    local redpaintPrefab = ItemPrefab.GetItemPrefab("redpaint")
+    local greenpaintPrefab = ItemPrefab.GetItemPrefab("greenpaint")
+    local whitepaintPrefab = ItemPrefab.GetItemPrefab("whitepaint")
+    local blackpaintPrefab = ItemPrefab.GetItemPrefab("blackpaint")
+    local ethanolPrefab = ItemPrefab.GetItemPrefab("ethanol")
 
     local percutiensPrefab = ItemPrefab.GetItemPrefab("percutiens")
     local manusdeiPrefab = ItemPrefab.GetItemPrefab("manusdei")
@@ -1013,6 +1020,7 @@ if SERVER then
 
         WWNW = "Clavis",
         WSS = "Flammula",
+        WNWS = "Penicillus",
         
         NENWWSWNNE = "Percutiens",
         NWNNESEENESS = "Manus Dei",
@@ -1242,6 +1250,10 @@ if SERVER then
                             end)
                         elseif value == 'Flammula' then
                             Entity.Spawner.AddItemToSpawnQueue(flammulaPrefab, character.Inventory, nil, nil, function(item)
+
+                            end)
+                        elseif value == 'Penicillus' then
+                            Entity.Spawner.AddItemToSpawnQueue(penicillusPrefab, character.Inventory, nil, nil, function(item)
 
                             end)
                         elseif value == 'Percutiens' then
@@ -2539,7 +2551,42 @@ if SERVER then
             end
         end
     end)
-    
+
+    Hook.Add("penicilluspaint", function(effect, deltaTime, item, targets, worldPosition, element)
+        local caster = item.ParentInventory.Owner
+        
+        local paintcolour = element.GetAttributeString("custom", "default value")
+        for paint in item.OwnInventory.GetAllItems(false) do
+            Entity.Spawner.AddEntityToRemoveQueue(paint)
+            paint.Remove()
+        end     
+        if paintcolour == 'blue' then
+            Entity.Spawner.AddItemToSpawnQueue(bluepaintPrefab, item.OwnInventory, nil, nil, function(item2)
+
+            end)
+        elseif paintcolour == 'red' then
+            Entity.Spawner.AddItemToSpawnQueue(redpaintPrefab, item.OwnInventory, nil, nil, function(item2)
+
+            end)
+        elseif paintcolour == 'green' then
+            Entity.Spawner.AddItemToSpawnQueue(greenpaintPrefab, item.OwnInventory, nil, nil, function(item2)
+
+            end)
+        elseif paintcolour == 'white' then
+            Entity.Spawner.AddItemToSpawnQueue(whitepaintPrefab, item.OwnInventory, nil, nil, function(item2)
+
+            end)
+        elseif paintcolour == 'black' then
+            Entity.Spawner.AddItemToSpawnQueue(blackpaintPrefab, item.OwnInventory, nil, nil, function(item2)
+
+            end)
+        elseif paintcolour == 'ethanol' then
+            Entity.Spawner.AddItemToSpawnQueue(ethanolPrefab, item.OwnInventory, nil, nil, function(item2)
+
+            end)
+        end
+    end)
+
     Hook.Add("eurushook", function(effect, deltaTime, item, targets, worldPosition, element)
         local user = item.ParentInventory.Owner
         local userclient = Util.FindClientCharacter(user)

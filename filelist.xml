@@ -9,6 +9,9 @@
   <Item file="%ModDir%/xml/spells.xml" />
   <Item file="%ModDir%/xml/items.xml" />
   <Jobs file="%ModDir%/xml/magejob.xml" />
+  <TalentTrees file="%ModDir%/xml/talents/talenttrees.xml" />
+  <Talents file="%ModDir%/xml/talents/talents.xml" />
+  <Text file="%ModDir%/xml/text/English.xml" />
   <Character file="%ModDir%/xml/illusion_chimera/illusion_chimera.xml" />
   <Character file="%ModDir%/xml/flightorb/flightorb.xml" />
   <Character file="%ModDir%/xml/matosade_worm/matosade_worm.xml" />

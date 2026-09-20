@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<infotexts language="English" nowhitespace="false" translatedname="English">
+    <jobname.mage>Mage</jobname.mage>
+    <jobdescription.mage>Scholar of Jove, tap into the well of magic that runs deep within your blood. The mage is an invaluable member of the crew, although every grand wizard must start out as a scholar. </jobdescription.mage>
+    <skillname.magic>Magic</skillname.magic>
+    <talentname.corporesano>Corpore Sano</talentname.corporesano>
+    <talentdescription.corporesano>Gain [amount]% more health.</talentdescription.corporesano>
+    <talentname.sharedknowledge>Shared Knowledge</talentname.sharedknowledge>
+    <talentdescription.sharedknowledge>+[amount]% [stattype].</talentdescription.sharedknowledge>
+    <talentname.neuroplasticity>Neuroplasticity</talentname.neuroplasticity>
+    <talentdescription.neuroplasticity>Your mind is a pliable, flexible substance. Gain +[amount]% [stattype].</talentdescription.neuroplasticity>
+    <talentname.lawbreaker>Law Breaker</talentname.lawbreaker>
+    <talentdescription.lawbreaker>[stattype] has a [amount]% chance to do nothing.</talentdescription.lawbreaker>
+    <talentname.introspection>Introspection</talentname.introspection>
+    <talentdescription.introspection>Your [stattype] bar will display the exact amount you have, and the max you can have.</talentdescription.introspection>
+    <talentname.falliontraining>Fallion's Training</talentname.falliontraining>
+    <talentdescription.falliontraining>Be taught by scholar Fallion, enhancing your [stattype] to last longer and allowing you to move while staying protected.</talentdescription.falliontraining>
+    <talentname.overflowingdam>Overflowing Dam</talentname.overflowingdam>
+    <talentdescription.overflowingdam>Your [stattype] recovers [amount] as fast.</talentdescription.overflowingdam>
+    <talentname.levelzerospells>Level 0 Spells</talentname.levelzerospells>
+    <talentdescription.levelzerospells>[spell] you cast are free and require zero [stattype].</talentdescription.levelzerospells>
+    <talentname.unwaveringfocus>Unwavering Focus</talentname.unwaveringfocus>
+    <talentdescription.unwaveringfocus>Taking damage will not cancel [stattype].</talentdescription.unwaveringfocus>
+    <talentname.mageintuition>Mage's Intuition</talentname.mageintuition>
+    <talentdescription.mageintuition>When looting a [wreck], there is a [stattype]% chance of finding a [scroll] in any container.</talentdescription.mageintuition>
+
+    <talentname.reckless>Reckless</talentname.reckless>
+    <talentdescription.reckless>[tempobreaking] no longer gives any bleed. Unlocks the spell [spell].</talentdescription.reckless>
+    <talentname.selfsufficient>Self Sufficient</talentname.selfsufficient>
+    <talentdescription.selfsufficient>Passively [reduce] blood loss. Unlocks the spell [spell].</talentdescription.selfsufficient>
+    <talentname.nightlord>Night Lord</talentname.nightlord>
+    <talentdescription.nightlord>[regenerate] health and [stattype] faster in the dark. Unlocks the spell [spell].</talentdescription.nightlord>
+    <talentname.jovianbloodline>Jovian Bloodline</talentname.jovianbloodline>
+    <talentdescription.jovianbloodline>Attain a small bar that requires [number] [spellreq] executions to fill. Pressing G with a full bar causes the mage to regenerate all health, even when unconcious, and enter a [enraged] state. [enraged] enhances all Amon spells and gives high regeneration until the bar empties. Unlocks the spell [spell].</talentdescription.jovianbloodline>
+    
+    <talentname.masterofthecraft>Master of the Craft</talentname.masterofthecraft>
+    <talentdescription.masterofthecraft>Non-Illusionist [mindspell] are permanently enhanced. Unlocks the spell [spell].</talentdescription.masterofthecraft>
+    <talentname.strongmind>Strong Mind</talentname.strongmind>
+    <talentdescription.strongmind>Your perception is your reality. Become [stattype] to psychosis and hallucinations. Unlocks the spell [spell].</talentdescription.strongmind>
+    <talentname.forgettable>Forgettable</talentname.forgettable>
+    <talentdescription.forgettable>After being ragdolled for [number] seconds, turn [invisible]. Unlocks the spell [spell].</talentdescription.forgettable>
+    <talentname.illusionaryservant>Illusionary Servant</talentname.illusionaryservant>
+    <talentdescription.illusionaryservant>Upon reaching [number]% health, summon an imaginary [monster] from a different plane of reality. Unlocks the spell [spell].</talentdescription.illusionaryservant>
+</infotexts>

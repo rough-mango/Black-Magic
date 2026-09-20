@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TalentTrees>
+  <TalentTree jobidentifier="mage">
+    <SubTree identifier="mage_primary" nameidentifier="talenttree.primary" type="primary">
+      <TalentOptions requiredtalents="2" maxchosentalents="5">
+        <TalentOption identifier="corporesano"/>
+        <TalentOption identifier="sharedknowledge"/>
+        <TalentOption identifier="neuroplasticity"/>
+        <TalentOption identifier="lawbreaker"/>
+        <TalentOption identifier="introspection"/>
+      </TalentOptions>
+      <TalentOptions requiredtalents="2" maxchosentalents="5">
+        <TalentOption identifier="falliontraining"/> 
+        <TalentOption identifier="overflowingdam"/>
+        <TalentOption identifier="levelzerospells"/>
+        <TalentOption identifier="unwaveringfocus"/>
+        <TalentOption identifier="mageintuition"/>
+      </TalentOptions>
+    </SubTree>
+    <SubTree identifier="amon" type="specialization" requires="medical_primary" >
+      <TalentOptions>
+        <TalentOption identifier="reckless"/>
+      </TalentOptions>
+      <TalentOptions>
+        <TalentOption identifier="selfsufficient"/>
+      </TalentOptions>
+      <TalentOptions>
+        <TalentOption identifier="nightlord"/>
+      </TalentOptions>
+      <TalentOptions>
+        <TalentOption identifier="jovianbloodline"/>
+      </TalentOptions>
+    </SubTree>
+    <SubTree identifier="illusionist" type="specialization" requires="medical_primary" >
+      <TalentOptions>
+        <TalentOption identifier="masterofthecraft"/>
+      </TalentOptions>
+      <TalentOptions>
+        <TalentOption identifier="strongmind"/>
+      </TalentOptions>
+      <TalentOptions>
+        <TalentOption identifier="forgettable"/>
+      </TalentOptions>
+      <TalentOptions>
+        <TalentOption identifier="illusionaryservant"/>
+      </TalentOptions>
+    </SubTree>
+  </TalentTree>
+</TalentTrees>

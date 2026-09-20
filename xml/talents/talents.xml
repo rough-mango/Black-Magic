@@ -1,0 +1,149 @@
+<Talents>
+  <Talent identifier="corporesano">
+    <Icon texture="Content/UI/TalentsIcons2.png" sheetindex="1,1" sheetelementsize="128,128"/>
+    <Description tag="talentdescription.corporesano" >
+      <Replace tag="[amount]" value="20" color="gui.green" />
+    </Description>
+    <AbilityGroupEffect abilityeffecttype="None">
+      <Abilities>
+        <CharacterAbilityGiveStat stattype="MaximumHealthMultiplier" value="0.2"/>
+      </Abilities>
+    </AbilityGroupEffect>
+  </Talent>
+  <Talent identifier="sharedknowledge">
+    <Icon texture="Content/UI/TalentsIcons2.png" sheetindex="1,1" sheetelementsize="128,128"/>
+    <Description tag="talentdescription.appliestoallcrew"/>
+    <Description tag="talentdescription.sharedknowledge" >
+      <Replace tag="[amount]" value="50" color="gui.green"/>
+      <Replace tag="[stattype]" value="stattypenames.skillgainspeed" color="gui.orange"/>
+    </Description>
+    <AbilityGroupInterval interval="0.9">
+      <Abilities>
+        <CharacterAbilityApplyStatusEffectsToAllies allowself="false">
+          <StatusEffects>
+            <StatusEffect type="OnAbility" target="Character" disabledeltatime="true">
+              <Affliction identifier="sharedknowledge" strength="1.0"/>
+            </StatusEffect>
+          </StatusEffects>
+        </CharacterAbilityApplyStatusEffectsToAllies>
+      </Abilities>
+    </AbilityGroupInterval>
+  </Talent>
+  <Talent identifier="neuroplasticity">
+    <Icon texture="Content/UI/TalentsIcons2.png" sheetindex="1,1" sheetelementsize="128,128"/>
+    <Description tag="talentdescription.neuroplasticity" >
+      <Replace tag="[amount]" value="100" color="gui.green" />
+      <Replace tag="[stattype]" value="Magic Skill" color="gui.orange"/>
+    </Description>
+  </Talent>
+  <Talent identifier="lawbreaker">
+    <Icon texture="Content/UI/TalentsIcons2.png" sheetindex="1,1" sheetelementsize="128,128"/>
+    <Description tag="talentdescription.lawbreaker" >
+      <Replace tag="[amount]" value="10" color="gui.green" />
+      <Replace tag="[stattype]" value="Backfiring" color="gui.red"/>
+    </Description>
+  </Talent>
+  <Talent identifier="introspection">
+    <Icon texture="Content/UI/TalentsIcons2.png" sheetindex="1,1" sheetelementsize="128,128"/>
+    <Description tag="talentdescription.introspection" >
+      <Replace tag="[stattype]" value="Tempo" color="gui.blue"/>
+    </Description>
+  </Talent>
+  <Talent identifier="falliontraining">
+    <Icon texture="Content/UI/TalentsIcons2.png" sheetindex="1,1" sheetelementsize="128,128"/>
+    <Description tag="talentdescription.falliontraining" >
+      <Replace tag="[stattype]" value="Mage Shield" color="gui.itemqualitycolormasterwork"/>
+    </Description>
+  </Talent>
+  <Talent identifier="overflowingdam">
+    <Icon texture="Content/UI/TalentsIcons2.png" sheetindex="1,1" sheetelementsize="128,128"/>
+    <Description tag="talentdescription.overflowingdam" >
+      <Replace tag="[amount]" value="twice" color="gui.green" />
+      <Replace tag="[stattype]" value="Tempo" color="gui.blue"/>
+    </Description>
+  </Talent>
+  <Talent identifier="levelzerospells">
+    <Icon texture="Content/UI/TalentsIcons2.png" sheetindex="1,1" sheetelementsize="128,128"/>
+    <Description tag="talentdescription.levelzerospells" >
+      <Replace tag="[spell]" value="Cantrips" color="gui.textcolorbright" />
+      <Replace tag="[stattype]" value="Tempo" color="gui.blue"/>
+    </Description>
+  </Talent>
+  <Talent identifier="unwaveringfocus">
+    <Icon texture="Content/UI/TalentsIcons2.png" sheetindex="1,1" sheetelementsize="128,128"/>
+    <Description tag="talentdescription.unwaveringfocus" >
+      <Replace tag="[stattype]" value="Casting" color="gui.itemqualitycolormasterwork"/>
+    </Description>
+  </Talent>
+  <Talent identifier="mageintuition">
+    <Icon texture="Content/UI/TalentsIcons2.png" sheetindex="1,1" sheetelementsize="128,128"/>
+    <Description tag="talentdescription.mageintuition" >
+      <Replace tag="[wreck]" value="Wreck" color="gui.orange"/>
+      <Replace tag="[stattype]" value="10" color="gui.green"/>
+      <Replace tag="[scroll]" value="Scroll" color="gui.yellow"/>
+    </Description>
+  </Talent>
+
+  <Talent identifier="reckless">
+    <Icon texture="Content/UI/TalentsIcons2.png" sheetindex="1,1" sheetelementsize="128,128"/>
+    <Description tag="talentdescription.reckless" >
+      <Replace tag="[spell]" value="Crucio" color="gui.textcolorbright" />
+      <Replace tag="[tempobreaking]" value="Tempobreaking" color="gui.red"/>
+    </Description>
+  </Talent>
+  <Talent identifier="selfsufficient">
+    <Icon texture="Content/UI/TalentsIcons2.png" sheetindex="1,1" sheetelementsize="128,128"/>
+    <Description tag="talentdescription.selfsufficient" >
+      <Replace tag="[spell]" value="Obcillo" color="gui.textcolorbright" />
+      <Replace tag="[reduce]" value="Reduce" color="gui.orange"/>
+    </Description>
+  </Talent>
+  <Talent identifier="nightlord">
+    <Icon texture="Content/UI/TalentsIcons2.png" sheetindex="1,1" sheetelementsize="128,128"/>
+    <Description tag="talentdescription.nightlord" >
+      <Replace tag="[spell]" value="Nocere" color="gui.textcolorbright" />
+      <Replace tag="[regenerate]" value="Regenerate" color="gui.orange"/>
+      <Replace tag="[stattype]" value="Tempo" color="gui.blue"/>
+    </Description>
+  </Talent>
+  <Talent identifier="jovianbloodline">
+    <Icon texture="Content/UI/TalentsIcons2.png" sheetindex="1,1" sheetelementsize="128,128"/>
+    <Description tag="talentdescription.jovianbloodline" >
+      <Replace tag="[spellreq]" value="Crucio" color="gui.textcolorbright" />
+      <Replace tag="[spell]" value="Divello" color="gui.textcolorbright" />
+      <Replace tag="[number]" value="20" color="gui.green"/>
+      <Replace tag="[enraged]" value="RAGE" color="gui.red"/>
+    </Description>
+  </Talent>
+
+  <Talent identifier="masterofthecraft">
+    <Icon texture="Content/UI/TalentsIcons2.png" sheetindex="1,1" sheetelementsize="128,128"/>
+    <Description tag="talentdescription.masterofthecraft" >
+      <Replace tag="[mindspell]" value="Mind Spells" color="gui.textcolorbright" />
+      <Replace tag="[spell]" value="Observe" color="gui.textcolorbright" />
+    </Description>
+  </Talent>
+  <Talent identifier="strongmind">
+    <Icon texture="Content/UI/TalentsIcons2.png" sheetindex="1,1" sheetelementsize="128,128"/>
+    <Description tag="talentdescription.strongmind" >
+      <Replace tag="[spell]" value="Hystericus" color="gui.textcolorbright" />
+      <Replace tag="[stattype]" value="Completely Immune" color="gui.orange" />
+    </Description>
+  </Talent>
+  <Talent identifier="forgettable">
+    <Icon texture="Content/UI/TalentsIcons2.png" sheetindex="1,1" sheetelementsize="128,128"/>
+    <Description tag="talentdescription.forgettable" >
+      <Replace tag="[spell]" value="Simulacrum" color="gui.textcolorbright" />
+      <Replace tag="[number]" value="3" color="gui.green" />
+      <Replace tag="[invisible]" value="Invisible" color="gui.orange" />
+    </Description>
+  </Talent>
+  <Talent identifier="illusionaryservant">
+    <Icon texture="Content/UI/TalentsIcons2.png" sheetindex="1,1" sheetelementsize="128,128"/>
+    <Description tag="talentdescription.illusionaryservant" >
+      <Replace tag="[spell]" value="Dominus" color="gui.textcolorbright" />
+      <Replace tag="[number]" value="50" color="gui.green" />
+      <Replace tag="[monster]" value="Monster" color="gui.red" />
+    </Description>
+  </Talent>
+</Talents>
