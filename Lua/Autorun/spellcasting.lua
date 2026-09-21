@@ -53,7 +53,7 @@ if CLIENT then
     local menuList_tempotext = GUI.ListBox(GUI.RectTransform(Vector2(1, 1), menuContent_tempo.RectTransform, GUI.Anchor.BottomCenter))
     local progressbar = GUI.ProgressBar(GUI.RectTransform(Vector2(0.995, 1), menuList_tempo.Content.RectTransform), 0, Color((255), (0), (0)), "GUIProgressBar", true)
     progressbar.CanBeFocused = false
-    local textBox = GUI.TextBlock(GUI.RectTransform(Vector2(1, 1), menuList_tempotext.Content.RectTransform), "0/100", nil, GUI.Style.Font, GUI.Alignment.Center)
+    local textBox = GUI.TextBlock(GUI.RectTransform(Vector2(1, 1), menuList_tempotext.Content.RectTransform), "0/?", nil, GUI.Style.Font, GUI.Alignment.Center)
     textBox.TextColor = Color((255), (0), (0))
     textBox.CanBeFocused = false
 
@@ -61,7 +61,9 @@ if CLIENT then
 
     Hook.Add("think", "getinput", function ()
         if Character.Controlled == nil then return end
-        observecharacter = Character.Controlled
+        if Character.Controlled.SpeciesName ~= 'flightorb' then
+            observecharacter = Character.Controlled
+        end
 
         for charcterindex, characters in pairs(Character.CharacterList) do
             if characters.Name == Character.Controlled.Name then
@@ -852,9 +854,10 @@ if CLIENT then
     end)
 
     Networking.Receive("tempobarupdater", function(message)
+        local maxtempo = math.floor(tonumber(observecharacter.GetSkillLevel('magic'))) * 1.5
         recievedtempo = tonumber(message.ReadString())
-        progressbar.BarSize = recievedtempo
-        textBox.Text = tostring(math.floor(recievedtempo * 100)) .. "/100"
+        progressbar.BarSize = recievedtempo/maxtempo
+        textBox.Text = tostring(math.floor(recievedtempo)) .. "/" .. tostring(maxtempo)
 
         Hook.Patch("Barotrauma.GameScreen", "AddToGUIUpdateList", function()
             frame.AddToGUIUpdateList()
@@ -1161,8 +1164,8 @@ if SERVER then
                 if key == character.Name then
                     tempo[key] = value + 3
                     newmagecast = false
-                    if tempo[key] >= 100 then
-                        tempo[key] = 70
+                    if tempo[key] >= math.floor(tonumber(character.GetSkillLevel('magic'))) * 1.5 then
+                        tempo[key] = (math.floor(tonumber(character.GetSkillLevel('magic'))) * 1.5) * 0.7
                         character.CharacterHealth.ApplyAffliction(character.AnimController.GetLimb(LimbType.Head), bleedingPrefab.Instantiate(85))
                         character.CharacterHealth.ApplyAffliction(character.AnimController.GetLimb(LimbType.Head), internaldamagePrefab.Instantiate(20))
                         character.CharacterHealth.ApplyAffliction(character.AnimController.GetLimb(LimbType.Head), neurotraumaPrefab.Instantiate(20))
@@ -1203,6 +1206,16 @@ if SERVER then
                 for key, value in pairs(spells) do
                     if recievedspell == key then
                         print(value)
+                        local spelltype = recievedspell:sub(1, 1)
+                        if spelltype == 'W' then
+                            character.Info.SetSkillLevel('magic', tonumber(character.GetSkillLevel('magic')) + 0.01, false)
+                        elseif spelltype == 'E' then
+                            character.Info.SetSkillLevel('magic', tonumber(character.GetSkillLevel('magic')) + 0.05, false)
+                        elseif spelltype == 'S' then
+                            character.Info.SetSkillLevel('magic', tonumber(character.GetSkillLevel('magic')) + 0.1, false)
+                        elseif spelltype == 'N' then
+                            character.Info.SetSkillLevel('magic', tonumber(character.GetSkillLevel('magic')) + 0.5, false)
+                        end
                         successfulcast = true
                         local castinghand = character.Inventory.GetItemInLimbSlot(InvSlotType.RightHand)
                         Entity.Spawner.AddEntityToRemoveQueue(castinghand)
@@ -1463,8 +1476,8 @@ if SERVER then
                         for affliction in characters.CharacterHealth.GetAllAfflictions() do
                             if affliction.Prefab.Identifier == 'manashield' and affliction.Strength == 1 then
                                 tempo[characters.Name] = tempo[characters.Name] + 4
-                                if tempo[characters.Name] >= 100 then
-                                    tempo[characters.Name] = 70
+                                if tempo[characters.Name] >= math.floor(tonumber(characters.GetSkillLevel('magic'))) * 1.5 then
+                                    tempo[characters.Name] = (math.floor(tonumber(characters.GetSkillLevel('magic'))) * 1.5) * 0.7
                                     characters.CharacterHealth.ApplyAffliction(characters.AnimController.GetLimb(LimbType.Head), manashieldPrefab.Instantiate(3))
                                     characters.CharacterHealth.ApplyAffliction(characters.AnimController.GetLimb(LimbType.Head), bleedingPrefab.Instantiate(85))
                                     characters.CharacterHealth.ApplyAffliction(characters.AnimController.GetLimb(LimbType.Head), internaldamagePrefab.Instantiate(20))
@@ -1490,8 +1503,8 @@ if SERVER then
                     if characters.Inventory.GetItemInLimbSlot(InvSlotType.RightHand).Name == "Observe" then
                         if characters.IsRemotelyControlled == false then
                             tempo[characters.Name] = tempo[characters.Name] + 1
-                            if tempo[characters.Name] >= 100 then
-                                tempo[characters.Name] = 70
+                            if tempo[characters.Name] >= math.floor(tonumber(characters.GetSkillLevel('magic'))) * 1.5 then
+                                tempo[characters.Name] = (math.floor(tonumber(characters.GetSkillLevel('magic'))) * 1.5) * 0.7
                                 characters.CharacterHealth.ApplyAffliction(characters.AnimController.GetLimb(LimbType.Head), manashieldPrefab.Instantiate(3))
                                 characters.CharacterHealth.ApplyAffliction(characters.AnimController.GetLimb(LimbType.Head), bleedingPrefab.Instantiate(85))
                                 characters.CharacterHealth.ApplyAffliction(characters.AnimController.GetLimb(LimbType.Head), internaldamagePrefab.Instantiate(20))
@@ -1526,13 +1539,8 @@ if SERVER then
                 if characters.CharacterHealth.GetAfflictionStrength('slow', 'flightimmunity', true) == 1 then
                     if characters.IsRemotelyControlled == false then
                         tempo[characters.Name] = tempo[characters.Name] + 1
-                        if tempo[characters.Name] >= 100 then
-                            tempo[characters.Name] = 70
-                            characters.CharacterHealth.ApplyAffliction(characters.AnimController.GetLimb(LimbType.Head), manashieldPrefab.Instantiate(3))
-                            characters.CharacterHealth.ApplyAffliction(characters.AnimController.GetLimb(LimbType.Head), bleedingPrefab.Instantiate(85))
-                            characters.CharacterHealth.ApplyAffliction(characters.AnimController.GetLimb(LimbType.Head), internaldamagePrefab.Instantiate(20))
-                            characters.CharacterHealth.ApplyAffliction(characters.AnimController.GetLimb(LimbType.Head), neurotraumaPrefab.Instantiate(20))
-                            characters.CharacterHealth.ApplyAffliction(characters.AnimController.GetLimb(LimbType.Head), tempobreakPrefab.Instantiate(10))
+                        if tempo[characters.Name] >= math.floor(tonumber(characters.GetSkillLevel('magic'))) * 1.5 then
+                            tempo[characters.Name] = (math.floor(tonumber(characters.GetSkillLevel('magic'))) * 1.5) * 0.7
                             local flightorb = nil
                             for flightid, characterid in pairs(eurus_users) do
                                 if tostring(characterid) == tostring(characters.ID) then
@@ -1559,6 +1567,11 @@ if SERVER then
                             characters.CharacterHealth.ApplyAffliction(characters.AnimController.GetLimb(LimbType.Torso), flightanimationPrefab.Instantiate(1))
 
                             characters.CharacterHealth.ApplyAffliction(characters.AnimController.GetLimb(LimbType.Torso), flightimmunityPrefab.Instantiate(3.5))
+                            characters.CharacterHealth.ApplyAffliction(characters.AnimController.GetLimb(LimbType.Head), manashieldPrefab.Instantiate(3))
+                            characters.CharacterHealth.ApplyAffliction(characters.AnimController.GetLimb(LimbType.Head), bleedingPrefab.Instantiate(85))
+                            characters.CharacterHealth.ApplyAffliction(characters.AnimController.GetLimb(LimbType.Head), internaldamagePrefab.Instantiate(20))
+                            characters.CharacterHealth.ApplyAffliction(characters.AnimController.GetLimb(LimbType.Head), neurotraumaPrefab.Instantiate(20))
+                            characters.CharacterHealth.ApplyAffliction(characters.AnimController.GetLimb(LimbType.Head), tempobreakPrefab.Instantiate(10))
                         end
                     end
                 end
@@ -1589,18 +1602,18 @@ if SERVER then
                 for steamid, observername in pairs(observer) do
                     if steamid == client.SteamID then
                         local message = Networking.Start("tempobarupdater")
-                        message.WriteString(tempo[key]/100)
+                        message.WriteString(tempo[key])
                         Networking.Send(message, client.Connection)
                     end
                 end
                 if client.Character == nil then return end
                 if client.Character.SpeciesName == 'flightorb' and value >= 0 then
                     local message = Networking.Start("tempobarupdater")
-                    message.WriteString(tempo[key]/100)
+                    message.WriteString(tempo[key])
                     Networking.Send(message, client.Connection)
                 elseif key == client.Character.Name and value >= 0 then
                     local message = Networking.Start("tempobarupdater")
-                    message.WriteString(tempo[key]/100)
+                    message.WriteString(tempo[key])
                     Networking.Send(message, client.Connection)
                 end
             end
@@ -2286,8 +2299,8 @@ if SERVER then
                 if characters.IsHumanoid == true then
                     if tostring(characters.ID) == tostring(characterid) then
                         tempo[characters.Name] = tempo[characters.Name] + 2
-                        if tempo[characters.Name] >= 100 then
-                            tempo[characters.Name] = 70
+                        if tempo[characters.Name] >= math.floor(tonumber(characters.GetSkillLevel('magic'))) * 1.5 then
+                            tempo[characters.Name] = (math.floor(tonumber(characters.GetSkillLevel('magic'))) * 1.5) * 0.7
                             characters.CharacterHealth.ApplyAffliction(characters.AnimController.GetLimb(LimbType.Head), manashieldPrefab.Instantiate(3))
                             characters.CharacterHealth.ApplyAffliction(characters.AnimController.GetLimb(LimbType.Head), bleedingPrefab.Instantiate(85))
                             characters.CharacterHealth.ApplyAffliction(characters.AnimController.GetLimb(LimbType.Head), internaldamagePrefab.Instantiate(20))
@@ -2359,8 +2372,8 @@ if SERVER then
                                 victim.AnimController.MainLimb.body.MoveToPos(Vector2(magicman.SimPosition.X + 1, magicman.SimPosition.Y + 1.2), 3)
                             end
                             tempo[magicman.Name] = tempo[magicman.Name] + 0.05
-                            if tempo[magicman.Name] >= 100 then
-                                tempo[magicman.Name] = 70
+                            if tempo[magicman.Name] >= math.floor(tonumber(magicman.GetSkillLevel('magic'))) * 1.5 then
+                                tempo[magicman.Name] = (math.floor(tonumber(magicman.GetSkillLevel('magic'))) * 1.5) * 0.7
                                 magicman.CharacterHealth.ApplyAffliction(magicman.AnimController.GetLimb(LimbType.Head), bleedingPrefab.Instantiate(85))
                                 magicman.CharacterHealth.ApplyAffliction(magicman.AnimController.GetLimb(LimbType.Head), internaldamagePrefab.Instantiate(20))
                                 magicman.CharacterHealth.ApplyAffliction(magicman.AnimController.GetLimb(LimbType.Head), neurotraumaPrefab.Instantiate(20))

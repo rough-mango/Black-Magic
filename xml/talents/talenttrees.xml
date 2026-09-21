@@ -17,32 +17,26 @@
         <TalentOption identifier="mageintuition"/>
       </TalentOptions>
     </SubTree>
-    <SubTree identifier="amon" type="specialization" requires="medical_primary" >
+    <SubTree identifier="allegiance" type="specialization" requires="mage_primary" blocks="illusionist" >
       <TalentOptions>
-        <TalentOption identifier="reckless"/>
+        <TalentOption identifier="allegiance_amon"/>
+        <TalentOption identifier="allegiance_illusionist"/>
       </TalentOptions>
       <TalentOptions>
-        <TalentOption identifier="selfsufficient"/>
+        <TalentOption identifier="amon_reckless"/>
+        <TalentOption identifier="illusionist_masterofthecraft"/>
       </TalentOptions>
       <TalentOptions>
-        <TalentOption identifier="nightlord"/>
+        <TalentOption identifier="amon_selfsufficient"/>
+        <TalentOption identifier="illusionist_strongmind"/>
       </TalentOptions>
       <TalentOptions>
-        <TalentOption identifier="jovianbloodline"/>
-      </TalentOptions>
-    </SubTree>
-    <SubTree identifier="illusionist" type="specialization" requires="medical_primary" >
-      <TalentOptions>
-        <TalentOption identifier="masterofthecraft"/>
+        <TalentOption identifier="amon_nightlord"/>
+        <TalentOption identifier="illusionist_forgettable"/>
       </TalentOptions>
       <TalentOptions>
-        <TalentOption identifier="strongmind"/>
-      </TalentOptions>
-      <TalentOptions>
-        <TalentOption identifier="forgettable"/>
-      </TalentOptions>
-      <TalentOptions>
-        <TalentOption identifier="illusionaryservant"/>
+        <TalentOption identifier="amon_jovianbloodline"/>
+        <TalentOption identifier="illusionist_illusionaryservant"/>
       </TalentOptions>
     </SubTree>
   </TalentTree>
