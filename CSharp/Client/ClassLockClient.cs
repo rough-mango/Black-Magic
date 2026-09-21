@@ -79,6 +79,7 @@ namespace ClassLockClient
                     {
                         c.Visible = visible;
                         GUIComponent parent = c.Parent;
+                        // Stop before a parent that also holds another talent's icon.
                         if (parent == null || CountIcons(parent, allIcons) > 1) { break; }
                         c = parent;
                     }

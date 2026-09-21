@@ -13,7 +13,7 @@
         <TalentOption identifier="falliontraining"/> 
         <TalentOption identifier="overflowingdam"/>
         <TalentOption identifier="levelzerospells"/>
-        <TalentOption identifier="unwaveringfocus"/>
+        <TalentOption identifier="ancestralwisdom"/>
         <TalentOption identifier="mageintuition"/>
       </TalentOptions>
     </SubTree>

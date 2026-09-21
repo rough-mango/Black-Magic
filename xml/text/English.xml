@@ -5,7 +5,7 @@
     <skillname.magic>Magic</skillname.magic>
     <talentname.corporesano>Corpore Sano</talentname.corporesano>
     <talentdescription.corporesano>Gain [amount]% more health.</talentdescription.corporesano>
-    <talentname.sharedknowledge>Shared Knowledge</talentname.sharedknowledge>
+    <talentname.sharedknowledge>Shared Wisdom</talentname.sharedknowledge>
     <talentdescription.sharedknowledge>+[amount]% [stattype].</talentdescription.sharedknowledge>
     <talentname.neuroplasticity>Neuroplasticity</talentname.neuroplasticity>
     <talentdescription.neuroplasticity>Your mind is a pliable, flexible substance. Gain +[amount]% [stattype].</talentdescription.neuroplasticity>
@@ -19,10 +19,10 @@
     <talentdescription.overflowingdam>Your [stattype] recovers [amount] as fast.</talentdescription.overflowingdam>
     <talentname.levelzerospells>Level 0 Spells</talentname.levelzerospells>
     <talentdescription.levelzerospells>[spell] you cast are free and require zero [stattype].</talentdescription.levelzerospells>
-    <talentname.unwaveringfocus>Unwavering Focus</talentname.unwaveringfocus>
-    <talentdescription.unwaveringfocus>Taking damage will not cancel [stattype].</talentdescription.unwaveringfocus>
+    <talentname.ancestralwisdom>Ancestral Knowledge</talentname.ancestralwisdom>
+    <talentdescription.ancestralwisdom>Gain [amount]% bonus XP when completing a [ruin] mission.</talentdescription.ancestralwisdom>
     <talentname.mageintuition>Mage's Intuition</talentname.mageintuition>
-    <talentdescription.mageintuition>When looting a [wreck], there is a [stattype]% chance of finding a [scroll] in any container.</talentdescription.mageintuition>
+    <talentdescription.mageintuition>When looting a [wreck], there is a [stattype]% chance of finding a [scroll] on them.</talentdescription.mageintuition>
 
     <talentname.allegiance_amon>House of the Amon</talentname.allegiance_amon>
     <talentdescription.allegiance_amon>Control the blood of your enemies.</talentdescription.allegiance_amon>

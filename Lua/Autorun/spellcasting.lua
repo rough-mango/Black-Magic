@@ -53,7 +53,7 @@ if CLIENT then
     local menuList_tempotext = GUI.ListBox(GUI.RectTransform(Vector2(1, 1), menuContent_tempo.RectTransform, GUI.Anchor.BottomCenter))
     local progressbar = GUI.ProgressBar(GUI.RectTransform(Vector2(0.995, 1), menuList_tempo.Content.RectTransform), 0, Color((255), (0), (0)), "GUIProgressBar", true)
     progressbar.CanBeFocused = false
-    local textBox = GUI.TextBlock(GUI.RectTransform(Vector2(1, 1), menuList_tempotext.Content.RectTransform), "0/?", nil, GUI.Style.Font, GUI.Alignment.Center)
+    local textBox = GUI.TextBlock(GUI.RectTransform(Vector2(1, 1), menuList_tempotext.Content.RectTransform), "", nil, GUI.Style.Font, GUI.Alignment.Center)
     textBox.TextColor = Color((255), (0), (0))
     textBox.CanBeFocused = false
 
@@ -857,7 +857,12 @@ if CLIENT then
         local maxtempo = math.floor(tonumber(observecharacter.GetSkillLevel('magic'))) * 1.5
         recievedtempo = tonumber(message.ReadString())
         progressbar.BarSize = recievedtempo/maxtempo
-        textBox.Text = tostring(math.floor(recievedtempo)) .. "/" .. tostring(maxtempo)
+        local introspection = observecharacter.HasTalent('introspection')
+        if introspection then
+            textBox.Text = tostring(math.floor(recievedtempo)) .. "/" .. tostring(maxtempo)
+        else
+            textBox.Text = ""
+        end
 
         Hook.Patch("Barotrauma.GameScreen", "AddToGUIUpdateList", function()
             frame.AddToGUIUpdateList()
@@ -1160,17 +1165,29 @@ if SERVER then
                 magicians[character.Name] = recieved
             end
 
+            recievedspell = magicians[character.Name]
+            local notempogain = false
+
             for key, value in pairs(tempo) do
                 if key == character.Name then
-                    tempo[key] = value + 3
-                    newmagecast = false
-                    if tempo[key] >= math.floor(tonumber(character.GetSkillLevel('magic'))) * 1.5 then
-                        tempo[key] = (math.floor(tonumber(character.GetSkillLevel('magic'))) * 1.5) * 0.7
-                        character.CharacterHealth.ApplyAffliction(character.AnimController.GetLimb(LimbType.Head), bleedingPrefab.Instantiate(85))
-                        character.CharacterHealth.ApplyAffliction(character.AnimController.GetLimb(LimbType.Head), internaldamagePrefab.Instantiate(20))
-                        character.CharacterHealth.ApplyAffliction(character.AnimController.GetLimb(LimbType.Head), neurotraumaPrefab.Instantiate(20))
-                        character.CharacterHealth.ApplyAffliction(character.AnimController.GetLimb(LimbType.Head), tempobreakPrefab.Instantiate(10))
+                    local levelzerospells = character.HasTalent('levelzerospells')
+                    if levelzerospells then
+                        local spelltype = recievedspell:sub(1, 1)
+                        if spelltype == 'W' then
+                            notempogain = true
+                        end
                     end
+                    if notempogain ~= true then
+                        tempo[key] = value + 3
+                        if tempo[key] >= math.floor(tonumber(character.GetSkillLevel('magic'))) * 1.5 then
+                            tempo[key] = (math.floor(tonumber(character.GetSkillLevel('magic'))) * 1.5) * 0.7
+                            character.CharacterHealth.ApplyAffliction(character.AnimController.GetLimb(LimbType.Head), bleedingPrefab.Instantiate(85))
+                            character.CharacterHealth.ApplyAffliction(character.AnimController.GetLimb(LimbType.Head), internaldamagePrefab.Instantiate(20))
+                            character.CharacterHealth.ApplyAffliction(character.AnimController.GetLimb(LimbType.Head), neurotraumaPrefab.Instantiate(20))
+                            character.CharacterHealth.ApplyAffliction(character.AnimController.GetLimb(LimbType.Head), tempobreakPrefab.Instantiate(10))
+                        end
+                    end
+                    newmagecast = false
                 end
             end
 
@@ -1205,16 +1222,33 @@ if SERVER then
 
                 for key, value in pairs(spells) do
                     if recievedspell == key then
+                        local neuroplasticity = character.HasTalent('neuroplasticity')
                         print(value)
                         local spelltype = recievedspell:sub(1, 1)
                         if spelltype == 'W' then
-                            character.Info.SetSkillLevel('magic', tonumber(character.GetSkillLevel('magic')) + 0.01, false)
+                            if neuroplasticity then
+                                character.Info.SetSkillLevel('magic', tonumber(character.GetSkillLevel('magic')) + 0.02, false)
+                            else
+                                character.Info.SetSkillLevel('magic', tonumber(character.GetSkillLevel('magic')) + 0.01, false)
+                            end
                         elseif spelltype == 'E' then
-                            character.Info.SetSkillLevel('magic', tonumber(character.GetSkillLevel('magic')) + 0.05, false)
+                            if neuroplasticity then
+                                character.Info.SetSkillLevel('magic', tonumber(character.GetSkillLevel('magic')) + 0.1, false)
+                            else
+                                character.Info.SetSkillLevel('magic', tonumber(character.GetSkillLevel('magic')) + 0.05, false)
+                            end
                         elseif spelltype == 'S' then
-                            character.Info.SetSkillLevel('magic', tonumber(character.GetSkillLevel('magic')) + 0.1, false)
+                            if neuroplasticity then
+                                character.Info.SetSkillLevel('magic', tonumber(character.GetSkillLevel('magic')) + 0.2, false)
+                            else
+                                character.Info.SetSkillLevel('magic', tonumber(character.GetSkillLevel('magic')) + 0.1, false)
+                            end
                         elseif spelltype == 'N' then
-                            character.Info.SetSkillLevel('magic', tonumber(character.GetSkillLevel('magic')) + 0.5, false)
+                            if neuroplasticity then
+                                character.Info.SetSkillLevel('magic', tonumber(character.GetSkillLevel('magic')) + 0.5, false)
+                            else
+                                character.Info.SetSkillLevel('magic', tonumber(character.GetSkillLevel('magic')) + 0.25, false)
+                            end
                         end
                         successfulcast = true
                         local castinghand = character.Inventory.GetItemInLimbSlot(InvSlotType.RightHand)
@@ -1372,21 +1406,29 @@ if SERVER then
                     local castinghand = character.Inventory.GetItemInLimbSlot(InvSlotType.RightHand)
                     Entity.Spawner.AddEntityToRemoveQueue(castinghand)
                     castinghand.Remove()
+                    local lawbreaker = character.HasTalent('lawbreaker')
+                    local safe = false
+                    if lawbreaker then
+                        local randomnumber = math.random(1, 10)
+                        if randomnumber == 1 then
+                            safe = true
+                        end
+                    end
 
                     local spelltype = recievedspell:sub(1, 1)
 
-                    if spelltype == 'E' then
+                    if spelltype == 'E' and safe == false then
 
                         local randomnumber = math.random(1, 6)
 
                         backfire = basicspell_backfires[randomnumber]
                         print(backfire)
-
+                        
                         Entity.Spawner.AddItemToSpawnQueue(ItemPrefab.GetItemPrefab(tostring(backfire)), character.Inventory, nil, nil, function(item)
 
                         end)
                     
-                    elseif spelltype == 'N' then
+                    elseif spelltype == 'N' and safe == false then
                         local randomnumber = math.random(1, 2)
 
                         backfire = godspell_backfires[randomnumber]
@@ -1473,17 +1515,20 @@ if SERVER then
             if characters.IsHumanoid == true then
                 if characters.Inventory.GetItemInLimbSlot(InvSlotType.RightHand) ~= nil then
                     if characters.Inventory.GetItemInLimbSlot(InvSlotType.RightHand).Name == "Casting Hand" then
-                        for affliction in characters.CharacterHealth.GetAllAfflictions() do
-                            if affliction.Prefab.Identifier == 'manashield' and affliction.Strength == 1 then
+                        if characters.CharacterHealth.GetAfflictionStrength('slow', 'manashield', true) > 0 then
+                            local falliontraining = characters.HasTalent('falliontraining') 
+                            if falliontraining then
+                                tempo[characters.Name] = tempo[characters.Name] + 2
+                            else
                                 tempo[characters.Name] = tempo[characters.Name] + 4
-                                if tempo[characters.Name] >= math.floor(tonumber(characters.GetSkillLevel('magic'))) * 1.5 then
-                                    tempo[characters.Name] = (math.floor(tonumber(characters.GetSkillLevel('magic'))) * 1.5) * 0.7
-                                    characters.CharacterHealth.ApplyAffliction(characters.AnimController.GetLimb(LimbType.Head), manashieldPrefab.Instantiate(3))
-                                    characters.CharacterHealth.ApplyAffliction(characters.AnimController.GetLimb(LimbType.Head), bleedingPrefab.Instantiate(85))
-                                    characters.CharacterHealth.ApplyAffliction(characters.AnimController.GetLimb(LimbType.Head), internaldamagePrefab.Instantiate(20))
-                                    characters.CharacterHealth.ApplyAffliction(characters.AnimController.GetLimb(LimbType.Head), neurotraumaPrefab.Instantiate(20))
-                                    characters.CharacterHealth.ApplyAffliction(characters.AnimController.GetLimb(LimbType.Head), tempobreakPrefab.Instantiate(10))
-                                end
+                            end
+                            if tempo[characters.Name] >= math.floor(tonumber(characters.GetSkillLevel('magic'))) * 1.5 then
+                                tempo[characters.Name] = (math.floor(tonumber(characters.GetSkillLevel('magic'))) * 1.5) * 0.7
+                                characters.CharacterHealth.ApplyAffliction(characters.AnimController.GetLimb(LimbType.Head), manashieldPrefab.Instantiate(3))
+                                characters.CharacterHealth.ApplyAffliction(characters.AnimController.GetLimb(LimbType.Head), bleedingPrefab.Instantiate(85))
+                                characters.CharacterHealth.ApplyAffliction(characters.AnimController.GetLimb(LimbType.Head), internaldamagePrefab.Instantiate(20))
+                                characters.CharacterHealth.ApplyAffliction(characters.AnimController.GetLimb(LimbType.Head), neurotraumaPrefab.Instantiate(20))
+                                characters.CharacterHealth.ApplyAffliction(characters.AnimController.GetLimb(LimbType.Head), tempobreakPrefab.Instantiate(10))
                             end
                         end
                     end
@@ -1587,7 +1632,12 @@ if SERVER then
         for key, value in pairs(tempo) do
             for _, characters in pairs(Character.CharacterList) do
                 if tempo[key] >= 0 and stoptempodecay[characters.Name] == false then
-                    tempo[key] = value - 1
+                    local overflowingdam = characters.HasTalent('overflowingdam')
+                    if overflowingdam then
+                        tempo[key] = value - 1
+                    else
+                        tempo[key] = value - 0.5
+                    end
                 end
             end
         end

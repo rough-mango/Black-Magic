@@ -1295,9 +1295,19 @@
           <Sound file="%ModDir%/sounds/handsign.ogg" loop="true" volume="3" dontmuffle="false" />
         </StatusEffect>
 
-        <StatusEffect type="Always" target="This,Character" SpeedMultiplier="0.2" setvalue="true" >
+        <StatusEffect type="Always" target="This,Character">
           <Conditional manashield="gt 0" />
           <Sound file="%ModDir%/sounds/shield-open.ogg" loop="true" volume="3" dontmuffle="false" />
+        </StatusEffect>
+
+        <StatusEffect type="Always" target="Character" SpeedMultiplier="0" setvalue="true" ConditionalComparison="And">
+          <Conditional manashield="gt 0" />
+          <Conditional trainedshield="eq 0" />
+        </StatusEffect>
+
+        <StatusEffect type="Always" target="Character" SpeedMultiplier="0.2" setvalue="true" ConditionalComparison="And">
+          <Conditional manashield="gt 0" />
+          <Conditional trainedshield="gt 0" />
         </StatusEffect>
 
     </Holdable>

@@ -949,4 +949,17 @@
       </Effect>
       <Icon texture="Content/UI/TalentsIcons2.png" sheetindex="7,7" sheetelementsize="128,128" color="10,193,114,255" origin="0,0"/>
     </Affliction>
+
+    <Affliction
+      identifier="trainedshield"
+      type="talentbuff"
+      isbuff="true"
+      hideiconafterdelay="true"
+      limbspecific="false"
+      maxstrength="1"
+      treatmentthreshold="1000"
+      iconcolors="33,75,78;126,211,224;126,211,224;227,247,249">
+      <Effect minstrength="0" maxstrength="1" />
+      <Icon texture="Content/UI/TalentsIcons3.png" sheetindex="1,0" sheetelementsize="128,128" color="10,193,114,255" origin="0,0"/>
+    </Affliction>
 </Afflictions>

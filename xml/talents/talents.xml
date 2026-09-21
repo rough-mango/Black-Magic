@@ -54,6 +54,17 @@
     <Description tag="talentdescription.falliontraining" >
       <Replace tag="[stattype]" value="Mage Shield" color="gui.itemqualitycolormasterwork"/>
     </Description>
+    <AbilityGroupInterval interval="0.9">
+      <Abilities>
+        <CharacterAbilityApplyStatusEffects>
+          <StatusEffects>
+            <StatusEffect type="OnAbility" target="This">
+              <Affliction identifier="trainedshield" amount="1.0"/>
+            </StatusEffect>
+          </StatusEffects>
+        </CharacterAbilityApplyStatusEffects>
+      </Abilities>
+    </AbilityGroupInterval>
   </Talent>
   <Talent identifier="overflowingdam">
     <Icon texture="Content/UI/TalentsIcons2.png" sheetindex="1,1" sheetelementsize="128,128"/>
@@ -69,19 +80,57 @@
       <Replace tag="[stattype]" value="Tempo" color="gui.blue"/>
     </Description>
   </Talent>
-  <Talent identifier="unwaveringfocus">
+  <Talent identifier="ancestralwisdom">
     <Icon texture="Content/UI/TalentsIcons2.png" sheetindex="1,1" sheetelementsize="128,128"/>
-    <Description tag="talentdescription.unwaveringfocus" >
-      <Replace tag="[stattype]" value="Casting" color="gui.itemqualitycolormasterwork"/>
+    <Description tag="talentdescription.ancestralwisdom" >
+      <Replace tag="[amount]" value="50" color="gui.green"/>
+      <Replace tag="[ruin]" value="Ruin" color="gui.orange"/>
     </Description>
+    <AbilityGroupEffect abilityeffecttype="OnGainMissionExperience">
+      <Conditions>
+        <AbilityConditionMission missiontype="SalvageRuin,ScanAlienRuins,ClearAlienRuins,"/>
+      </Conditions>
+      <Abilities>
+        <CharacterAbilityModifyValue multiplyvalue="1.5"/>
+      </Abilities>
+    </AbilityGroupEffect>
   </Talent>
   <Talent identifier="mageintuition">
     <Icon texture="Content/UI/TalentsIcons2.png" sheetindex="1,1" sheetelementsize="128,128"/>
     <Description tag="talentdescription.mageintuition" >
-      <Replace tag="[wreck]" value="Wreck" color="gui.orange"/>
-      <Replace tag="[stattype]" value="10" color="gui.green"/>
+      <Replace tag="[wreck]" value="Creature" color="gui.orange"/>
+      <Replace tag="[stattype]" value="5" color="gui.green"/>
       <Replace tag="[scroll]" value="Scroll" color="gui.yellow"/>
     </Description>
+    <AbilityGroupEffect abilityeffecttype="OnLootCharacter">
+      <Conditions>
+        <AbilityConditionCharacter targettype="Monster">
+          <Conditional maxhealth="gt 25"/>
+          <Conditional ismachine="false" />
+          <Conditional ispet="false" />
+        </AbilityConditionCharacter>
+        <AbilityConditionCharacterNotLooted identifier="mageintuition"/>
+        <AbilityConditionServerRandom randomchance="0.05" />
+      </Conditions>
+      <Abilities>
+        <CharacterAbilityApplyStatusEffects>
+          <StatusEffects>
+            <StatusEffect type="OnAbility" target="UseTarget" spawnitemrandomly="true" >
+              <SpawnItem identifiers="revolver" spawnposition="ThisInventory" />
+            </StatusEffect>
+          </StatusEffects>
+        </CharacterAbilityApplyStatusEffects>
+      </Abilities>
+    </AbilityGroupEffect>
+    <AbilityGroupEffect abilityeffecttype="OnLootCharacter">
+      <Conditions>
+        <AbilityConditionCharacter targettype="Monster" />
+        <AbilityConditionCharacterNotLooted identifier="mageintuition"/>
+      </Conditions>
+      <Abilities>
+        <CharacterAbilityMarkAsLooted identifier="mageintuition"/>
+      </Abilities>
+    </AbilityGroupEffect>
   </Talent>
 
   <Talent identifier="allegiance_amon">
