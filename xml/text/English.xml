@@ -28,16 +28,15 @@
     <talentdescription.allegiance_amon>Control the blood of your enemies.</talentdescription.allegiance_amon>
     <talentname.allegiance_illusionist>Illusionist Order</talentname.allegiance_illusionist>
     <talentdescription.allegiance_illusionist>Control the minds of your enemies</talentdescription.allegiance_illusionist>
-    <talentname.allegiance_skill1>Skill 1</talentname.allegiance_skill1>
 
     <talentname.amon_reckless>Amon: Reckless</talentname.amon_reckless>
     <talentdescription.amon_reckless>[tempobreaking] no longer gives any bleed. Unlocks the spell [spell].</talentdescription.amon_reckless>
     <talentname.amon_selfsufficient>Amon: Self Sufficient</talentname.amon_selfsufficient>
     <talentdescription.amon_selfsufficient>Passively [reduce] blood loss. Unlocks the spell [spell].</talentdescription.amon_selfsufficient>
     <talentname.amon_nightlord>Amon: Night Lord</talentname.amon_nightlord>
-    <talentdescription.amon_nightlord>[regenerate] health and [stattype] faster in the dark. Unlocks the spell [spell].</talentdescription.amon_nightlord>
+    <talentdescription.amon_nightlord>If there are no crewmembers nearby, [regenerate] [stattype] faster. Unlocks the spell [spell].</talentdescription.amon_nightlord>
     <talentname.amon_jovianbloodline>Amon: Jovian Bloodline</talentname.amon_jovianbloodline>
-    <talentdescription.amon_jovianbloodline>Attain a small bar that requires [number] [spellreq] executions to fill. Pressing G with a full bar causes the mage to regenerate all health, even when unconcious, and enter a [enraged] state. [enraged] enhances all Amon spells and gives high regeneration until the bar empties. Unlocks the spell [spell].</talentdescription.amon_jovianbloodline>
+    <talentdescription.amon_jovianbloodline>Attain a small bar that requires [number] [spellreq] executions to fill. Pressing LeftAlt+G with a full bar causes the mage to regenerate all health, even when unconcious, and enter a [enraged] state. [enraged] enhances all Amon spells and gives high regeneration until the bar empties. Unlocks the spell [spell].</talentdescription.amon_jovianbloodline>
     
     <talentname.illusionist_masterofthecraft>Illusionist: Master of the Craft</talentname.illusionist_masterofthecraft>
     <talentdescription.illusionist_masterofthecraft>Non-Illusionist [mindspell] are permanently enhanced. Unlocks the spell [spell].</talentdescription.illusionist_masterofthecraft>

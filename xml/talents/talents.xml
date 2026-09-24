@@ -144,18 +144,6 @@
     </Description>
   </Talent>
 
-  <Talent identifier="allegiance_skill1">
-    <Icon texture="Content/UI/TalentsIcons2.png" sheetindex="1,1" sheetelementsize="128,128"/>
-    <Description tag="talentdescription.reckless" >
-      <Replace tag="[spell]" value="Crucio" color="gui.textcolorbright" />
-      <Replace tag="[tempobreaking]" value="Tempobreaking" color="gui.red"/>
-    </Description>
-    <Description tag="talentdescription.masterofthecraft" >
-      <Replace tag="[mindspell]" value="Mind Spells" color="gui.textcolorbright" />
-      <Replace tag="[spell]" value="Observe" color="gui.textcolorbright" />
-    </Description>
-  </Talent>
-
   <Talent identifier="amon_reckless">
     <Icon texture="Content/UI/TalentsIcons2.png" sheetindex="1,1" sheetelementsize="128,128"/>
     <Description tag="talentdescription.amon_reckless" >
@@ -169,6 +157,17 @@
       <Replace tag="[spell]" value="Obcillo" color="gui.textcolorbright" />
       <Replace tag="[reduce]" value="Reduce" color="gui.orange"/>
     </Description>
+    <AbilityGroupInterval interval="0.9">
+      <Abilities>
+        <CharacterAbilityApplyStatusEffects>
+          <StatusEffects>
+            <StatusEffect type="OnAbility" target="This">
+              <Affliction identifier="affliction_selfsufficient" amount="1.0"/>
+            </StatusEffect>
+          </StatusEffects>
+        </CharacterAbilityApplyStatusEffects>
+      </Abilities>
+    </AbilityGroupInterval>
   </Talent>
   <Talent identifier="amon_nightlord">
     <Icon texture="Content/UI/TalentsIcons2.png" sheetindex="1,1" sheetelementsize="128,128"/>
@@ -177,13 +176,27 @@
       <Replace tag="[regenerate]" value="Regenerate" color="gui.orange"/>
       <Replace tag="[stattype]" value="Tempo" color="gui.blue"/>
     </Description>
+    <AbilityGroupInterval interval="0.9">
+      <Conditions>
+        <AbilityConditionAllyNearby distance="2000" truthywhen="NoCharacterMatches"/>
+      </Conditions>
+      <Abilities>
+        <CharacterAbilityApplyStatusEffects>
+          <StatusEffects>
+            <StatusEffect type="OnAbility" target="Character" disabledeltatime="true" multiplyafflictionsbymaxvitality="true">
+              <Affliction identifier="amon_nightlord" amount="1.0"/>
+            </StatusEffect>
+          </StatusEffects>
+        </CharacterAbilityApplyStatusEffects>
+      </Abilities>
+    </AbilityGroupInterval>
   </Talent>
   <Talent identifier="amon_jovianbloodline">
     <Icon texture="Content/UI/TalentsIcons2.png" sheetindex="1,1" sheetelementsize="128,128"/>
     <Description tag="talentdescription.amon_jovianbloodline" >
       <Replace tag="[spellreq]" value="Crucio" color="gui.textcolorbright" />
       <Replace tag="[spell]" value="Divello" color="gui.textcolorbright" />
-      <Replace tag="[number]" value="20" color="gui.green"/>
+      <Replace tag="[number]" value="10" color="gui.green"/>
       <Replace tag="[enraged]" value="RAGE" color="gui.red"/>
     </Description>
   </Talent>

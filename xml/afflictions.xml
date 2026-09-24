@@ -257,13 +257,13 @@
         showinhealthscannerthreshold="0.05" 
         maxstrength="10">
         <icon texture="%ModDir%/sprites/Afflictions.png" sourcerect="768,0,128,128" origin="0,0"/> <!-- I stole this from Real Sonar -->
-        <Effect minstrength="9" maxstrength="10" strengthchange="-1">
+        <Effect minstrength="8" maxstrength="10" strengthchange="-1">
           <StatusEffect target="Character" targetlimbs="Head" >
             <Sound file="%ModDir%/sounds/tempobreak.ogg" loop="false" volume="1" dontmuffle="false" />
             <ParticleEmitter particle="bloodsplash" scalemultiplier="1,1" anglemax="360" emitinterval="0.5" particleamount="5" particlespersecond="20"/>
           </StatusEffect >
         </Effect>
-        <Effect minstrength="0" maxstrength="8" strengthchange="-1">
+        <Effect minstrength="0" maxstrength="7" strengthchange="-1">
         </Effect>
     </Affliction>
 
@@ -961,5 +961,158 @@
       iconcolors="33,75,78;126,211,224;126,211,224;227,247,249">
       <Effect minstrength="0" maxstrength="1" />
       <Icon texture="Content/UI/TalentsIcons3.png" sheetindex="1,0" sheetelementsize="128,128" color="10,193,114,255" origin="0,0"/>
+    </Affliction>
+
+    <Affliction
+        name="Self-Sufficient"
+        identifier="affliction_selfsufficient"
+        description="Your body is now a well-optimised machine. Nothing goes to waste."
+        type="talentbuff"
+        isbuff="true"
+        limbspecific="false" 
+        indicatorlimb="Torso" 
+        activationthreshold="0" 
+        showiconthreshold="0.05" 
+        showinhealthscannerthreshold="0.05" 
+        maxstrength="1"
+        iconcolors="33,75,78;126,211,224;126,211,224;227,247,249">
+        <Icon texture="Content/UI/TalentsIcons3.png" sheetindex="1,0" sheetelementsize="128,128" color="10,193,114,255" origin="0,0"/>
+        <Effect minstrength="0" maxstrength="1">
+          <StatusEffect target="Character" interval="0.1" disabledeltatime="true">
+            <ReduceAffliction identifier="bloodloss" strength="0.2"/>
+            <ReduceAffliction identifier="bleeding" strength="0.2"/>
+            <ReduceAffliction identifier="internalbleeding" strength="0.2"/>
+          </StatusEffect>
+        </Effect>
+    </Affliction>
+
+    <Affliction
+        name="bloodlinetracker"
+        identifier="bloodlinetracker"
+        description="magic time"
+        type="talentbuff"
+        isbuff="true"
+        limbspecific="false" 
+        indicatorlimb="Torso" 
+        activationthreshold="0" 
+        showiconthreshold="1000" 
+        showinhealthscannerthreshold="1000" 
+        maxstrength="21"
+        iconcolors="33,75,78;126,211,224;126,211,224;227,247,249">
+        <Icon texture="Content/UI/TalentsIcons3.png" sheetindex="1,0" sheetelementsize="128,128" color="10,193,114,255" origin="0,0"/>
+        <Effect minstrength="0" maxstrength="21" />
+    </Affliction>
+
+    <Affliction
+      name="Night Lord"
+      description="A Faceless One must works better alone."
+      identifier="amon_nightlord"
+      type="talentbuff"
+      isbuff="true"
+      limbspecific="false"
+      hideiconafterdelay="true"
+      showiconthreshold="1"
+      maxstrength="1"
+      duration="1"
+      treatmentthreshold="1000"
+      iconcolors="33,75,78;126,211,224;126,211,224;227,247,249">
+      <Effect />
+      <Icon texture="Content/UI/TalentsIcons4.png" sheetindex="2,1" sheetelementsize="128,128" color="10,193,114,255" origin="0,0"/>
+    </Affliction>
+
+    <Affliction
+        name="ENRAGED"
+        identifier="amon_enragedmodeaffliction"
+        description="magic time"
+        type="slow"
+        isbuff="true"
+        limbspecific="false" 
+        indicatorlimb="Torso" 
+        activationthreshold="0" 
+        showiconthreshold="1000" 
+        showinhealthscannerthreshold="1000" 
+        maxstrength="3"
+        iconcolors="33,75,78;126,211,224;126,211,224;227,247,249">
+        <Icon texture="Content/UI/TalentsIcons3.png" sheetindex="1,0" sheetelementsize="128,128" color="10,193,114,255" origin="0,0"/>
+        <Effect minstrength="2" maxstrength="3" strengthchange="-999" />
+        <Effect minstrength="0" maxstrength="1" >
+          <StatusEffect target="Character">
+            <Sound file="%ModDir%/sounds/kolmi.ogg" loop="true" volume="1" range="5000" dontmuffle="false" />
+          </StatusEffect>
+          <StatusEffect target="Character" targetlimbs="LeftLeg" >
+            <Conditional amon_enragedmodeanimation="eq 0" />
+            <ParticleEmitter particle="enragesmoke2" AngleMax="360" ScaleMultiplier="1,1" ParticlesPerSecond="3" ColorMultiplier="0,0,0,255" />
+          </StatusEffect>
+          <StatusEffect target="Character" targetlimbs="Torso" >
+            <Conditional amon_enragedmodeanimation="eq 0" />
+            <ParticleEmitter particle="enragesmoke3" AngleMax="360" ScaleMultiplier="1,1" ParticlesPerSecond="3" ColorMultiplier="0,0,0,255" />
+            <ParticleEmitter particle="enrageanim3" AngleMax="360" ScaleMultiplier="0.05,0.05" ParticlesPerSecond="3" CopyEntityDir="False" ColorMultiplier="255,255,255,140" />
+          </StatusEffect>
+          <StatusEffect target="Character" targetlimbs="Head" >
+            <Conditional amon_enragedmodeanimation="eq 0" />
+            <ParticleEmitter particle="enragesmoke3" AngleMax="360" ScaleMultiplier="1,1" ParticlesPerSecond="3" ColorMultiplier="0,0,0,255" />
+          </StatusEffect>
+          <StatusEffect target="Character" interval="0.1" disabledeltatime="true">
+            <ReduceAffliction type="damage" strength="5"/>
+            <ReduceAffliction type="burn" strength="5"/>
+            <ReduceAffliction identifier="bloodloss" strength="5"/>
+            <ReduceAffliction identifier="bleeding" strength="5"/>
+            <ReduceAffliction identifier="chemwithdrawal" strength="5"/>
+          </StatusEffect>
+        </Effect>
+    </Affliction>
+    <Affliction
+        name="ENRAGEDSCREAM"
+        identifier="amon_enragedmodescream"
+        description="magic time"
+        type="slow"
+        isbuff="true"
+        limbspecific="false" 
+        indicatorlimb="Torso" 
+        activationthreshold="0" 
+        showiconthreshold="1000" 
+        showinhealthscannerthreshold="1000" 
+        maxstrength="1"
+        iconcolors="33,75,78;126,211,224;126,211,224;227,247,249">
+        <Icon texture="Content/UI/TalentsIcons3.png" sheetindex="1,0" sheetelementsize="128,128" color="10,193,114,255" origin="0,0"/>
+        <Effect minstrength="0" maxstrength="1" strengthchange="-1">
+          <StatusEffect target="Character" targetlimbs="Head" interval="1">
+            <Explosion range="1000.0" structuredamage="10" itemdamage="200" force="-500.0" severlimbsprobability="1.0" decal="blood" decalsize="0.85" shockwave="true" smoke="false" flames="false" sparks="false" underwaterbubble="false" camerashake="20.0" />
+          </StatusEffect>
+          <StatusEffect target="Character" targetlimbs="Head">
+            <ParticleEmitter particle="enrageanim4" AngleMax="360" ScaleMultiplier="1.5,1.5" ParticlesPerSecond="10" ColorMultiplier="255,255,255,255" />
+            <ParticleEmitter particle="enragescream1" AngleMax="360" ScaleMultiplier="1,1" ParticlesPerSecond="10" ColorMultiplier="255,255,255,255" />
+            <Sound file="%ModDir%/sounds/abyssal.ogg" loop="false" volume="1" range="5000" dontmuffle="false" />
+          </StatusEffect>
+        </Effect>
+    </Affliction>
+    <Affliction
+        name="ENRAGEDANIM"
+        identifier="amon_enragedmodeanimation"
+        description="magic time"
+        type="slow"
+        isbuff="true"
+        limbspecific="false" 
+        indicatorlimb="Torso" 
+        activationthreshold="0" 
+        showiconthreshold="1000" 
+        showinhealthscannerthreshold="1000" 
+        maxstrength="3"
+        iconcolors="33,75,78;126,211,224;126,211,224;227,247,249">
+        <Icon texture="Content/UI/TalentsIcons3.png" sheetindex="1,0" sheetelementsize="128,128" color="10,193,114,255" origin="0,0"/>
+        <Effect minstrength="2" maxstrength="3" strengthchange="-999">
+          <StatusEffect target="Character">
+            <ReduceAffliction identifier="stun" strength="999"/>
+          </StatusEffect>
+        </Effect>
+        <Effect minstrength="0" maxstrength="1" >
+          <StatusEffect target="Character" setvalue="true" >
+            <Affliction identifier="stun" strength="1"/>
+          </StatusEffect>
+          <StatusEffect target="Character" targetlimbs="Torso">
+            <ParticleEmitter particle="enrageanim2" AngleMax="360" ScaleMultiplier="1,1" ParticleAmount="1" ParticlesPerSecond="1" ColorMultiplier="255,255,255,255" />
+            <ParticleEmitter particle="enrageanim4" AngleMax="360" ScaleMultiplier="1,1" ParticlesPerSecond="5" ColorMultiplier="255,255,255,255" />
+          </StatusEffect>
+        </Effect>
     </Affliction>
 </Afflictions>

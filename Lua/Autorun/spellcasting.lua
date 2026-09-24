@@ -57,12 +57,53 @@ if CLIENT then
     textBox.TextColor = Color((255), (0), (0))
     textBox.CanBeFocused = false
 
+    local menu_amonrage = GUI.Frame(GUI.RectTransform(Vector2(0.25, 0.1), frame.RectTransform, GUI.Anchor.BottomRight), nil)
+    menu_amonrage.CanBeFocused = false
+    menu_amonrage.Visible = false
+    menu_amonrage.RectTransform.AbsoluteOffset = Point(12, 72)
+    local menuContent_amonrage = GUI.Frame(GUI.RectTransform(Vector2(0.3, 0.2), menu_amonrage.RectTransform, GUI.Anchor.BottomRight))
+    menuContent_amonrage.CanBeFocused = false
+    menuContent_amonrage.RectTransform.AbsoluteOffset = Point(12, 72)
+    local menuList_amonrage = GUI.ListBox(GUI.RectTransform(Vector2(1, 1), menuContent_amonrage.RectTransform, GUI.Anchor.BottomRight))
+    local progressbar_amonrage = GUI.ProgressBar(GUI.RectTransform(Vector2(0.995, 1), menuList_amonrage.Content.RectTransform), 0, Color((255), (0), (0)), "GUIProgressBar", true)
+    progressbar_amonrage.CanBeFocused = false
+
+    Hook.Patch("Barotrauma.GameScreen", "AddToGUIUpdateList", function()
+        frame.AddToGUIUpdateList()
+    end)
+
     print(Game.GameScreen.Cam.GetPosition())
 
     Hook.Add("think", "getinput", function ()
         if Character.Controlled == nil then return end
         if Character.Controlled.SpeciesName ~= 'flightorb' then
             observecharacter = Character.Controlled
+        end
+
+        if Character.Controlled.HasTalent("amon_jovianbloodline") then
+            if menu_amonrage.Visible == false then
+                menu_amonrage.Visible = not menu_amonrage.Visible
+                Hook.Patch("Barotrauma.GameScreen", "AddToGUIUpdateList", function()
+                    frame.AddToGUIUpdateList()
+                end)
+            end
+        end
+
+        if menu_amonrage.Visible == true then
+            local amonrageprogress = (tonumber(observecharacter.Info.GetSavedStatValue(StatTypes.None, "jovianbloodline_sacrifices"))-1)/10
+            if amonrageprogress ~= progressbar_amonrage.BarSize then
+                progressbar_amonrage.BarSize = amonrageprogress
+            end
+        end
+
+        if (tonumber(observecharacter.Info.GetSavedStatValue(StatTypes.None, "jovianbloodline_sacrifices"))-1) >= 10 then
+            if PlayerInput.KeyDown(Keys.LeftAlt) then
+                if PlayerInput.KeyHit(Keys.G) then
+                    local message = Networking.Start("amon_enrage")
+                    message.WriteString("im angry!!! rahh!!!")
+                    Networking.Send(message)
+                end
+            end
         end
 
         for charcterindex, characters in pairs(Character.CharacterList) do
@@ -945,6 +986,9 @@ if SERVER then
     local nocerePrefab = ItemPrefab.GetItemPrefab("nocere")
     local stranglePrefab = AfflictionPrefab.Prefabs["strangle"]
     local divelloPrefab = ItemPrefab.GetItemPrefab("divello")
+    local enragedPrefab = AfflictionPrefab.Prefabs["amon_enragedmodeaffliction"]
+    local enragedanimPrefab = AfflictionPrefab.Prefabs["amon_enragedmodeanimation"]
+    local enragedscreamPrefab = AfflictionPrefab.Prefabs["amon_enragedmodescream"]
     
     local divello_amputations = {
         "divelloamputationla",
@@ -1115,6 +1159,7 @@ if SERVER then
     local cruciatus_ticks = 0
 
     local obcillo_victims = {}
+    local obcillo_victims_enhanced = {}
     local obcillo_ticks = 0
 
     local nocere_victims = {}
@@ -1137,6 +1182,9 @@ if SERVER then
     local dominus_inceptors = {}
     local dominus_victims = {}
     local dominus_ticks = 0
+
+    local bloodlineticks = 0
+    local bloodline_menacinglevitate = {}
 
     local successfulcast = false
 
@@ -1180,8 +1228,11 @@ if SERVER then
                     if notempogain ~= true then
                         tempo[key] = value + 3
                         if tempo[key] >= math.floor(tonumber(character.GetSkillLevel('magic'))) * 1.5 then
+                            local reckless = character.HasTalent('amon_reckless') 
                             tempo[key] = (math.floor(tonumber(character.GetSkillLevel('magic'))) * 1.5) * 0.7
-                            character.CharacterHealth.ApplyAffliction(character.AnimController.GetLimb(LimbType.Head), bleedingPrefab.Instantiate(85))
+                            if reckless == false then
+                                character.CharacterHealth.ApplyAffliction(character.AnimController.GetLimb(LimbType.Head), bleedingPrefab.Instantiate(85))
+                            end
                             character.CharacterHealth.ApplyAffliction(character.AnimController.GetLimb(LimbType.Head), internaldamagePrefab.Instantiate(20))
                             character.CharacterHealth.ApplyAffliction(character.AnimController.GetLimb(LimbType.Head), neurotraumaPrefab.Instantiate(20))
                             character.CharacterHealth.ApplyAffliction(character.AnimController.GetLimb(LimbType.Head), tempobreakPrefab.Instantiate(10))
@@ -1196,13 +1247,13 @@ if SERVER then
             end
 
             if recieved == 'E' then
-                character.CharacterHealth.ApplyAffliction(character.AnimController.GetLimb(LimbType.Head), rightcastPrefab.Instantiate(0.1))
+                character.CharacterHealth.ApplyAffliction(character.AnimController.GetLimb(LimbType.Head), rightcastPrefab.Instantiate(0.12))
             elseif recieved == 'W' then
-                character.CharacterHealth.ApplyAffliction(character.AnimController.GetLimb(LimbType.Head), leftcastPrefab.Instantiate(0.1))
+                character.CharacterHealth.ApplyAffliction(character.AnimController.GetLimb(LimbType.Head), leftcastPrefab.Instantiate(0.12))
             elseif recieved == 'N' then
-                character.CharacterHealth.ApplyAffliction(character.AnimController.GetLimb(LimbType.Head), upcastPrefab.Instantiate(0.1))
+                character.CharacterHealth.ApplyAffliction(character.AnimController.GetLimb(LimbType.Head), upcastPrefab.Instantiate(0.12))
             elseif recieved == 'S' then
-                character.CharacterHealth.ApplyAffliction(character.AnimController.GetLimb(LimbType.Head), downcastPrefab.Instantiate(0.1))
+                character.CharacterHealth.ApplyAffliction(character.AnimController.GetLimb(LimbType.Head), downcastPrefab.Instantiate(0.12))
             end
         elseif recieved == 'CAST' then
             character.CharacterHealth.ApplyAffliction(character.AnimController.GetLimb(LimbType.Head), manashieldPrefab.Instantiate(3))
@@ -1523,9 +1574,12 @@ if SERVER then
                                 tempo[characters.Name] = tempo[characters.Name] + 4
                             end
                             if tempo[characters.Name] >= math.floor(tonumber(characters.GetSkillLevel('magic'))) * 1.5 then
+                                local reckless = characters.HasTalent('amon_reckless') 
                                 tempo[characters.Name] = (math.floor(tonumber(characters.GetSkillLevel('magic'))) * 1.5) * 0.7
                                 characters.CharacterHealth.ApplyAffliction(characters.AnimController.GetLimb(LimbType.Head), manashieldPrefab.Instantiate(3))
-                                characters.CharacterHealth.ApplyAffliction(characters.AnimController.GetLimb(LimbType.Head), bleedingPrefab.Instantiate(85))
+                                if reckless == false then
+                                    characters.CharacterHealth.ApplyAffliction(characters.AnimController.GetLimb(LimbType.Head), bleedingPrefab.Instantiate(85))
+                                end
                                 characters.CharacterHealth.ApplyAffliction(characters.AnimController.GetLimb(LimbType.Head), internaldamagePrefab.Instantiate(20))
                                 characters.CharacterHealth.ApplyAffliction(characters.AnimController.GetLimb(LimbType.Head), neurotraumaPrefab.Instantiate(20))
                                 characters.CharacterHealth.ApplyAffliction(characters.AnimController.GetLimb(LimbType.Head), tempobreakPrefab.Instantiate(10))
@@ -1549,9 +1603,12 @@ if SERVER then
                         if characters.IsRemotelyControlled == false then
                             tempo[characters.Name] = tempo[characters.Name] + 1
                             if tempo[characters.Name] >= math.floor(tonumber(characters.GetSkillLevel('magic'))) * 1.5 then
+                                local reckless = characters.HasTalent('amon_reckless') 
                                 tempo[characters.Name] = (math.floor(tonumber(characters.GetSkillLevel('magic'))) * 1.5) * 0.7
                                 characters.CharacterHealth.ApplyAffliction(characters.AnimController.GetLimb(LimbType.Head), manashieldPrefab.Instantiate(3))
-                                characters.CharacterHealth.ApplyAffliction(characters.AnimController.GetLimb(LimbType.Head), bleedingPrefab.Instantiate(85))
+                                if reckless == false then
+                                    characters.CharacterHealth.ApplyAffliction(characters.AnimController.GetLimb(LimbType.Head), bleedingPrefab.Instantiate(85))
+                                end
                                 characters.CharacterHealth.ApplyAffliction(characters.AnimController.GetLimb(LimbType.Head), internaldamagePrefab.Instantiate(20))
                                 characters.CharacterHealth.ApplyAffliction(characters.AnimController.GetLimb(LimbType.Head), neurotraumaPrefab.Instantiate(20))
                                 characters.CharacterHealth.ApplyAffliction(characters.AnimController.GetLimb(LimbType.Head), tempobreakPrefab.Instantiate(10))
@@ -1581,7 +1638,7 @@ if SERVER then
 
         for _, characters in pairs(Character.CharacterList) do
             if characters.IsHumanoid == true then
-                if characters.CharacterHealth.GetAfflictionStrength('slow', 'flightimmunity', true) == 1 then
+                if characters.CharacterHealth.GetAfflictionStrength('slow', 'flightimmunity', true) > 0 and characters.CharacterHealth.GetAfflictionStrength('slow', 'flightimmunity', true) <= 1 then
                     if characters.IsRemotelyControlled == false then
                         tempo[characters.Name] = tempo[characters.Name] + 1
                         if tempo[characters.Name] >= math.floor(tonumber(characters.GetSkillLevel('magic'))) * 1.5 then
@@ -1609,11 +1666,15 @@ if SERVER then
                                 flightorb.Remove()
                             end, 50)
 
+                            local reckless = characters.HasTalent('amon_reckless') 
+
                             characters.CharacterHealth.ApplyAffliction(characters.AnimController.GetLimb(LimbType.Torso), flightanimationPrefab.Instantiate(1))
 
-                            characters.CharacterHealth.ApplyAffliction(characters.AnimController.GetLimb(LimbType.Torso), flightimmunityPrefab.Instantiate(3.5))
+                            characters.CharacterHealth.ApplyAffliction(characters.AnimController.GetLimb(LimbType.Torso), flightimmunityPrefab.Instantiate(4))
                             characters.CharacterHealth.ApplyAffliction(characters.AnimController.GetLimb(LimbType.Head), manashieldPrefab.Instantiate(3))
-                            characters.CharacterHealth.ApplyAffliction(characters.AnimController.GetLimb(LimbType.Head), bleedingPrefab.Instantiate(85))
+                            if reckless == false then
+                                characters.CharacterHealth.ApplyAffliction(characters.AnimController.GetLimb(LimbType.Head), bleedingPrefab.Instantiate(85))
+                            end
                             characters.CharacterHealth.ApplyAffliction(characters.AnimController.GetLimb(LimbType.Head), internaldamagePrefab.Instantiate(20))
                             characters.CharacterHealth.ApplyAffliction(characters.AnimController.GetLimb(LimbType.Head), neurotraumaPrefab.Instantiate(20))
                             characters.CharacterHealth.ApplyAffliction(characters.AnimController.GetLimb(LimbType.Head), tempobreakPrefab.Instantiate(10))
@@ -1633,11 +1694,14 @@ if SERVER then
             for _, characters in pairs(Character.CharacterList) do
                 if tempo[key] >= 0 and stoptempodecay[characters.Name] == false then
                     local overflowingdam = characters.HasTalent('overflowingdam')
-                    if overflowingdam then
-                        tempo[key] = value - 1
-                    else
-                        tempo[key] = value - 0.5
+                    local tempodecaynumb = 0.5
+                    if overflowingdam then 
+                        tempodecaynumb = tempodecaynumb + 0.5
                     end
+                    if characters.CharacterHealth.GetAfflictionStrength('talentbuff', 'amon_nightlord', true) > 0 then
+                        tempodecaynumb = tempodecaynumb + 0.5
+                    end
+                    tempo[key] = value - tempodecaynumb
                 end
             end
         end
@@ -1665,6 +1729,58 @@ if SERVER then
                     local message = Networking.Start("tempobarupdater")
                     message.WriteString(tempo[key])
                     Networking.Send(message, client.Connection)
+                end
+            end
+        end
+    end)
+
+    Hook.Add("think", "jovianbloodlinegiver", function ()
+        bloodlineticks = bloodlineticks + 1
+        if bloodlineticks < 50 then return end
+        bloodlineticks = 0
+        for _, characters in pairs(Character.CharacterList) do
+            if characters.HasTalent('amon_jovianbloodline') then
+                if characters.Info.GetSavedStatValue(StatTypes.None, "jovianbloodline_sacrifices") <= 0 and characters.CharacterHealth.GetAfflictionStrength('slow', 'amon_enragedmodeaffliction', true) == 0 then
+                    characters.Info.ChangeSavedStatValue(StatTypes.None, 11, "jovianbloodline_sacrifices", true, 11, true)
+                    print('given')
+                elseif characters.Info.GetSavedStatValue(StatTypes.None, "jovianbloodline_sacrifices") > 1 and characters.CharacterHealth.GetAfflictionStrength('slow', 'amon_enragedmodeaffliction', true) > 0 then
+                    characters.Info.ChangeSavedStatValue(StatTypes.None, -0.1, "jovianbloodline_sacrifices", false)
+                    print(characters.Info.GetSavedStatValue(StatTypes.None, "jovianbloodline_sacrifices"))
+                elseif characters.Info.GetSavedStatValue(StatTypes.None, "jovianbloodline_sacrifices") <= 1 and characters.CharacterHealth.GetAfflictionStrength('slow', 'amon_enragedmodeaffliction', true) > 0 then
+                    characters.CharacterHealth.ApplyAffliction(characters.AnimController.GetLimb(LimbType.Torso), enragedPrefab.Instantiate(3))
+                    characters.Info.ChangeSavedStatValue(StatTypes.None, 11, "jovianbloodline_sacrifices", true, 11, true)
+                    print('removed')
+                end
+            end
+        end
+    end)
+
+    Networking.Receive("amon_enrage", function(message, client)
+        local character = client.Character
+        --character.Info.ResetSavedStatValue("jovianbloodline_sacrifices")
+        character.Revive(true, true)
+        character.CharacterHealth.ApplyAffliction(character.AnimController.GetLimb(LimbType.Torso), enragedPrefab.Instantiate(1))
+        character.CharacterHealth.ApplyAffliction(character.AnimController.GetLimb(LimbType.Torso), enragedanimPrefab.Instantiate(1))
+        bloodline_menacinglevitate[character.ID] = character.WorldPosition
+        client.SetClientCharacter(nil)
+        Timer.Wait(function()
+            client.SetClientCharacter(character)
+            character.CharacterHealth.ApplyAffliction(character.AnimController.GetLimb(LimbType.Torso), enragedscreamPrefab.Instantiate(1))
+            bloodline_menacinglevitate[character.ID] = nil
+        end, 3300)
+        Timer.Wait(function()
+            character.CharacterHealth.ApplyAffliction(character.AnimController.GetLimb(LimbType.Torso), enragedanimPrefab.Instantiate(3))
+        end, 3200)
+    end)
+
+    Hook.Add("think", "amon_enrage_menacinglevitate", function ()
+        for _, characters in pairs(Character.CharacterList) do
+            for key, value in pairs(bloodline_menacinglevitate) do
+                if tostring(key) == tostring(characters.ID) then
+                    local leftleg = characters.AnimController.GetLimb(LimbType.LeftLeg)
+                    local rightleg = characters.AnimController.GetLimb(LimbType.RightLeg)
+                    local simpos = Submarine.GetRelativeSimPositionFromWorldPosition(value, characters.Submarine, characters.Submarine)
+                    characters.AnimController.MainLimb.body.MoveToPos(Vector2(simpos.X, simpos.Y+1), 5)
                 end
             end
         end
@@ -1815,33 +1931,45 @@ if SERVER then
             client.Character.CharacterHealth.ApplyAffliction(client.Character.AnimController.GetLimb(LimbType.Torso), siphonfinisherPrefab.Instantiate(5))
             client.Character.CharacterHealth.ApplyAffliction(client.Character.AnimController.GetLimb(LimbType.Torso), siphonPrefab.Instantiate(5))
             print('ended the pain')
+            if client.Character.Info.GetSavedStatValue(StatTypes.None, "jovianbloodline_sacrifices") ~= 0 then
+                client.Character.Info.ChangeSavedStatValue(StatTypes.None, 1, "jovianbloodline_sacrifices", false)
+            end
 
         elseif spell == 'Obcillo' and optional_cmd == "START" then
             target.CharacterHealth.ApplyAffliction(target.AnimController.GetLimb(LimbType.Torso), obcillocontrolPrefab.Instantiate(1))
-            obcillo_victims[target.Name] = target.SimPosition
+            if client.Character.CharacterHealth.GetAfflictionStrength('slow', 'amon_enragedmodeaffliction', true) > 0 then
+                obcillo_victims_enhanced[target.Name] = target.SimPosition
+            else
+                obcillo_victims[target.Name] = target.SimPosition
+            end
         elseif spell == 'Obcillo' and optional_cmd == "STOP" then
             target.CharacterHealth.ApplyAffliction(target.AnimController.GetLimb(LimbType.Torso), obcillocontrolPrefab.Instantiate(3))
             obcillo_victims[target.Name] = nil
+            obcillo_victims_enhanced[target.Name] = nil
         elseif spell == 'Obcillo' and optional_cmd == "LEFT" then
             print('fling left')
             target.CharacterHealth.ApplyAffliction(target.AnimController.GetLimb(LimbType.Torso), obcillocontrolPrefab.Instantiate(3))
             target.AnimController.MainLimb.body.ApplyForce(Vector2(-1,0) * 5000)
             obcillo_victims[target.Name] = nil
+            obcillo_victims_enhanced[target.Name] = nil
         elseif spell == 'Obcillo' and optional_cmd == "RIGHT" then
             print('fling left')
             target.CharacterHealth.ApplyAffliction(target.AnimController.GetLimb(LimbType.Torso), obcillocontrolPrefab.Instantiate(3))
             target.AnimController.MainLimb.body.ApplyForce(Vector2(1,0) * 5000)
             obcillo_victims[target.Name] = nil
+            obcillo_victims_enhanced[target.Name] = nil
         elseif spell == 'Obcillo' and optional_cmd == "UP" then
             print('fling left')
             target.CharacterHealth.ApplyAffliction(target.AnimController.GetLimb(LimbType.Torso), obcillocontrolPrefab.Instantiate(3))
             target.AnimController.MainLimb.body.ApplyForce(Vector2(0,1) * 5000)
             obcillo_victims[target.Name] = nil
+            obcillo_victims_enhanced[target.Name] = nil
         elseif spell == 'Obcillo' and optional_cmd == "DOWN" then
             print('fling left')
             target.CharacterHealth.ApplyAffliction(target.AnimController.GetLimb(LimbType.Torso), obcillocontrolPrefab.Instantiate(3))
             target.AnimController.MainLimb.body.ApplyForce(Vector2(0,-1) * 5000)
             obcillo_victims[target.Name] = nil
+            obcillo_victims_enhanced[target.Name] = nil
 
         elseif spell == 'Nocere' and optional_cmd == "START" then
             target.CharacterHealth.ApplyAffliction(target.AnimController.GetLimb(LimbType.Torso), stunPrefab.Instantiate(15))
@@ -2324,6 +2452,35 @@ if SERVER then
                     
                     --characters.AnimController.MainLimb.body.ApplyForce(direction * -3000)
                     characters.AnimController.MainLimb.body.MoveToPos(value, 1.7)
+                    for _, walls in pairs(Structure.WallList) do
+                        for _, sections in pairs(walls.Sections) do
+                            local sectionpos = sections.Position
+                            if math.floor(math.sqrt((characters.WorldPosition.X - sections.WorldPosition.X)^2 + (characters.WorldPosition.Y - sections.WorldPosition.Y)^2)) <= 70 then
+                                local index = walls.FindSectionIndex(sectionpos, false, false)
+                                walls.SetDamage(index, walls.SectionDamage(index) + math.abs(characters.AnimController.MainLimb.body.AngularVelocity), characters)
+                            end
+                        end
+                    end
+                end
+            end
+        end
+        for key, value in pairs(obcillo_victims_enhanced) do
+            for _, characters in pairs(Character.CharacterList) do
+                if key == characters.Name then
+                    --local direction = Vector2.Normalize(Vector2(value.X,value.Y - 20) - characters.WorldPosition)
+                    --print(direction)
+                    
+                    --characters.AnimController.MainLimb.body.ApplyForce(direction * -3000)
+                    characters.AnimController.MainLimb.body.MoveToPos(value, 4)
+                    for _, walls in pairs(Structure.WallList) do
+                        for _, sections in pairs(walls.Sections) do
+                            local sectionpos = sections.Position
+                            if math.floor(math.sqrt((characters.WorldPosition.X - sections.WorldPosition.X)^2 + (characters.WorldPosition.Y - sections.WorldPosition.Y)^2)) <= 70 then
+                                local index = walls.FindSectionIndex(sectionpos, false, false)
+                                walls.SetDamage(index, walls.SectionDamage(index) + math.abs(characters.AnimController.MainLimb.body.AngularVelocity), characters)
+                            end
+                        end
+                    end
                 end
             end
         end
@@ -2350,9 +2507,12 @@ if SERVER then
                     if tostring(characters.ID) == tostring(characterid) then
                         tempo[characters.Name] = tempo[characters.Name] + 2
                         if tempo[characters.Name] >= math.floor(tonumber(characters.GetSkillLevel('magic'))) * 1.5 then
+                            local reckless = characters.HasTalent('amon_reckless') 
                             tempo[characters.Name] = (math.floor(tonumber(characters.GetSkillLevel('magic'))) * 1.5) * 0.7
                             characters.CharacterHealth.ApplyAffliction(characters.AnimController.GetLimb(LimbType.Head), manashieldPrefab.Instantiate(3))
-                            characters.CharacterHealth.ApplyAffliction(characters.AnimController.GetLimb(LimbType.Head), bleedingPrefab.Instantiate(85))
+                            if reckless == false then
+                                characters.CharacterHealth.ApplyAffliction(characters.AnimController.GetLimb(LimbType.Head), bleedingPrefab.Instantiate(85))
+                            end
                             characters.CharacterHealth.ApplyAffliction(characters.AnimController.GetLimb(LimbType.Head), internaldamagePrefab.Instantiate(20))
                             characters.CharacterHealth.ApplyAffliction(characters.AnimController.GetLimb(LimbType.Head), neurotraumaPrefab.Instantiate(20))
                             characters.CharacterHealth.ApplyAffliction(characters.AnimController.GetLimb(LimbType.Head), tempobreakPrefab.Instantiate(10))
@@ -2423,8 +2583,11 @@ if SERVER then
                             end
                             tempo[magicman.Name] = tempo[magicman.Name] + 0.05
                             if tempo[magicman.Name] >= math.floor(tonumber(magicman.GetSkillLevel('magic'))) * 1.5 then
+                                local reckless = magicman.HasTalent('amon_reckless') 
                                 tempo[magicman.Name] = (math.floor(tonumber(magicman.GetSkillLevel('magic'))) * 1.5) * 0.7
-                                magicman.CharacterHealth.ApplyAffliction(magicman.AnimController.GetLimb(LimbType.Head), bleedingPrefab.Instantiate(85))
+                                if reckless == false then
+                                    magicman.CharacterHealth.ApplyAffliction(magicman.AnimController.GetLimb(LimbType.Head), bleedingPrefab.Instantiate(85))
+                                end
                                 magicman.CharacterHealth.ApplyAffliction(magicman.AnimController.GetLimb(LimbType.Head), internaldamagePrefab.Instantiate(20))
                                 magicman.CharacterHealth.ApplyAffliction(magicman.AnimController.GetLimb(LimbType.Head), neurotraumaPrefab.Instantiate(20))
                                 magicman.CharacterHealth.ApplyAffliction(magicman.AnimController.GetLimb(LimbType.Head), tempobreakPrefab.Instantiate(10))
@@ -2589,7 +2752,11 @@ if SERVER then
 
         local cursorpos = Vector2(tonumber(cursorposX), tonumber(cursorposY))
 
-        obcillo_victims[target] = cursorpos
+        if client.Character.CharacterHealth.GetAfflictionStrength('slow', 'amon_enragedmodeaffliction', true) > 0 then
+            obcillo_victims_enhanced[target] = cursorpos
+        else
+            obcillo_victims[target] = cursorpos
+        end
     end)
 
     Hook.Add("mementostorage", function(effect, deltaTime, item, targets, worldPosition, element)
