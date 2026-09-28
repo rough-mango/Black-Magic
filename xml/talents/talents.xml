@@ -214,21 +214,55 @@
       <Replace tag="[spell]" value="Hystericus" color="gui.textcolorbright" />
       <Replace tag="[stattype]" value="Completely Immune" color="gui.orange" />
     </Description>
+    <AbilityGroupInterval interval="0.9">
+      <Abilities>
+        <CharacterAbilityApplyStatusEffects>
+          <StatusEffects>
+            <StatusEffect type="OnAbility" target="This">
+              <Affliction identifier="affliction_strongmind" amount="1.0"/>
+            </StatusEffect>
+          </StatusEffects>
+        </CharacterAbilityApplyStatusEffects>
+      </Abilities>
+    </AbilityGroupInterval>
   </Talent>
   <Talent identifier="illusionist_forgettable">
     <Icon texture="Content/UI/TalentsIcons2.png" sheetindex="1,1" sheetelementsize="128,128"/>
     <Description tag="talentdescription.illusionist_forgettable" >
       <Replace tag="[spell]" value="Simulacrum" color="gui.textcolorbright" />
-      <Replace tag="[number]" value="3" color="gui.green" />
+      <Replace tag="[number]" value="2" color="gui.green" />
       <Replace tag="[invisible]" value="Invisible" color="gui.orange" />
     </Description>
+    <AbilityGroupInterval effectdelay="2" >
+      <Conditions>
+        <AbilityConditionRagdolled/>
+      </Conditions>
+      <Abilities>
+        <CharacterAbilityModifyFlag flagtype="IgnoredByEnemyAI"/>
+      </Abilities>
+    </AbilityGroupInterval>
   </Talent>
-  <Talent identifier="illusionist_illusionaryservant">
+  <Talent identifier="illusionist_mindsoothe">
     <Icon texture="Content/UI/TalentsIcons2.png" sheetindex="1,1" sheetelementsize="128,128"/>
-    <Description tag="talentdescription.illusionist_illusionaryservant" >
+    <Description tag="talentdescription.illusionist_mindsoothe" >
       <Replace tag="[spell]" value="Dominus" color="gui.textcolorbright" />
-      <Replace tag="[number]" value="50" color="gui.green" />
-      <Replace tag="[monster]" value="Monster" color="gui.red" />
+      <Replace tag="[reduce]" value="Reduce" color="gui.green" />
     </Description>
+    <AbilityGroupInterval interval="0.9">
+      <Abilities>
+        <CharacterAbilityApplyStatusEffectsToAllies maxdistance="600" allowself="false">
+          <StatusEffects>
+            <StatusEffect type="OnAbility" target="Character" disabledeltatime="true">
+              <Affliction identifier="affliction_mindsoothe" amount="1.0"/>
+            </StatusEffect>
+          </StatusEffects>
+        </CharacterAbilityApplyStatusEffectsToAllies>
+      </Abilities>
+    </AbilityGroupInterval>
+    <AbilityGroupEffect abilityeffecttype="None">
+      <Abilities>
+        <CharacterAbilityGiveResistance resistanceid="affliction_mindsoothe" multiplier="0" />
+      </Abilities>
+    </AbilityGroupEffect>
   </Talent>
 </Talents>

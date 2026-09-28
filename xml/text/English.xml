@@ -41,9 +41,9 @@
     <talentname.illusionist_masterofthecraft>Illusionist: Master of the Craft</talentname.illusionist_masterofthecraft>
     <talentdescription.illusionist_masterofthecraft>Non-Illusionist [mindspell] are permanently enhanced. Unlocks the spell [spell].</talentdescription.illusionist_masterofthecraft>
     <talentname.illusionist_strongmind>Illusionist: Strong Mind</talentname.illusionist_strongmind>
-    <talentdescription.illusionist_strongmind>Your perception is your reality. Become [stattype] to psychosis and hallucinations. Unlocks the spell [spell].</talentdescription.illusionist_strongmind>
+    <talentdescription.illusionist_strongmind>Your perception is your reality. Become [stattype] to psychosis and other mind afflictions. Unlocks the spell [spell].</talentdescription.illusionist_strongmind>
     <talentname.illusionist_forgettable>Illusionist: Forgettable</talentname.illusionist_forgettable>
     <talentdescription.illusionist_forgettable>After being ragdolled for [number] seconds, turn [invisible]. Unlocks the spell [spell].</talentdescription.illusionist_forgettable>
-    <talentname.illusionist_illusionaryservant>Illusionist: Illusionary Servant</talentname.illusionist_illusionaryservant>
-    <talentdescription.illusionist_illusionaryservant>Upon reaching [number]% health, summon an imaginary [monster] from a different plane of reality. Unlocks the spell [spell].</talentdescription.illusionist_illusionaryservant>
+    <talentname.illusionist_mindsoothe>Illusionist: Mindsoothe</talentname.illusionist_mindsoothe>
+    <talentdescription.illusionist_mindsoothe>[reduce] the psychosis of nearby crewmembers. Unlocks the spell [spell].</talentdescription.illusionist_mindsoothe>
 </infotexts>

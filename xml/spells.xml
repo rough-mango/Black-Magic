@@ -280,6 +280,42 @@
     </CustomInterface>
   </Item>
 
+<Item name="Memento" identifier="memento_enhanced" category="Equipment" tags="mediumitem,clothing,mobilecontainer" scale="0.5" cargocontaineridentifier="metalcrate" allowasextracargo="true" description="" >
+    <InventoryIcon texture="Content/Items/JobGear/TalentGear.png" sourcerect="202,304,48,61" origin="0.45,0.5" />
+    <Sprite texture="Content/Items/JobGear/TalentGear.png" sourcerect="217,210,75,95" depth="0.6" origin="999,999" />
+    <Body radius="30" height="30" density="15" />
+    <Holdable slots="RightHand" aimpos="40,15" handle2="0,0" holdangle="0" msg="ItemMsgPickUpUse" canbeselected="false" canbepicked="true" pickkey="Use" allowswappingwhenpicked="false" >
+      <StatusEffect type="Always" target="This" >
+        <ParticleEmitter particle="scannerwavefx" particlespersecond="100" scalemin="0.3" scalemax="0.3" copyentityangle="true" />
+      </StatusEffect>
+    </Holdable>
+    <ItemContainer capacity="20" maxstacksize="32">
+      <Containable items="mediumitem,smallitem,largeitem">
+        <StatusEffect type="OnInserted" target="This">
+          <ParticleEmitter particle="scannerdot" particlespersecond="50" anglemin="-10" anglemax="10" scalemin="0.2" scalemax="0.3" copyentityangle="true" />
+          <ParticleEmitter particle="hologramsphere" particlespersecond="100" anglemin="-10" anglemax="10" scalemin="0.1" scalemax="0.25" copyentityangle="true" />
+        </StatusEffect>
+
+        <StatusEffect type="OnRemoved" target="This" >
+          <ParticleEmitter particle="scannerdot" particlespersecond="50" anglemin="-10" anglemax="10" scalemin="0.2" scalemax="0.3" copyentityangle="true" />
+          <ParticleEmitter particle="hologramsphere" particlespersecond="100" anglemin="-10" anglemax="10" scalemin="0.1" scalemax="0.25" copyentityangle="true" />
+        </StatusEffect>
+      </Containable>
+    </ItemContainer>
+    <CustomInterface canbeselected="false" drawhudwhenequipped="true" allowuioverlap="true">
+      <GuiFrame relativesize="0.14,0.15" anchor="CenterLeft" pivot="BottomLeft" relativeoffset="0.006,0.19" style="ItemUI" />
+      <Button text="ABITO">
+        <StatusEffect type="OnUse" target="Character" targetlimbs="Head" >
+          <ParticleEmitter particle="hologramsphere" particlespersecond="100" anglemin="-10" anglemax="10" scalemin="0.1" scalemax="0.25" copyentityangle="true" />
+        </StatusEffect>
+        <StatusEffect target="This" type="OnUse" stackable="true">
+          <Hook name="mementostorage" custom="thing" />
+          <Remove />
+        </StatusEffect>
+      </Button>
+    </CustomInterface>
+  </Item>
+
 <Item name="Armis" identifier="armis" category="Weapon" cargocontaineridentifier="metalcrate" tags="mediumitem,weapon,gunsmith,provocativetohumanai,mountableweapon" Scale="0.5" nonplayerteaminteractable="True" >
     <Sprite texture="Content/Items/Weapons/weapons_new.png" sourcerect="0,203,181,39" depth="0.55" origin="999,999" />
     <Body width="180" height="30" density="0" />
@@ -908,25 +944,62 @@
     </Holdable>
   </Item>
 
-<Item name="Divello" identifier="divello" category="Equipment" Tags="smallitem,weapon,gun,mountableweapon" cargocontaineridentifier="metalcrate" Scale="0.5" nonplayerteaminteractable="True">
+<Item name="Divello" identifier="divello" category="Equipment" Tags="smallitem,weapon,gun,mountableweapon" cargocontaineridentifier="metalcrate" Scale="0.5" >
     <Upgrade gameversion="0.10.0.0" scale="0.5" />
     <Sprite texture="Content/Items/Tools/tools.png" sourcerect="154,22,158,77" depth="0.55" origin="999,999" />
     <Body width="150" height="77" density="25" />
     <RangedWeapon reload="1" />
-    <Holdable slots="RightHand" controlpose="true" aimpos="25,-3" handle2="0,0" msg="ItemMsgPickUpSelect" >
-        <StatusEffect type="OnUse" target="This" aimpos="50,15" Interval="10" >
-          <Sound file="%ModDir%/sounds/divello-amputate.ogg" loop="false" volume="1.5" dontmuffle="false" />
-        </StatusEffect>
+    <Holdable slots="RightHand" controlpose="true" aimpos="50,15" handle2="0,0" msg="ItemMsgPickUpSelect" >
 
-        <StatusEffect type="OnUse" target="This" delay="0.5" Interval="10" aimpos="30,-30">
+        <StatusEffect type="OnUse" target="This" Interval="10" aimpos="30,-30">
           <Sound file="%ModDir%/sounds/divello-swipe.ogg" loop="false" volume="1.5" dontmuffle="false" />
         </StatusEffect>
 
-        <StatusEffect type="OnUse" target="This" delay="0.9" >
+        <StatusEffect type="OnUse" target="This" delay="0.5" >
           <Remove />
         </StatusEffect>
     </Holdable>
+    <RangedWeapon reload="0.1" launchimpulse="100.0" barrelpos="85,14" spread="0" unskilledspread="0" combatPriority="60" drawhudwhenequipped="true" crosshairscale="0.2">
+      <Crosshair texture="Content/Items/Weapons/Crosshairs.png" sourcerect="0,256,256,256" />
+      <CrosshairPointer texture="Content/Items/Weapons/Crosshairs.png" sourcerect="256,256,256,256" />
+      <RequiredItems items="harpoonammo" type="Contained" msg="ItemMsgSpearRequired" />
+      <RequiredSkill identifier="weapons" level="30" />
+    </RangedWeapon>
+    <ItemContainer itempos="35,40" iteminterval="0,-12" hideitems="false" capacity="1" maxstacksize="3" containedstateindicatorslot="0" containedstateindicatorstyle="spear" containedspritedepths="0.551,0.552,0.553,0.554,0.555,0.556">
+      <Containable items="harpoonammo" />
+      <SlotIcon slotindex="0" texture="Content/UI/StatusMonitorUI.png" sourcerect="0,448,64,64" origin="0.5,0.5" />
+      <SlotIcon slotindex="1" texture="Content/UI/StatusMonitorUI.png" sourcerect="320,448,64,64" origin="0.5,0.5" />   
+    </ItemContainer>
     <aitarget sightrange="5000" soundrange="500" fadeouttime="5" />
+  </Item>
+
+<Item name="Divello Slash" identifier="divelloslash" category="Weapon" maxstacksize="32" maxstacksizecharacterinventory="6" interactthroughwalls="true" cargocontaineridentifier="metalcrate" tags="mediumitem,harpoonammo,handheldammo" Scale="0.5" >
+    <InventoryIcon texture="Content/Items/InventoryIconAtlas.png" sourcerect="320,968,55,55" origin="0.5,0.5" />
+    <Sprite texture="%ModDir%/sprites/magicsheet.png" sourcerect="85,368,168,12" depth="0.55" origin="999,999" />
+    <Body width="160" height="20" density="30" gravityscale="0"/>
+    <Pickable slots="Any" msg="ItemMsgPickUpSelect" />
+    <Projectile characterusable="false" launchimpulse="20" sticktocharacters="true" sticktoitems="true" sticktostructures="true" sticktodeflective="true" sticktodoors="true" sticktolighttargets="true">
+      <Attack structuredamage="15" itemdamage="15" targetforce="20" severlimbsprobability="0.1">
+        <Affliction identifier="divello_limbcut" strength="1"/> 
+        <Affliction identifier="stun" strength="0.5" />
+      </Attack>
+      <StatusEffect type="OnActive" target="UseTarget,This" checkconditionalalways="true" comparison="And" disabledeltatime="true">
+        <Conditional Snapped="false" />
+        <Conditional mass="lt 30" />
+        <Affliction identifier="drag" strength="1" />
+      </StatusEffect>
+      <StatusEffect type="OnNotContained" target="This" Condition="-10" />
+      <StatusEffect type="OnBroken" target="This">
+        <Remove />
+      </StatusEffect>
+      <StatusEffect type="OnPicked" target="This">
+        <Remove />
+      </StatusEffect>
+      <StatusEffect type="OnImpact" target="This">
+        <Remove />
+      </StatusEffect>
+    </Projectile>
+    <Upgrade gameversion="0.10.0.0" scale="0.5" />
   </Item>
 
 <Item name="Observe" identifier="observe" category="Equipment" Tags="smallitem,weapon,gun,mountableweapon" cargocontaineridentifier="metalcrate" Scale="0.5" nonplayerteaminteractable="True">

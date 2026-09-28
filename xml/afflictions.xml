@@ -57,9 +57,9 @@
         activationthreshold="0" 
         showiconthreshold="0.05" 
         showinhealthscannerthreshold="0.05" 
-        maxstrength="10">
+        maxstrength="20">
         <icon texture="%ModDir%/sprites/Afflictions.png" sourcerect="768,0,128,128" origin="0,0"/> <!-- I stole this from Real Sonar -->
-        <Effect minstrength="0" maxstrength="10" strengthchange="-1">
+        <Effect minstrength="0" maxstrength="20" strengthchange="-1">
           <StatusEffect target="Character" targetlimbs="Head">
             <ParticleEmitter particle="smoke" particlespersecond="15" scalemin="1" scalemax="1.5" />
           </StatusEffect>
@@ -382,6 +382,32 @@
     </Affliction>
 
     <Affliction
+        identifier="obcillocooldown"
+        type="slow" 
+        limbspecific="false" 
+        indicatorlimb="Torso" 
+        activationthreshold="0" 
+        showiconthreshold="1000" 
+        showinhealthscannerthreshold="1000" 
+        maxstrength="5">
+        <icon texture="%ModDir%/sprites/Afflictions.png" sourcerect="768,0,128,128" origin="0,0"/> <!-- I stole this from Real Sonar -->
+        <Effect minstrength="0" maxstrength="10" strengthchange="-1" />
+    </Affliction>
+
+    <Affliction
+        identifier="hystericuscooldown"
+        type="slow" 
+        limbspecific="false" 
+        indicatorlimb="Torso" 
+        activationthreshold="0" 
+        showiconthreshold="1000" 
+        showinhealthscannerthreshold="1000" 
+        maxstrength="15">
+        <icon texture="%ModDir%/sprites/Afflictions.png" sourcerect="768,0,128,128" origin="0,0"/> <!-- I stole this from Real Sonar -->
+        <Effect minstrength="0" maxstrength="15" strengthchange="-1" />
+    </Affliction>
+
+    <Affliction
         name="STRANGLE"
         identifier="strangle"
         description="magic time"
@@ -466,6 +492,7 @@
           <StatusEffect target="Character" setvalue="true" targetlimbs="LeftArm">
             <Affliction identifier="gate_ta_la" strength="0.5"/> 
             <Affliction identifier="divelloamputationla" strength="0"/>
+            <Affliction identifier="divello_limbcut" strength="0" />
             <Affliction identifier="lacerations" strength="200" />
             <Affliction identifier="internaldamage" strength="200" />
           </StatusEffect >
@@ -494,6 +521,7 @@
           <StatusEffect target="Character" setvalue="true" targetlimbs="RightArm">
             <Affliction identifier="gate_ta_ra" strength="0.5"/> 
             <Affliction identifier="divelloamputationra" strength="0"/> 
+            <Affliction identifier="divello_limbcut" strength="0" />
             <Affliction identifier="lacerations" strength="200" />
             <Affliction identifier="internaldamage" strength="200" />
           </StatusEffect >
@@ -522,6 +550,7 @@
           <StatusEffect target="Character" setvalue="true" targetlimbs="LeftLeg">
             <Affliction identifier="gate_ta_ll" strength="0.5"/> 
             <Affliction identifier="divelloamputationll" strength="0"/> 
+            <Affliction identifier="divello_limbcut" strength="0" />
             <Affliction identifier="lacerations" strength="200" />
             <Affliction identifier="internaldamage" strength="200" />
           </StatusEffect >
@@ -550,6 +579,7 @@
           <StatusEffect target="Character" setvalue="true" targetlimbs="RightLeg">
             <Affliction identifier="gate_ta_rl" strength="0.5"/> 
             <Affliction identifier="divelloamputationrl" strength="0"/> 
+            <Affliction identifier="divello_limbcut" strength="0" />
             <Affliction identifier="lacerations" strength="200" />
             <Affliction identifier="internaldamage" strength="200" />
           </StatusEffect >
@@ -577,6 +607,7 @@
         <Effect minstrength="4" maxstrength="5">
           <StatusEffect target="Character" setvalue="true">
             <Affliction identifier="divelloamputationh" strength="0"/> 
+            <Affliction identifier="divello_limbcut" strength="0" />
             <Affliction identifier="gate_ta_h" strength="0.5"/> 
           </StatusEffect >
         </Effect>
@@ -819,6 +850,70 @@
       <AfflictionOverlay texture="%ModDir%/sprites/blind.png" />
     </Affliction>
 
+    <Affliction name="Weapons Attunement" identifier="dominusskill_weapons" description="An illusionist has rewired and optimised with your mind. You gain Weapons Skill 50% faster." showiconthreshold="0" showinhealthscannerthreshold="1000" maxstrength="100" type="slow">
+      <Effect minstrength="2" maxstrength="3" strengthchange="-999">
+      </Effect>
+      <Effect minstrength="0" maxstrength="1" >
+        <CharacterAbilityGiveStat stattype="WeaponsSkillGainSpeed" value="0.50" /> 
+      </Effect>
+    </Affliction>
+
+    <Affliction name="Helm Attunement" identifier="dominusskill_helm" description="An illusionist has rewired and optimised with your mind. You gain Helm Skill 50% faster." showiconthreshold="0" showinhealthscannerthreshold="1000" maxstrength="100" type="slow">
+      <Effect minstrength="2" maxstrength="3" strengthchange="-999">
+      </Effect>
+      <Effect minstrength="0" maxstrength="1" >
+        <CharacterAbilityGiveStat stattype="HelmSkillGainSpeed" value="0.50" /> 
+      </Effect>
+    </Affliction>
+
+    <Affliction name="Mechanical Attunement" identifier="dominusskill_mechanics" description="An illusionist has rewired and optimised with your mind. You gain Mechanical Skill 50% faster." showiconthreshold="0" showinhealthscannerthreshold="1000" maxstrength="100" type="slow">
+      <Effect minstrength="2" maxstrength="3" strengthchange="-999">
+      </Effect>
+      <Effect minstrength="0" maxstrength="1" >
+        <CharacterAbilityGiveStat stattype="MechanicalSkillGainSpeed" value="0.50" /> 
+      </Effect>
+    </Affliction>
+
+    <Affliction name="Electrical Attunement" identifier="dominusskill_electrical" description="An illusionist has rewired and optimised with your mind. You gain Electrical Skill 50% faster." showiconthreshold="0" showinhealthscannerthreshold="1000" maxstrength="100" type="slow">
+      <Effect minstrength="2" maxstrength="3" strengthchange="-999">
+      </Effect>
+      <Effect minstrength="0" maxstrength="1" >
+        <CharacterAbilityGiveStat stattype="ElectricalSkillGainSpeed" value="0.50" /> 
+      </Effect>
+    </Affliction>
+
+    <Affliction name="Medical Attunement" identifier="dominusskill_medical" description="An illusionist has rewired and optimised with your mind. You gain Medical Skill 50% faster." showiconthreshold="0" showinhealthscannerthreshold="1000" maxstrength="100" type="slow">
+      <Effect minstrength="2" maxstrength="3" strengthchange="-999">
+      </Effect>
+      <Effect minstrength="0" maxstrength="1" >
+        <CharacterAbilityGiveStat stattype="MedicalSkillGainSpeed" value="0.50" /> 
+      </Effect>
+    </Affliction>
+
+    <Affliction
+      name="Mindsoothe" 
+      identifier="affliction_mindsoothe"
+      description="The horrors of the abyss are terrifying, but you don't have to take the burden alone."
+      type="talentbuff"
+      isbuff="true"
+      hideiconafterdelay="true"
+      limbspecific="false"
+      maxstrength="1"
+      treatmentthreshold="1000"
+      duration="1"
+      iconcolors="33,75,78;126,211,224;126,211,224;227,247,249">
+      <Effect minstrength="0" maxstrength="600">
+        <StatusEffect target="Character" interval="0.1" disabledeltatime="true" setvalue="true">
+          <ReduceAffliction identifier="psychosis" strength="0.1"/>
+          <ReduceAffliction identifier="invertcontrols" strength="0.1"/>
+          <ReduceAffliction identifier="deliriuminepoisoning" strength="0.1"/>
+          <ReduceAffliction identifier="hallucinating" strength="0.1"/>
+          <ReduceAffliction identifier="watchersgaze" strength="0.1"/>
+        </StatusEffect>
+      </Effect>
+      <Icon texture="Content/UI/TalentsIcons4.png" sheetindex="6,0" sheetelementsize="128,128" color="10,193,114,255" origin="0,0"/>
+    </Affliction>
+
     <Affliction identifier="veloanimation" showiconthreshold="0" showinhealthscannerthreshold="1000" maxstrength="100" type="slow">
       <Effect minstrength="2" maxstrength="3" strengthchange="-999">
       </Effect>
@@ -979,10 +1074,56 @@
         <Icon texture="Content/UI/TalentsIcons3.png" sheetindex="1,0" sheetelementsize="128,128" color="10,193,114,255" origin="0,0"/>
         <Effect minstrength="0" maxstrength="1">
           <StatusEffect target="Character" interval="0.1" disabledeltatime="true">
-            <ReduceAffliction identifier="bloodloss" strength="0.2"/>
-            <ReduceAffliction identifier="bleeding" strength="0.2"/>
-            <ReduceAffliction identifier="internalbleeding" strength="0.2"/>
+            <ReduceAffliction identifier="bloodloss" strength="0.05"/>
+            <ReduceAffliction identifier="bleeding" strength="0.05"/>
+            <ReduceAffliction identifier="internalbleeding" strength="0.05"/>
           </StatusEffect>
+        </Effect>
+    </Affliction>
+
+    <Affliction
+        name="Strong Mind"
+        identifier="affliction_strongmind"
+        description="Your mind is as clear as day."
+        type="talentbuff"
+        isbuff="true"
+        limbspecific="false" 
+        indicatorlimb="Torso" 
+        activationthreshold="0" 
+        showiconthreshold="0.05" 
+        showinhealthscannerthreshold="0.05" 
+        maxstrength="1"
+        iconcolors="33,75,78;126,211,224;126,211,224;227,247,249">
+        <Icon texture="Content/UI/TalentsIcons3.png" sheetindex="1,0" sheetelementsize="128,128" color="10,193,114,255" origin="0,0"/>
+        <Effect minstrength="0" maxstrength="1">
+          <StatusEffect target="Character" interval="0.1" disabledeltatime="true" setvalue="true">
+            <ReduceAffliction identifier="psychosis" strength="999"/>
+            <ReduceAffliction identifier="invertcontrols" strength="999"/>
+            <ReduceAffliction identifier="deliriuminepoisoning" strength="999"/>
+            <ReduceAffliction identifier="hallucinating" strength="999"/>
+            <ReduceAffliction identifier="watchersgaze" strength="999"/>
+          </StatusEffect>
+        </Effect>
+    </Affliction>
+
+    <Affliction
+        name="Forgettable"
+        identifier="affliction_forgettable"
+        description="Wait, who was I attacking?"
+        type="talentbuff"
+        isbuff="true"
+        limbspecific="false" 
+        indicatorlimb="Torso" 
+        activationthreshold="0" 
+        showiconthreshold="0.05" 
+        showinhealthscannerthreshold="0.05" 
+        maxstrength="1"
+        iconcolors="33,75,78;126,211,224;126,211,224;227,247,249">
+        <Icon texture="Content/UI/TalentsIcons3.png" sheetindex="1,0" sheetelementsize="128,128" color="10,193,114,255" origin="0,0"/>
+        <Effect minstrength="0" maxstrength="1">
+          <StatusEffect target="Character" type="OnDamaged">
+            <ReduceAffliction identifier="affliction_forgettable" strength="999"/>
+          </StatusEffect >
         </Effect>
     </Affliction>
 
@@ -1004,8 +1145,25 @@
     </Affliction>
 
     <Affliction
+        identifier="divello_limbcut"
+        type="slow"
+        limbspecific="false" 
+        indicatorlimb="Torso" 
+        activationthreshold="0" 
+        showiconthreshold="1000" 
+        showinhealthscannerthreshold="1000" 
+        maxstrength="3"
+        iconcolors="33,75,78;126,211,224;126,211,224;227,247,249">
+        <Icon texture="Content/UI/TalentsIcons3.png" sheetindex="1,0" sheetelementsize="128,128" color="10,193,114,255" origin="0,0"/>
+        <Effect minstrength="2" maxstrength="3" setvalue="true" >
+          <Affliction identifier="divello_limbcut" strength="0" />
+        </Effect>
+        <Effect minstrength="0" maxstrength="1" />
+    </Affliction>
+
+    <Affliction
       name="Night Lord"
-      description="A Faceless One must works better alone."
+      description="A Faceless One works better when alone."
       identifier="amon_nightlord"
       type="talentbuff"
       isbuff="true"
