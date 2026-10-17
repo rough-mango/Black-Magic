@@ -408,6 +408,26 @@
     </Affliction>
 
     <Affliction
+        identifier="learntsomething"
+        type="slow" 
+        limbspecific="false" 
+        indicatorlimb="Torso" 
+        activationthreshold="0" 
+        showiconthreshold="1000" 
+        showinhealthscannerthreshold="1000" 
+        maxstrength="1">
+        <icon texture="%ModDir%/sprites/Afflictions.png" sourcerect="768,0,128,128" origin="0,0"/> <!-- I stole this from Real Sonar -->
+        <Effect minstrength="0" maxstrength="1" strengthchange="-1" >
+          <StatusEffect target="Character" targetlimbs="Head" interval="1" >
+            <Sound file="%ModDir%/sounds/learn.ogg" loop="false" volume="1" dontmuffle="false" />
+          </StatusEffect >
+          <StatusEffect target="Character" targetlimbs="Head" >
+            <ParticleEmitter particle="hologramsphere" particlespersecond="100" anglemin="-10" anglemax="10" scalemin="0.1" scalemax="0.25" copyentityangle="true" />
+          </StatusEffect >
+        </Effect>
+    </Affliction>
+
+    <Affliction
         name="STRANGLE"
         identifier="strangle"
         description="magic time"

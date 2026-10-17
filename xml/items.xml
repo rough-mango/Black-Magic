@@ -533,4 +533,293 @@
     </ConnectionPanel>
   </Item>
 
+  <Item name="Scroll of Ignis" identifier="scroll_ignis" category="Misc" Tags="smallitem,traitorguidelinesforsecurity" cargocontaineridentifier="metalcrate" scale="0.5" impactsoundtag="impact_soft">
+    <PreferredContainer primary="secarmcab,crewcab" secondary="locker" notpvp="true" />
+    <InventoryIcon texture="Content/Map/Outposts/Art/FactionItems.png" sourcerect="218,195,37,55" origin="0.5,0.5" />
+    <Sprite texture="Content/Map/Outposts/Art/FactionItems.png" sourcerect="367,194,12,44"  origin="0.5,0.5" depth="0.8" />
+    <Body width="35" height="40" density="8" />
+    <Holdable slots="Any,RightHand,LeftHand" holdangle="30" handle1="-10,0" msg="ItemMsgPickUpSelect"/>
+    <CustomInterface canbeselected="false" drawhudwhenequipped="true" allowuioverlap="true">
+      <GuiFrame relativesize="0.14,0.15" anchor="Center" pivot="Center" relativeoffset="0.006,0.19" style="ItemUI" />
+      <Button text="LEARN">
+        <StatusEffect target="This" type="OnUse" stackable="true">
+          <Hook name="hook_learnscroll" custom="Ignis" />
+          <Remove />
+        </StatusEffect>
+      </Button>
+    </CustomInterface>
+  </Item>
+
+  <Item name="Scroll of Sagitta" identifier="scroll_sagitta" category="Misc" Tags="smallitem,traitorguidelinesforsecurity" cargocontaineridentifier="metalcrate" scale="0.5" impactsoundtag="impact_soft">
+    <PreferredContainer primary="secarmcab,crewcab" secondary="locker" notpvp="true" />
+    <InventoryIcon texture="Content/Map/Outposts/Art/FactionItems.png" sourcerect="218,195,37,55" origin="0.5,0.5" />
+    <Sprite texture="Content/Map/Outposts/Art/FactionItems.png" sourcerect="367,194,12,44"  origin="0.5,0.5" depth="0.8" />
+    <Body width="35" height="40" density="8" />
+    <Holdable slots="Any,RightHand,LeftHand" holdangle="30" handle1="-10,0" msg="ItemMsgPickUpSelect"/>
+    <CustomInterface canbeselected="false" drawhudwhenequipped="true" allowuioverlap="true">
+      <GuiFrame relativesize="0.14,0.15" anchor="Center" pivot="Center" relativeoffset="0.006,0.19" style="ItemUI" />
+      <Button text="LEARN">
+        <StatusEffect target="This" type="OnUse" stackable="true">
+          <Hook name="hook_learnscroll" custom="Sagitta" />
+          <Remove />
+        </StatusEffect>
+      </Button>
+    </CustomInterface>
+  </Item>
+
+  <Item name="Scroll of Trickstus" identifier="scroll_trickstus" category="Misc" Tags="smallitem,traitorguidelinesforsecurity" cargocontaineridentifier="metalcrate" scale="0.5" impactsoundtag="impact_soft">
+    <PreferredContainer primary="secarmcab,crewcab" secondary="locker" notpvp="true" />
+    <InventoryIcon texture="Content/Map/Outposts/Art/FactionItems.png" sourcerect="218,195,37,55" origin="0.5,0.5" />
+    <Sprite texture="Content/Map/Outposts/Art/FactionItems.png" sourcerect="367,194,12,44"  origin="0.5,0.5" depth="0.8" />
+    <Body width="35" height="40" density="8" />
+    <Holdable slots="Any,RightHand,LeftHand" holdangle="30" handle1="-10,0" msg="ItemMsgPickUpSelect"/>
+    <CustomInterface canbeselected="false" drawhudwhenequipped="true" allowuioverlap="true">
+      <GuiFrame relativesize="0.14,0.15" anchor="Center" pivot="Center" relativeoffset="0.006,0.19" style="ItemUI" />
+      <Button text="LEARN">
+        <StatusEffect target="This" type="OnUse" stackable="true">
+          <Hook name="hook_learnscroll" custom="Trickstus" />
+          <Remove />
+        </StatusEffect>
+      </Button>
+    </CustomInterface>
+  </Item>
+
+  <Item name="Scroll of Armis" identifier="scroll_armis" category="Misc" Tags="smallitem,traitorguidelinesforsecurity" cargocontaineridentifier="metalcrate" scale="0.5" impactsoundtag="impact_soft">
+    <PreferredContainer primary="secarmcab,crewcab" secondary="locker" notpvp="true" />
+    <InventoryIcon texture="Content/Map/Outposts/Art/FactionItems.png" sourcerect="218,195,37,55" origin="0.5,0.5" />
+    <Sprite texture="Content/Map/Outposts/Art/FactionItems.png" sourcerect="367,194,12,44"  origin="0.5,0.5" depth="0.8" />
+    <Body width="35" height="40" density="8" />
+    <Holdable slots="Any,RightHand,LeftHand" holdangle="30" handle1="-10,0" msg="ItemMsgPickUpSelect"/>
+    <CustomInterface canbeselected="false" drawhudwhenequipped="true" allowuioverlap="true">
+      <GuiFrame relativesize="0.14,0.15" anchor="Center" pivot="Center" relativeoffset="0.006,0.19" style="ItemUI" />
+      <Button text="LEARN">
+        <StatusEffect target="This" type="OnUse" stackable="true">
+          <Hook name="hook_learnscroll" custom="Armis" />
+          <Remove />
+        </StatusEffect>
+      </Button>
+    </CustomInterface>
+  </Item>
+
+  <Item name="Scroll of Telorum" identifier="scroll_telorum" category="Misc" Tags="smallitem,traitorguidelinesforsecurity" cargocontaineridentifier="metalcrate" scale="0.5" impactsoundtag="impact_soft">
+    <PreferredContainer primary="secarmcab,crewcab" secondary="locker" notpvp="true" />
+    <InventoryIcon texture="Content/Map/Outposts/Art/FactionItems.png" sourcerect="218,195,37,55" origin="0.5,0.5" />
+    <Sprite texture="Content/Map/Outposts/Art/FactionItems.png" sourcerect="367,194,12,44"  origin="0.5,0.5" depth="0.8" />
+    <Body width="35" height="40" density="8" />
+    <Holdable slots="Any,RightHand,LeftHand" holdangle="30" handle1="-10,0" msg="ItemMsgPickUpSelect"/>
+    <CustomInterface canbeselected="false" drawhudwhenequipped="true" allowuioverlap="true">
+      <GuiFrame relativesize="0.14,0.15" anchor="Center" pivot="Center" relativeoffset="0.006,0.19" style="ItemUI" />
+      <Button text="LEARN">
+        <StatusEffect target="This" type="OnUse" stackable="true">
+          <Hook name="hook_learnscroll" custom="Telorum" />
+          <Remove />
+        </StatusEffect>
+      </Button>
+    </CustomInterface>
+  </Item>
+
+  <Item name="Scroll of Velo" identifier="scroll_velo" category="Misc" Tags="smallitem,traitorguidelinesforsecurity" cargocontaineridentifier="metalcrate" scale="0.5" impactsoundtag="impact_soft">
+    <PreferredContainer primary="secarmcab,crewcab" secondary="locker" notpvp="true" />
+    <InventoryIcon texture="Content/Map/Outposts/Art/FactionItems.png" sourcerect="218,195,37,55" origin="0.5,0.5" />
+    <Sprite texture="Content/Map/Outposts/Art/FactionItems.png" sourcerect="367,194,12,44"  origin="0.5,0.5" depth="0.8" />
+    <Body width="35" height="40" density="8" />
+    <Holdable slots="Any,RightHand,LeftHand" holdangle="30" handle1="-10,0" msg="ItemMsgPickUpSelect"/>
+    <CustomInterface canbeselected="false" drawhudwhenequipped="true" allowuioverlap="true">
+      <GuiFrame relativesize="0.14,0.15" anchor="Center" pivot="Center" relativeoffset="0.006,0.19" style="ItemUI" />
+      <Button text="LEARN">
+        <StatusEffect target="This" type="OnUse" stackable="true">
+          <Hook name="hook_learnscroll" custom="Velo" />
+          <Remove />
+        </StatusEffect>
+      </Button>
+    </CustomInterface>
+  </Item>
+
+  <Item name="Scroll of Restituo" identifier="scroll_restituo" category="Misc" Tags="smallitem,traitorguidelinesforsecurity" cargocontaineridentifier="metalcrate" scale="0.5" impactsoundtag="impact_soft">
+    <PreferredContainer primary="secarmcab,crewcab" secondary="locker" notpvp="true" />
+    <InventoryIcon texture="Content/Map/Outposts/Art/FactionItems.png" sourcerect="218,195,37,55" origin="0.5,0.5" />
+    <Sprite texture="Content/Map/Outposts/Art/FactionItems.png" sourcerect="367,194,12,44"  origin="0.5,0.5" depth="0.8" />
+    <Body width="35" height="40" density="8" />
+    <Holdable slots="Any,RightHand,LeftHand" holdangle="30" handle1="-10,0" msg="ItemMsgPickUpSelect"/>
+    <CustomInterface canbeselected="false" drawhudwhenequipped="true" allowuioverlap="true">
+      <GuiFrame relativesize="0.14,0.15" anchor="Center" pivot="Center" relativeoffset="0.006,0.19" style="ItemUI" />
+      <Button text="LEARN">
+        <StatusEffect target="This" type="OnUse" stackable="true">
+          <Hook name="hook_learnscroll" custom="Restituo" />
+          <Remove />
+        </StatusEffect>
+      </Button>
+    </CustomInterface>
+  </Item>
+
+  <Item name="Scroll of Snarvindur" identifier="scroll_snarvindur" category="Misc" Tags="smallitem,traitorguidelinesforsecurity" cargocontaineridentifier="metalcrate" scale="0.5" impactsoundtag="impact_soft">
+    <PreferredContainer primary="secarmcab,crewcab" secondary="locker" notpvp="true" />
+    <InventoryIcon texture="Content/Map/Outposts/Art/FactionItems.png" sourcerect="218,195,37,55" origin="0.5,0.5" />
+    <Sprite texture="Content/Map/Outposts/Art/FactionItems.png" sourcerect="367,194,12,44"  origin="0.5,0.5" depth="0.8" />
+    <Body width="35" height="40" density="8" />
+    <Holdable slots="Any,RightHand,LeftHand" holdangle="30" handle1="-10,0" msg="ItemMsgPickUpSelect"/>
+    <CustomInterface canbeselected="false" drawhudwhenequipped="true" allowuioverlap="true">
+      <GuiFrame relativesize="0.14,0.15" anchor="Center" pivot="Center" relativeoffset="0.006,0.19" style="ItemUI" />
+      <Button text="LEARN">
+        <StatusEffect target="This" type="OnUse" stackable="true">
+          <Hook name="hook_learnscroll" custom="Snarvindur" />
+          <Remove />
+        </StatusEffect>
+      </Button>
+    </CustomInterface>
+  </Item>
+
+  <Item name="Scroll of Memento" identifier="scroll_memento" category="Misc" Tags="smallitem,traitorguidelinesforsecurity" cargocontaineridentifier="metalcrate" scale="0.5" impactsoundtag="impact_soft">
+    <PreferredContainer primary="secarmcab,crewcab" secondary="locker" notpvp="true" />
+    <InventoryIcon texture="Content/Map/Outposts/Art/FactionItems.png" sourcerect="218,195,37,55" origin="0.5,0.5" />
+    <Sprite texture="Content/Map/Outposts/Art/FactionItems.png" sourcerect="367,194,12,44"  origin="0.5,0.5" depth="0.8" />
+    <Body width="35" height="40" density="8" />
+    <Holdable slots="Any,RightHand,LeftHand" holdangle="30" handle1="-10,0" msg="ItemMsgPickUpSelect"/>
+    <CustomInterface canbeselected="false" drawhudwhenequipped="true" allowuioverlap="true">
+      <GuiFrame relativesize="0.14,0.15" anchor="Center" pivot="Center" relativeoffset="0.006,0.19" style="ItemUI" />
+      <Button text="LEARN">
+        <StatusEffect target="This" type="OnUse" stackable="true">
+          <Hook name="hook_learnscroll" custom="Memento" />
+          <Remove />
+        </StatusEffect>
+      </Button>
+    </CustomInterface>
+  </Item>
+
+  <Item name="Scroll of Eurus" identifier="scroll_eurus" category="Misc" Tags="smallitem,traitorguidelinesforsecurity" cargocontaineridentifier="metalcrate" scale="0.5" impactsoundtag="impact_soft">
+    <PreferredContainer primary="secarmcab,crewcab" secondary="locker" notpvp="true" />
+    <InventoryIcon texture="Content/Map/Outposts/Art/FactionItems.png" sourcerect="218,195,37,55" origin="0.5,0.5" />
+    <Sprite texture="Content/Map/Outposts/Art/FactionItems.png" sourcerect="367,194,12,44"  origin="0.5,0.5" depth="0.8" />
+    <Body width="35" height="40" density="8" />
+    <Holdable slots="Any,RightHand,LeftHand" holdangle="30" handle1="-10,0" msg="ItemMsgPickUpSelect"/>
+    <CustomInterface canbeselected="false" drawhudwhenequipped="true" allowuioverlap="true">
+      <GuiFrame relativesize="0.14,0.15" anchor="Center" pivot="Center" relativeoffset="0.006,0.19" style="ItemUI" />
+      <Button text="LEARN">
+        <StatusEffect target="This" type="OnUse" stackable="true">
+          <Hook name="hook_learnscroll" custom="Eurus" />
+          <Remove />
+        </StatusEffect>
+      </Button>
+    </CustomInterface>
+  </Item>
+
+  <Item name="Scroll of Augere" identifier="scroll_augere" category="Misc" Tags="smallitem,traitorguidelinesforsecurity" cargocontaineridentifier="metalcrate" scale="0.5" impactsoundtag="impact_soft">
+    <PreferredContainer primary="secarmcab,crewcab" secondary="locker" notpvp="true" />
+    <InventoryIcon texture="Content/Map/Outposts/Art/FactionItems.png" sourcerect="218,195,37,55" origin="0.5,0.5" />
+    <Sprite texture="Content/Map/Outposts/Art/FactionItems.png" sourcerect="367,194,12,44"  origin="0.5,0.5" depth="0.8" />
+    <Body width="35" height="40" density="8" />
+    <Holdable slots="Any,RightHand,LeftHand" holdangle="30" handle1="-10,0" msg="ItemMsgPickUpSelect"/>
+    <CustomInterface canbeselected="false" drawhudwhenequipped="true" allowuioverlap="true">
+      <GuiFrame relativesize="0.14,0.15" anchor="Center" pivot="Center" relativeoffset="0.006,0.19" style="ItemUI" />
+      <Button text="LEARN">
+        <StatusEffect target="This" type="OnUse" stackable="true">
+          <Hook name="hook_learnscroll" custom="Augere" />
+          <Remove />
+        </StatusEffect>
+      </Button>
+    </CustomInterface>
+  </Item>
+
+  <Item name="Scroll of Percutiens" identifier="scroll_percutiens" category="Misc" Tags="smallitem,traitorguidelinesforsecurity" cargocontaineridentifier="metalcrate" scale="0.5" impactsoundtag="impact_soft">
+    <PreferredContainer primary="secarmcab,crewcab" secondary="locker" notpvp="true" />
+    <InventoryIcon texture="Content/Map/Outposts/Art/FactionItems.png" sourcerect="218,195,37,55" origin="0.5,0.5" />
+    <Sprite texture="Content/Map/Outposts/Art/FactionItems.png" sourcerect="367,194,12,44"  origin="0.5,0.5" depth="0.8" />
+    <Body width="35" height="40" density="8" />
+    <Holdable slots="Any,RightHand,LeftHand" holdangle="30" handle1="-10,0" msg="ItemMsgPickUpSelect"/>
+    <CustomInterface canbeselected="false" drawhudwhenequipped="true" allowuioverlap="true">
+      <GuiFrame relativesize="0.14,0.15" anchor="Center" pivot="Center" relativeoffset="0.006,0.19" style="ItemUI" />
+      <Button text="LEARN">
+        <StatusEffect target="This" type="OnUse" stackable="true">
+          <Hook name="hook_learnscroll" custom="Percutiens" />
+          <Remove />
+        </StatusEffect>
+      </Button>
+    </CustomInterface>
+  </Item>
+
+  <Item name="Scroll of Manus Dei" identifier="scroll_manusdei" category="Misc" Tags="smallitem,traitorguidelinesforsecurity" cargocontaineridentifier="metalcrate" scale="0.5" impactsoundtag="impact_soft">
+    <PreferredContainer primary="secarmcab,crewcab" secondary="locker" notpvp="true" />
+    <InventoryIcon texture="Content/Map/Outposts/Art/FactionItems.png" sourcerect="218,195,37,55" origin="0.5,0.5" />
+    <Sprite texture="Content/Map/Outposts/Art/FactionItems.png" sourcerect="367,194,12,44"  origin="0.5,0.5" depth="0.8" />
+    <Body width="35" height="40" density="8" />
+    <Holdable slots="Any,RightHand,LeftHand" holdangle="30" handle1="-10,0" msg="ItemMsgPickUpSelect"/>
+    <CustomInterface canbeselected="false" drawhudwhenequipped="true" allowuioverlap="true">
+      <GuiFrame relativesize="0.14,0.15" anchor="Center" pivot="Center" relativeoffset="0.006,0.19" style="ItemUI" />
+      <Button text="LEARN">
+        <StatusEffect target="This" type="OnUse" stackable="true">
+          <Hook name="hook_learnscroll" custom="Manus Dei" />
+          <Remove />
+        </StatusEffect>
+      </Button>
+    </CustomInterface>
+  </Item>
+
+  <Item name="Scroll of Sanguine Restituo" identifier="scroll_sanguinerestituo" category="Misc" Tags="smallitem,traitorguidelinesforsecurity" cargocontaineridentifier="metalcrate" scale="0.5" impactsoundtag="impact_soft">
+    <PreferredContainer primary="secarmcab,crewcab" secondary="locker" notpvp="true" />
+    <InventoryIcon texture="Content/Map/Outposts/Art/FactionItems.png" sourcerect="218,195,37,55" origin="0.5,0.5" />
+    <Sprite texture="Content/Map/Outposts/Art/FactionItems.png" sourcerect="367,194,12,44"  origin="0.5,0.5" depth="0.8" />
+    <Body width="35" height="40" density="8" />
+    <Holdable slots="Any,RightHand,LeftHand" holdangle="30" handle1="-10,0" msg="ItemMsgPickUpSelect"/>
+    <CustomInterface canbeselected="false" drawhudwhenequipped="true" allowuioverlap="true">
+      <GuiFrame relativesize="0.14,0.15" anchor="Center" pivot="Center" relativeoffset="0.006,0.19" style="ItemUI" />
+      <Button text="LEARN">
+        <StatusEffect target="This" type="OnUse" stackable="true">
+          <Hook name="hook_learnscroll" custom="Sanguine Restituo" />
+          <Remove />
+        </StatusEffect>
+      </Button>
+    </CustomInterface>
+  </Item>
+
+  <Item name="Scroll of Exemplum" identifier="scroll_exemplum" category="Misc" Tags="smallitem,traitorguidelinesforsecurity" cargocontaineridentifier="metalcrate" scale="0.5" impactsoundtag="impact_soft">
+    <PreferredContainer primary="secarmcab,crewcab" secondary="locker" notpvp="true" />
+    <InventoryIcon texture="Content/Map/Outposts/Art/FactionItems.png" sourcerect="218,195,37,55" origin="0.5,0.5" />
+    <Sprite texture="Content/Map/Outposts/Art/FactionItems.png" sourcerect="367,194,12,44"  origin="0.5,0.5" depth="0.8" />
+    <Body width="35" height="40" density="8" />
+    <Holdable slots="Any,RightHand,LeftHand" holdangle="30" handle1="-10,0" msg="ItemMsgPickUpSelect"/>
+    <CustomInterface canbeselected="false" drawhudwhenequipped="true" allowuioverlap="true">
+      <GuiFrame relativesize="0.14,0.15" anchor="Center" pivot="Center" relativeoffset="0.006,0.19" style="ItemUI" />
+      <Button text="LEARN">
+        <StatusEffect target="This" type="OnUse" stackable="true">
+          <Hook name="hook_learnscroll" custom="Exemplum" />
+          <Remove />
+        </StatusEffect>
+      </Button>
+    </CustomInterface>
+  </Item>
+
+  <Item name="Scroll of Trabem Mortis" identifier="scroll_trabemmortis" category="Misc" Tags="smallitem,traitorguidelinesforsecurity" cargocontaineridentifier="metalcrate" scale="0.5" impactsoundtag="impact_soft">
+    <PreferredContainer primary="secarmcab,crewcab" secondary="locker" notpvp="true" />
+    <InventoryIcon texture="Content/Map/Outposts/Art/FactionItems.png" sourcerect="218,195,37,55" origin="0.5,0.5" />
+    <Sprite texture="Content/Map/Outposts/Art/FactionItems.png" sourcerect="367,194,12,44"  origin="0.5,0.5" depth="0.8" />
+    <Body width="35" height="40" density="8" />
+    <Holdable slots="Any,RightHand,LeftHand" holdangle="30" handle1="-10,0" msg="ItemMsgPickUpSelect"/>
+    <CustomInterface canbeselected="false" drawhudwhenequipped="true" allowuioverlap="true">
+      <GuiFrame relativesize="0.14,0.15" anchor="Center" pivot="Center" relativeoffset="0.006,0.19" style="ItemUI" />
+      <Button text="LEARN">
+        <StatusEffect target="This" type="OnUse" stackable="true">
+          <Hook name="hook_learnscroll" custom="Trabem Mortis" />
+          <Remove />
+        </StatusEffect>
+      </Button>
+    </CustomInterface>
+  </Item>
+
+  <Item name="Scroll of Nuclei Ruina" identifier="scroll_nucleiruina" category="Misc" Tags="smallitem,traitorguidelinesforsecurity" cargocontaineridentifier="metalcrate" scale="0.5" impactsoundtag="impact_soft">
+    <PreferredContainer primary="secarmcab,crewcab" secondary="locker" notpvp="true" />
+    <InventoryIcon texture="Content/Map/Outposts/Art/FactionItems.png" sourcerect="218,195,37,55" origin="0.5,0.5" />
+    <Sprite texture="Content/Map/Outposts/Art/FactionItems.png" sourcerect="367,194,12,44"  origin="0.5,0.5" depth="0.8" />
+    <Body width="35" height="40" density="8" />
+    <Holdable slots="Any,RightHand,LeftHand" holdangle="30" handle1="-10,0" msg="ItemMsgPickUpSelect"/>
+    <CustomInterface canbeselected="false" drawhudwhenequipped="true" allowuioverlap="true">
+      <GuiFrame relativesize="0.14,0.15" anchor="Center" pivot="Center" relativeoffset="0.006,0.19" style="ItemUI" />
+      <Button text="LEARN">
+        <StatusEffect target="This" type="OnUse" stackable="true">
+          <Hook name="hook_learnscroll" custom="Nuclei Ruina" />
+          <Remove />
+        </StatusEffect>
+      </Button>
+    </CustomInterface>
+  </Item>
+
 </Items>

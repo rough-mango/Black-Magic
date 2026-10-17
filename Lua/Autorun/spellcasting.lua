@@ -2,6 +2,8 @@
 
 if CLIENT then
     local tomeequip = false
+    local pageindex = 0
+    local pages = {}
     local initiate_spell = false
     local cooldown = false
     local uniquecast = false
@@ -33,14 +35,36 @@ if CLIENT then
     local frame = GUI.Frame(GUI.RectTransform(Vector2(1, 1)), nil)
     frame.CanBeFocused = false
 
-    local menu = GUI.Frame(GUI.RectTransform(Vector2(0.62, 0.9), frame.RectTransform, GUI.Anchor.TopLeft), nil)
-    menu.CanBeFocused = false
-    menu.Visible = false
-    menu.RectTransform.AbsoluteOffset = Point(5, 37)
-    local menuContent = GUI.Frame(GUI.RectTransform(Vector2(0.3, 0.45), menu.RectTransform, GUI.Anchor.TopLeft))
-    menuContent.CanBeFocused = false
-    menuContent.RectTransform.AbsoluteOffset = Point(5, 37)
-    local menuList = GUI.ListBox(GUI.RectTransform(Vector2(1, 1), menuContent.RectTransform, GUI.Anchor.BottomCenter))
+    local menu_PageRight = GUI.Frame(GUI.RectTransform(Vector2(0.62, 0.9), frame.RectTransform, GUI.Anchor.TopCenter), nil)
+    menu_PageRight.CanBeFocused = false
+    menu_PageRight.Visible = false
+    local menuContent_PageRight = GUI.Frame(GUI.RectTransform(Vector2(0.28, 0.45), menu_PageRight.RectTransform, GUI.Anchor.TopCenter))
+    menuContent_PageRight.CanBeFocused = false
+    menuContent_PageRight.RectTransform.AbsoluteOffset = Point(165,270)
+    local menuList_PageRight = GUI.ListBox(GUI.RectTransform(Vector2(1, 1), menuContent_PageRight.RectTransform, GUI.Anchor.TopCenter))
+    local pageRightImage = GUI.Image(GUI.RectTransform(Point(430, 430), menuContent_PageRight.RectTransform, GUI.Anchor.Center), nil, true)
+    pageRightImage.CanBeFocused = false
+    
+    local menu_PageLeft = GUI.Frame(GUI.RectTransform(Vector2(0.62, 0.9), frame.RectTransform, GUI.Anchor.TopCenter), nil)
+    menu_PageLeft.CanBeFocused = false
+    menu_PageLeft.Visible = false
+    local menuContent_PageLeft = GUI.Frame(GUI.RectTransform(Vector2(0.28, 0.45), menu_PageLeft.RectTransform, GUI.Anchor.TopCenter))
+    menuContent_PageLeft.CanBeFocused = false
+    menuContent_PageLeft.RectTransform.AbsoluteOffset = Point(-165,270)
+    local menuList_PageLeft = GUI.ListBox(GUI.RectTransform(Vector2(1, 1), menuContent_PageLeft.RectTransform, GUI.Anchor.TopCenter))
+    local pageLeftImage = GUI.Image(GUI.RectTransform(Point(430, 430), menuContent_PageLeft.RectTransform, GUI.Anchor.Center), nil, true)
+    pageLeftImage.CanBeFocused = false
+
+    local menu_FrontPage = GUI.Frame(GUI.RectTransform(Vector2(0.62, 0.9), frame.RectTransform, GUI.Anchor.TopCenter), nil)
+    menu_FrontPage.CanBeFocused = false
+    menu_FrontPage.Visible = false
+    local menuContent_FrontPage = GUI.Frame(GUI.RectTransform(Vector2(0.28, 0.45), menu_FrontPage.RectTransform, GUI.Anchor.TopCenter))
+    menuContent_FrontPage.CanBeFocused = false
+    menuContent_FrontPage.RectTransform.AbsoluteOffset = Point(0,270)
+    local menuList_FrontPage = GUI.ListBox(GUI.RectTransform(Vector2(1, 1), menuContent_FrontPage.RectTransform, GUI.Anchor.TopCenter))
+    local pageFrontImage = GUI.Image(GUI.RectTransform(Point(430, 430), menuContent_FrontPage.RectTransform, GUI.Anchor.Center), nil, true)
+    pageFrontImage.Sprite = Sprite("C:/Program Files (x86)/Steam/steamapps/common/Barotrauma/LocalMods/BlackMagic/sprites/spellpages/magictome_cover_outside.jpg")
+    pageFrontImage.CanBeFocused = false
 
     local menu_tempo = GUI.Frame(GUI.RectTransform(Vector2(0.62, 0.2), frame.RectTransform, GUI.Anchor.BottomCenter), nil)
     menu_tempo.CanBeFocused = false
@@ -70,7 +94,7 @@ if CLIENT then
 
     local menu_dominus = GUI.Frame(GUI.RectTransform(Vector2(1, 1), frame.RectTransform, GUI.Anchor.TopLeft), nil)
     menu_dominus.CanBeFocused = true
-    menu_dominus.Visible = true
+    menu_dominus.Visible = false
     menu_dominus.Color = Color((255), (255), (255))
     local menuContent_dominus = GUI.Frame(GUI.RectTransform(Vector2(0.3, 0.2), menu_dominus.RectTransform, GUI.Anchor.Center))
     menuContent_dominus.CanBeFocused = true
@@ -318,8 +342,6 @@ if CLIENT then
         frame.AddToGUIUpdateList()
     end)
 
-    print(Game.GameScreen.Cam.GetPosition())
-
     Hook.Add("think", "getinput", function ()
         if Character.Controlled == nil then return end
         if Character.Controlled.SpeciesName ~= 'flightorb' then
@@ -405,7 +427,8 @@ if CLIENT then
                     Networking.Send(message)
                     uniquecast = false
                 end
-                --menu.Visible = not menu.Visible
+                menu_PageRight.Visible = not menu_PageRight.Visible
+                menu_PageLeft.Visible = not menu_PageLeft.Visible
                 menu_tempo.Visible = not menu_tempo.Visible
                 tomeequip = false
                 Hook.Patch("Barotrauma.GameScreen", "AddToGUIUpdateList", function()
@@ -437,11 +460,289 @@ if CLIENT then
                 Networking.Send(message)
                 tomeequip = true
                 index = observecharacterindex
-                --menu.Visible = not menu.Visible
+                
+                pages = {}
+                local pagebuffer = {}
+                table.insert(pagebuffer, {"magictome_cover_inside"}) 
+
+                if observecharacter.Info.GetSavedStatValue(StatTypes.None, "spell_Ignis") == 1 then
+                    table.insert(pagebuffer, {"spellpage_basic_ignis"}) 
+                    if #pagebuffer == 2 then
+                        table.insert(pages, pagebuffer) 
+                        pagebuffer = {}
+                    end
+                end
+                if observecharacter.Info.GetSavedStatValue(StatTypes.None, "spell_Sagitta") == 1 then
+                    table.insert(pagebuffer, {"spellpage_basic_sagitta"}) 
+                    if #pagebuffer == 2 then
+                        table.insert(pages, pagebuffer) 
+                        pagebuffer = {}
+                    end
+                end
+                if observecharacter.Info.GetSavedStatValue(StatTypes.None, "spell_Trickstus") == 1 then
+                    table.insert(pagebuffer, {"spellpage_basic_trickstus"}) 
+                    if #pagebuffer == 2 then
+                        table.insert(pages, pagebuffer) 
+                        pagebuffer = {}
+                    end
+                end
+                if observecharacter.Info.GetSavedStatValue(StatTypes.None, "spell_Armis") == 1 then
+                    table.insert(pagebuffer, {"spellpage_basic_armis"}) 
+                    if #pagebuffer == 2 then
+                        table.insert(pages, pagebuffer) 
+                        pagebuffer = {}
+                    end
+                end
+                if observecharacter.Info.GetSavedStatValue(StatTypes.None, "spell_Telorum") == 1 then
+                    table.insert(pagebuffer, {"spellpage_basic_telorum"}) 
+                    if #pagebuffer == 2 then
+                        table.insert(pages, pagebuffer) 
+                        pagebuffer = {}
+                    end
+                end
+                if observecharacter.Info.GetSavedStatValue(StatTypes.None, "spell_Velo") == 1 then
+                    table.insert(pagebuffer, {"spellpage_basic_velo"}) 
+                    if #pagebuffer == 2 then
+                        table.insert(pages, pagebuffer) 
+                        pagebuffer = {}
+                    end
+                end
+                if observecharacter.Info.GetSavedStatValue(StatTypes.None, "spell_Restituo") == 1 then
+                    table.insert(pagebuffer, {"spellpage_basic_restituo"}) 
+                    if #pagebuffer == 2 then
+                        table.insert(pages, pagebuffer) 
+                        pagebuffer = {}
+                    end
+                end
+                if observecharacter.Info.GetSavedStatValue(StatTypes.None, "spell_Snarvindur") == 1 then
+                    table.insert(pagebuffer, {"spellpage_basic_snarvindur"}) 
+                    if #pagebuffer == 2 then
+                        table.insert(pages, pagebuffer) 
+                        pagebuffer = {}
+                    end
+                end
+                if observecharacter.Info.GetSavedStatValue(StatTypes.None, "spell_Memento") == 1 then
+                    table.insert(pagebuffer, {"spellpage_basic_memento"}) 
+                    if #pagebuffer == 2 then
+                        table.insert(pages, pagebuffer) 
+                        pagebuffer = {}
+                    end
+                end
+                if observecharacter.Info.GetSavedStatValue(StatTypes.None, "spell_Eurus") == 1 then
+                    table.insert(pagebuffer, {"spellpage_basic_eurus"}) 
+                    if #pagebuffer == 2 then
+                        table.insert(pages, pagebuffer) 
+                        pagebuffer = {}
+                    end
+                end
+                if observecharacter.Info.GetSavedStatValue(StatTypes.None, "spell_Augere") == 1 then
+                    table.insert(pagebuffer, {"spellpage_basic_augere"}) 
+                    if #pagebuffer == 2 then
+                        table.insert(pages, pagebuffer) 
+                        pagebuffer = {}
+                    end
+                end
+
+                if observecharacter.Info.GetSavedStatValue(StatTypes.None, "spell_Cruciatus") == 1 then
+                    table.insert(pagebuffer, {"spellpage_amon_crucio"}) 
+                    if #pagebuffer == 2 then
+                        table.insert(pages, pagebuffer) 
+                        pagebuffer = {}
+                    end
+                end
+                if observecharacter.Info.GetSavedStatValue(StatTypes.None, "spell_Obcillo") == 1 then
+                    table.insert(pagebuffer, {"spellpage_amon_obcillo"}) 
+                    if #pagebuffer == 2 then
+                        table.insert(pages, pagebuffer) 
+                        pagebuffer = {}
+                    end
+                end
+                if observecharacter.Info.GetSavedStatValue(StatTypes.None, "spell_Nocere") == 1 then
+                    table.insert(pagebuffer, {"spellpage_amon_nocere"}) 
+                    if #pagebuffer == 2 then
+                        table.insert(pages, pagebuffer) 
+                        pagebuffer = {}
+                    end
+                end
+                if observecharacter.Info.GetSavedStatValue(StatTypes.None, "spell_Divello") == 1 then
+                    table.insert(pagebuffer, {"spellpage_amon_divello"}) 
+                    if #pagebuffer == 2 then
+                        table.insert(pages, pagebuffer) 
+                        pagebuffer = {}
+                    end
+                end
+
+                if observecharacter.Info.GetSavedStatValue(StatTypes.None, "spell_Observe") == 1 then
+                    table.insert(pagebuffer, {"spellpage_illu_observe"}) 
+                    if #pagebuffer == 2 then
+                        table.insert(pages, pagebuffer) 
+                        pagebuffer = {}
+                    end
+                end
+                if observecharacter.Info.GetSavedStatValue(StatTypes.None, "spell_Hystericus") == 1 then
+                    table.insert(pagebuffer, {"spellpage_illu_hystericus"}) 
+                    if #pagebuffer == 2 then
+                        table.insert(pages, pagebuffer) 
+                        pagebuffer = {}
+                    end
+                end
+                if observecharacter.Info.GetSavedStatValue(StatTypes.None, "spell_Simulacrum") == 1 then
+                    table.insert(pagebuffer, {"spellpage_illu_simulacrum"}) 
+                    if #pagebuffer == 2 then
+                        table.insert(pages, pagebuffer) 
+                        pagebuffer = {}
+                    end
+                end
+                if observecharacter.Info.GetSavedStatValue(StatTypes.None, "spell_Dominus") == 1 then
+                    table.insert(pagebuffer, {"spellpage_illu_dominus"}) 
+                    if #pagebuffer == 2 then
+                        table.insert(pages, pagebuffer) 
+                        pagebuffer = {}
+                    end
+                end
+
+                if observecharacter.Info.GetSavedStatValue(StatTypes.None, "spell_Percutiens") == 1 then
+                    table.insert(pagebuffer, {"spellpage_godly_percutiens"}) 
+                    if #pagebuffer == 2 then
+                        table.insert(pages, pagebuffer) 
+                        pagebuffer = {}
+                    end
+                end
+                if observecharacter.Info.GetSavedStatValue(StatTypes.None, "spell_Manus Dei") == 1 then
+                    table.insert(pagebuffer, {"spellpage_godly_manus"}) 
+                    if #pagebuffer == 2 then
+                        table.insert(pages, pagebuffer) 
+                        pagebuffer = {}
+                    end
+                end
+                if observecharacter.Info.GetSavedStatValue(StatTypes.None, "spell_Sanguine Restituo") == 1 then
+                    table.insert(pagebuffer, {"spellpage_godly_sanguine"}) 
+                    if #pagebuffer == 2 then
+                        table.insert(pages, pagebuffer) 
+                        pagebuffer = {}
+                    end
+                end
+                if observecharacter.Info.GetSavedStatValue(StatTypes.None, "spell_Exemplum") == 1 then
+                    table.insert(pagebuffer, {"spellpage_godly_exemplum"}) 
+                    if #pagebuffer == 2 then
+                        table.insert(pages, pagebuffer) 
+                        pagebuffer = {}
+                    end
+                end
+                if observecharacter.Info.GetSavedStatValue(StatTypes.None, "spell_Trabem Mortis") == 1 then
+                    table.insert(pagebuffer, {"spellpage_godly_trabem"}) 
+                    if #pagebuffer == 2 then
+                        table.insert(pages, pagebuffer) 
+                        pagebuffer = {}
+                    end
+                end
+                if observecharacter.Info.GetSavedStatValue(StatTypes.None, "spell_Nuclei Ruina") == 1 then
+                    table.insert(pagebuffer, {"spellpage_godly_nuclei"}) 
+                    if #pagebuffer == 2 then
+                        table.insert(pages, pagebuffer) 
+                        pagebuffer = {}
+                    end
+                end
+
+                if #pagebuffer == 0 then
+                    local spellpagetype = string.sub(pages[#pages][2][1], 1, 15)
+                    if spellpagetype == 'spellpage_basic' then
+                        table.insert(pagebuffer, {"spellpage_basic_back"}) 
+                    elseif spellpagetype == 'spellpage_godly' then
+                        table.insert(pagebuffer, {"spellpage_godly_back"}) 
+                    elseif spellpagetype == 'spellpage_amon_' then
+                        table.insert(pagebuffer, {"spellpage_amon_back"}) 
+                    elseif spellpagetype == 'spellpage_illu_' then
+                        table.insert(pagebuffer, {"spellpage_illu_back"}) 
+                    end
+                end
+                table.insert(pagebuffer, {"magictome_back_inside"}) 
+                table.insert(pages, pagebuffer) 
+                pagebuffer = {}
+                if pageindex ~= 0 and pageindex <= #pages then
+                    menu_PageRight.Visible = not menu_PageRight.Visible
+                    menu_PageLeft.Visible = not menu_PageLeft.Visible
+                else
+                    menu_FrontPage.Visible = not menu_FrontPage.Visible
+                end
+
+                if pages[pageindex] ~= nil then
+                    reloadpages()
+                end
+                
                 menu_tempo.Visible = not menu_tempo.Visible
                 Hook.Patch("Barotrauma.GameScreen", "AddToGUIUpdateList", function()
                     frame.AddToGUIUpdateList()
                 end)
+            end
+
+            if PlayerInput.KeyHit(Keys.R) then
+                local yvalue_left = -menuContent_PageLeft.RectTransform.AbsoluteOffset.Y
+                local yvalue_right = -menuContent_PageRight.RectTransform.AbsoluteOffset.Y
+                menuContent_PageLeft.RectTransform.AbsoluteOffset = Point(menuContent_PageLeft.RectTransform.AbsoluteOffset.X,yvalue_left)
+                menuContent_PageRight.RectTransform.AbsoluteOffset = Point(menuContent_PageRight.RectTransform.AbsoluteOffset.X,yvalue_right)
+                menuContent_FrontPage.RectTransform.AbsoluteOffset = Point(menuContent_FrontPage.RectTransform.AbsoluteOffset.X,yvalue_right)
+                Hook.Patch("Barotrauma.GameScreen", "AddToGUIUpdateList", function()
+                    frame.AddToGUIUpdateList()
+                end)
+            elseif PlayerInput.KeyHit(Keys.E) then
+                if #pages >= pageindex then
+                    pageindex = pageindex + 1
+                    if pageindex > #pages then
+                        print('backcover')
+                        if menu_PageRight.Visible == true then
+                            menu_PageRight.Visible = not menu_PageRight.Visible
+                        end
+                        if menu_PageLeft.Visible == true then
+                            menu_PageLeft.Visible = not menu_PageLeft.Visible
+                        end
+                        menu_FrontPage.Visible = not menu_FrontPage.Visible
+                        pageFrontImage.Sprite = Sprite("C:/Program Files (x86)/Steam/steamapps/common/Barotrauma/LocalMods/BlackMagic/sprites/spellpages/magictome_back_outside.jpg")
+                        return
+                    end
+                    if menu_PageRight.Visible == false then
+                        menu_PageRight.Visible = not menu_PageRight.Visible
+                    end
+                    if menu_PageLeft.Visible == false then
+                        menu_PageLeft.Visible = not menu_PageLeft.Visible
+                    end
+                    if menu_FrontPage.Visible == true then
+                        menu_FrontPage.Visible = not menu_FrontPage.Visible
+                    end 
+                    reloadpages()
+                    print(pageindex)
+                    print(pages[pageindex][1][1])
+                    print(pages[pageindex][2][1])
+                end
+            elseif PlayerInput.KeyHit(Keys.Q) then
+                if pageindex > 0 then
+                    pageindex = pageindex - 1
+                    if pageindex == 0 then
+                        print('frontcover')
+                        if menu_PageRight.Visible == true then
+                            menu_PageRight.Visible = not menu_PageRight.Visible
+                        end
+                        if menu_PageLeft.Visible == true then
+                            menu_PageLeft.Visible = not menu_PageLeft.Visible
+                        end
+                        menu_FrontPage.Visible = not menu_FrontPage.Visible
+                        pageFrontImage.Sprite = Sprite("C:/Program Files (x86)/Steam/steamapps/common/Barotrauma/LocalMods/BlackMagic/sprites/spellpages/magictome_cover_outside.jpg")
+                        return
+                    end
+                    if menu_PageRight.Visible == false then
+                        menu_PageRight.Visible = not menu_PageRight.Visible
+                    end
+                    if menu_PageLeft.Visible == false then
+                        menu_PageLeft.Visible = not menu_PageLeft.Visible
+                    end
+                    if menu_FrontPage.Visible == true then
+                        menu_FrontPage.Visible = not menu_FrontPage.Visible
+                    end 
+                    reloadpages()
+                    print(pageindex)
+                    print(pages[pageindex][1][1])
+                    print(pages[pageindex][2][1])
+                end
             end
 
             if Character.Controlled.Inventory.GetItemInLimbSlot(InvSlotType.RightHand) == nil then 
@@ -898,12 +1199,182 @@ if CLIENT then
                     Networking.Send(message)
                 end
             end
-            --menu.Visible = not menu.Visible
+            if menu_PageRight.Visible == true then
+                menu_PageRight.Visible = not menu_PageRight.Visible
+            end
+            if menu_PageLeft.Visible == true then
+                menu_PageLeft.Visible = not menu_PageLeft.Visible
+            end
+            if menu_FrontPage.Visible == true then
+                menu_FrontPage.Visible = not menu_FrontPage.Visible
+            end
+            
             menu_tempo.Visible = not menu_tempo.Visible
             tomeequip = false
             Hook.Patch("Barotrauma.GameScreen", "AddToGUIUpdateList", function()
                 frame.AddToGUIUpdateList()
             end)
+        end
+
+        function reloadpages()
+            if pages[pageindex][1][1] == 'magictome_cover_inside' then
+                pageLeftImage.Sprite = Sprite("C:/Program Files (x86)/Steam/steamapps/common/Barotrauma/LocalMods/BlackMagic/sprites/spellpages/magictome_cover_inside.jpg")
+            elseif pages[pageindex][2][1] == 'magictome_cover_inside' then
+                pageRightImage.Sprite = Sprite("C:/Program Files (x86)/Steam/steamapps/common/Barotrauma/LocalMods/BlackMagic/sprites/spellpages/magictome_cover_inside.jpg")
+            end
+            if pages[pageindex][1][1] == 'magictome_back_inside' then
+                pageLeftImage.Sprite = Sprite("C:/Program Files (x86)/Steam/steamapps/common/Barotrauma/LocalMods/BlackMagic/sprites/spellpages/magictome_back_inside.jpg")
+            elseif pages[pageindex][2][1] == 'magictome_back_inside' then
+                pageRightImage.Sprite = Sprite("C:/Program Files (x86)/Steam/steamapps/common/Barotrauma/LocalMods/BlackMagic/sprites/spellpages/magictome_back_inside.jpg")
+            end
+            if pages[pageindex][1][1] == 'spellpage_basic_ignis' then
+                pageLeftImage.Sprite = Sprite("C:/Program Files (x86)/Steam/steamapps/common/Barotrauma/LocalMods/BlackMagic/sprites/spellpages/spellpage_basic_ignis.jpg")
+            elseif pages[pageindex][2][1] == 'spellpage_basic_ignis' then
+                pageRightImage.Sprite = Sprite("C:/Program Files (x86)/Steam/steamapps/common/Barotrauma/LocalMods/BlackMagic/sprites/spellpages/spellpage_basic_ignis.jpg")
+            end
+            if pages[pageindex][1][1] == 'spellpage_basic_sagitta' then
+                pageLeftImage.Sprite = Sprite("C:/Program Files (x86)/Steam/steamapps/common/Barotrauma/LocalMods/BlackMagic/sprites/spellpages/spellpage_basic_sagitta.jpg")
+            elseif pages[pageindex][2][1] == 'spellpage_basic_sagitta' then
+                pageRightImage.Sprite = Sprite("C:/Program Files (x86)/Steam/steamapps/common/Barotrauma/LocalMods/BlackMagic/sprites/spellpages/spellpage_basic_sagitta.jpg")
+            end
+            if pages[pageindex][1][1] == 'spellpage_basic_trickstus' then
+                pageLeftImage.Sprite = Sprite("C:/Program Files (x86)/Steam/steamapps/common/Barotrauma/LocalMods/BlackMagic/sprites/spellpages/spellpage_basic_trickstus.jpg")
+            elseif pages[pageindex][2][1] == 'spellpage_basic_trickstus' then
+                pageRightImage.Sprite = Sprite("C:/Program Files (x86)/Steam/steamapps/common/Barotrauma/LocalMods/BlackMagic/sprites/spellpages/spellpage_basic_trickstus.jpg")
+            end
+            if pages[pageindex][1][1] == 'spellpage_basic_armis' then
+                pageLeftImage.Sprite = Sprite("C:/Program Files (x86)/Steam/steamapps/common/Barotrauma/LocalMods/BlackMagic/sprites/spellpages/spellpage_basic_armis.jpg")
+            elseif pages[pageindex][2][1] == 'spellpage_basic_armis' then
+                pageRightImage.Sprite = Sprite("C:/Program Files (x86)/Steam/steamapps/common/Barotrauma/LocalMods/BlackMagic/sprites/spellpages/spellpage_basic_armis.jpg")
+            end
+            if pages[pageindex][1][1] == 'spellpage_basic_telorum' then
+                pageLeftImage.Sprite = Sprite("C:/Program Files (x86)/Steam/steamapps/common/Barotrauma/LocalMods/BlackMagic/sprites/spellpages/spellpage_basic_telorum.jpg")
+            elseif pages[pageindex][2][1] == 'spellpage_basic_telorum' then
+                pageRightImage.Sprite = Sprite("C:/Program Files (x86)/Steam/steamapps/common/Barotrauma/LocalMods/BlackMagic/sprites/spellpages/spellpage_basic_telorum.jpg")
+            end
+            if pages[pageindex][1][1] == 'spellpage_basic_velo' then
+                pageLeftImage.Sprite = Sprite("C:/Program Files (x86)/Steam/steamapps/common/Barotrauma/LocalMods/BlackMagic/sprites/spellpages/spellpage_basic_velo.jpg")
+            elseif pages[pageindex][2][1] == 'spellpage_basic_velo' then
+                pageRightImage.Sprite = Sprite("C:/Program Files (x86)/Steam/steamapps/common/Barotrauma/LocalMods/BlackMagic/sprites/spellpages/spellpage_basic_velo.jpg")
+            end
+            if pages[pageindex][1][1] == 'spellpage_basic_restituo' then
+                pageLeftImage.Sprite = Sprite("C:/Program Files (x86)/Steam/steamapps/common/Barotrauma/LocalMods/BlackMagic/sprites/spellpages/spellpage_basic_restituo.jpg")
+            elseif pages[pageindex][2][1] == 'spellpage_basic_restituo' then
+                pageRightImage.Sprite = Sprite("C:/Program Files (x86)/Steam/steamapps/common/Barotrauma/LocalMods/BlackMagic/sprites/spellpages/spellpage_basic_restituo.jpg")
+            end
+            if pages[pageindex][1][1] == 'spellpage_basic_snarvindur' then
+                pageLeftImage.Sprite = Sprite("C:/Program Files (x86)/Steam/steamapps/common/Barotrauma/LocalMods/BlackMagic/sprites/spellpages/spellpage_basic_snarvindur.jpg")
+            elseif pages[pageindex][2][1] == 'spellpage_basic_snarvindur' then
+                pageRightImage.Sprite = Sprite("C:/Program Files (x86)/Steam/steamapps/common/Barotrauma/LocalMods/BlackMagic/sprites/spellpages/spellpage_basic_snarvindur.jpg")
+            end
+            if pages[pageindex][1][1] == 'spellpage_basic_memento' then
+                pageLeftImage.Sprite = Sprite("C:/Program Files (x86)/Steam/steamapps/common/Barotrauma/LocalMods/BlackMagic/sprites/spellpages/spellpage_basic_memento.jpg")
+            elseif pages[pageindex][2][1] == 'spellpage_basic_memento' then
+                pageRightImage.Sprite = Sprite("C:/Program Files (x86)/Steam/steamapps/common/Barotrauma/LocalMods/BlackMagic/sprites/spellpages/spellpage_basic_memento.jpg")
+            end
+            if pages[pageindex][1][1] == 'spellpage_basic_eurus' then
+                pageLeftImage.Sprite = Sprite("C:/Program Files (x86)/Steam/steamapps/common/Barotrauma/LocalMods/BlackMagic/sprites/spellpages/spellpage_basic_eurus.jpg")
+            elseif pages[pageindex][2][1] == 'spellpage_basic_eurus' then
+                pageRightImage.Sprite = Sprite("C:/Program Files (x86)/Steam/steamapps/common/Barotrauma/LocalMods/BlackMagic/sprites/spellpages/spellpage_basic_eurus.jpg")
+            end
+            if pages[pageindex][1][1] == 'spellpage_basic_augere' then
+                pageLeftImage.Sprite = Sprite("C:/Program Files (x86)/Steam/steamapps/common/Barotrauma/LocalMods/BlackMagic/sprites/spellpages/spellpage_basic_augere.jpg")
+            elseif pages[pageindex][2][1] == 'spellpage_basic_augere' then
+                pageRightImage.Sprite = Sprite("C:/Program Files (x86)/Steam/steamapps/common/Barotrauma/LocalMods/BlackMagic/sprites/spellpages/spellpage_basic_augere.jpg")
+            end
+            if pages[pageindex][1][1] == 'spellpage_basic_back' then
+                pageLeftImage.Sprite = Sprite("C:/Program Files (x86)/Steam/steamapps/common/Barotrauma/LocalMods/BlackMagic/sprites/spellpages/spellpage_basic_back.jpg")
+            elseif pages[pageindex][2][1] == 'spellpage_basic_back' then
+                pageRightImage.Sprite = Sprite("C:/Program Files (x86)/Steam/steamapps/common/Barotrauma/LocalMods/BlackMagic/sprites/spellpages/spellpage_basic_back.jpg")
+            end
+
+            if pages[pageindex][1][1] == 'spellpage_amon_crucio' then
+                pageLeftImage.Sprite = Sprite("C:/Program Files (x86)/Steam/steamapps/common/Barotrauma/LocalMods/BlackMagic/sprites/spellpages/spellpage_amon_crucio.jpg")
+            elseif pages[pageindex][2][1] == 'spellpage_amon_crucio' then
+                pageRightImage.Sprite = Sprite("C:/Program Files (x86)/Steam/steamapps/common/Barotrauma/LocalMods/BlackMagic/sprites/spellpages/spellpage_amon_crucio.jpg")
+            end
+            if pages[pageindex][1][1] == 'spellpage_amon_obcillo' then
+                pageLeftImage.Sprite = Sprite("C:/Program Files (x86)/Steam/steamapps/common/Barotrauma/LocalMods/BlackMagic/sprites/spellpages/spellpage_amon_obcillo.jpg")
+            elseif pages[pageindex][2][1] == 'spellpage_amon_obcillo' then
+                pageRightImage.Sprite = Sprite("C:/Program Files (x86)/Steam/steamapps/common/Barotrauma/LocalMods/BlackMagic/sprites/spellpages/spellpage_amon_obcillo.jpg")
+            end
+            if pages[pageindex][1][1] == 'spellpage_amon_nocere' then
+                pageLeftImage.Sprite = Sprite("C:/Program Files (x86)/Steam/steamapps/common/Barotrauma/LocalMods/BlackMagic/sprites/spellpages/spellpage_amon_nocere.jpg")
+            elseif pages[pageindex][2][1] == 'spellpage_amon_nocere' then
+                pageRightImage.Sprite = Sprite("C:/Program Files (x86)/Steam/steamapps/common/Barotrauma/LocalMods/BlackMagic/sprites/spellpages/spellpage_amon_nocere.jpg")
+            end
+            if pages[pageindex][1][1] == 'spellpage_amon_divello' then
+                pageLeftImage.Sprite = Sprite("C:/Program Files (x86)/Steam/steamapps/common/Barotrauma/LocalMods/BlackMagic/sprites/spellpages/spellpage_amon_divello.jpg")
+            elseif pages[pageindex][2][1] == 'spellpage_amon_divello' then
+                pageRightImage.Sprite = Sprite("C:/Program Files (x86)/Steam/steamapps/common/Barotrauma/LocalMods/BlackMagic/sprites/spellpages/spellpage_amon_divello.jpg")
+            end
+            if pages[pageindex][1][1] == 'spellpage_amon_back' then
+                pageLeftImage.Sprite = Sprite("C:/Program Files (x86)/Steam/steamapps/common/Barotrauma/LocalMods/BlackMagic/sprites/spellpages/spellpage_amon_back.jpg")
+            elseif pages[pageindex][2][1] == 'spellpage_amon_back' then
+                pageRightImage.Sprite = Sprite("C:/Program Files (x86)/Steam/steamapps/common/Barotrauma/LocalMods/BlackMagic/sprites/spellpages/spellpage_amon_back.jpg")
+            end
+
+            if pages[pageindex][1][1] == 'spellpage_illu_observe' then
+                pageLeftImage.Sprite = Sprite("C:/Program Files (x86)/Steam/steamapps/common/Barotrauma/LocalMods/BlackMagic/sprites/spellpages/spellpage_illu_observe.jpg")
+            elseif pages[pageindex][2][1] == 'spellpage_illu_observe' then
+                pageRightImage.Sprite = Sprite("C:/Program Files (x86)/Steam/steamapps/common/Barotrauma/LocalMods/BlackMagic/sprites/spellpages/spellpage_illu_observe.jpg")
+            end
+            if pages[pageindex][1][1] == 'spellpage_illu_hystericus' then
+                pageLeftImage.Sprite = Sprite("C:/Program Files (x86)/Steam/steamapps/common/Barotrauma/LocalMods/BlackMagic/sprites/spellpages/spellpage_illu_hystericus.jpg")
+            elseif pages[pageindex][2][1] == 'spellpage_illu_hystericus' then
+                pageRightImage.Sprite = Sprite("C:/Program Files (x86)/Steam/steamapps/common/Barotrauma/LocalMods/BlackMagic/sprites/spellpages/spellpage_illu_hystericus.jpg")
+            end
+            if pages[pageindex][1][1] == 'spellpage_illu_simulacrum' then
+                pageLeftImage.Sprite = Sprite("C:/Program Files (x86)/Steam/steamapps/common/Barotrauma/LocalMods/BlackMagic/sprites/spellpages/spellpage_illu_simulacrum.jpg")
+            elseif pages[pageindex][2][1] == 'spellpage_illu_simulacrum' then
+                pageRightImage.Sprite = Sprite("C:/Program Files (x86)/Steam/steamapps/common/Barotrauma/LocalMods/BlackMagic/sprites/spellpages/spellpage_illu_simulacrum.jpg")
+            end
+            if pages[pageindex][1][1] == 'spellpage_illu_dominus' then
+                pageLeftImage.Sprite = Sprite("C:/Program Files (x86)/Steam/steamapps/common/Barotrauma/LocalMods/BlackMagic/sprites/spellpages/spellpage_illu_dominus.jpg")
+            elseif pages[pageindex][2][1] == 'spellpage_illu_dominus' then
+                pageRightImage.Sprite = Sprite("C:/Program Files (x86)/Steam/steamapps/common/Barotrauma/LocalMods/BlackMagic/sprites/spellpages/spellpage_illu_dominus.jpg")
+            end
+            if pages[pageindex][1][1] == 'spellpage_illu_back' then
+                pageLeftImage.Sprite = Sprite("C:/Program Files (x86)/Steam/steamapps/common/Barotrauma/LocalMods/BlackMagic/sprites/spellpages/spellpage_illu_back.jpg")
+            elseif pages[pageindex][2][1] == 'spellpage_illu_back' then
+                pageRightImage.Sprite = Sprite("C:/Program Files (x86)/Steam/steamapps/common/Barotrauma/LocalMods/BlackMagic/sprites/spellpages/spellpage_illu_back.jpg")
+            end
+
+            if pages[pageindex][1][1] == 'spellpage_godly_percutiens' then
+                pageLeftImage.Sprite = Sprite("C:/Program Files (x86)/Steam/steamapps/common/Barotrauma/LocalMods/BlackMagic/sprites/spellpages/spellpage_godly_percutiens.jpg")
+            elseif pages[pageindex][2][1] == 'spellpage_godly_percutiens' then
+                pageRightImage.Sprite = Sprite("C:/Program Files (x86)/Steam/steamapps/common/Barotrauma/LocalMods/BlackMagic/sprites/spellpages/spellpage_godly_percutiens.jpg")
+            end
+            if pages[pageindex][1][1] == 'spellpage_godly_manus' then
+                pageLeftImage.Sprite = Sprite("C:/Program Files (x86)/Steam/steamapps/common/Barotrauma/LocalMods/BlackMagic/sprites/spellpages/spellpage_godly_manus.jpg")
+            elseif pages[pageindex][2][1] == 'spellpage_godly_manus' then
+                pageRightImage.Sprite = Sprite("C:/Program Files (x86)/Steam/steamapps/common/Barotrauma/LocalMods/BlackMagic/sprites/spellpages/spellpage_godly_manus.jpg")
+            end
+            if pages[pageindex][1][1] == 'spellpage_godly_sanguine' then
+                pageLeftImage.Sprite = Sprite("C:/Program Files (x86)/Steam/steamapps/common/Barotrauma/LocalMods/BlackMagic/sprites/spellpages/spellpage_godly_sanguine.jpg")
+            elseif pages[pageindex][2][1] == 'spellpage_godly_sanguine' then
+                pageRightImage.Sprite = Sprite("C:/Program Files (x86)/Steam/steamapps/common/Barotrauma/LocalMods/BlackMagic/sprites/spellpages/spellpage_godly_sanguine.jpg")
+            end
+            if pages[pageindex][1][1] == 'spellpage_godly_exemplum' then
+                pageLeftImage.Sprite = Sprite("C:/Program Files (x86)/Steam/steamapps/common/Barotrauma/LocalMods/BlackMagic/sprites/spellpages/spellpage_godly_exemplum.jpg")
+            elseif pages[pageindex][2][1] == 'spellpage_godly_exemplum' then
+                pageRightImage.Sprite = Sprite("C:/Program Files (x86)/Steam/steamapps/common/Barotrauma/LocalMods/BlackMagic/sprites/spellpages/spellpage_godly_exemplum.jpg")
+            end
+            if pages[pageindex][1][1] == 'spellpage_godly_trabem' then
+                pageLeftImage.Sprite = Sprite("C:/Program Files (x86)/Steam/steamapps/common/Barotrauma/LocalMods/BlackMagic/sprites/spellpages/spellpage_godly_trabem.jpg")
+            elseif pages[pageindex][2][1] == 'spellpage_godly_trabem' then
+                pageRightImage.Sprite = Sprite("C:/Program Files (x86)/Steam/steamapps/common/Barotrauma/LocalMods/BlackMagic/sprites/spellpages/spellpage_godly_trabem.jpg")
+            end
+            if pages[pageindex][1][1] == 'spellpage_godly_nuclei' then
+                pageLeftImage.Sprite = Sprite("C:/Program Files (x86)/Steam/steamapps/common/Barotrauma/LocalMods/BlackMagic/sprites/spellpages/spellpage_godly_nuclei.jpg")
+            elseif pages[pageindex][2][1] == 'spellpage_godly_nuclei' then
+                pageRightImage.Sprite = Sprite("C:/Program Files (x86)/Steam/steamapps/common/Barotrauma/LocalMods/BlackMagic/sprites/spellpages/spellpage_godly_nuclei.jpg")
+            end
+            if pages[pageindex][1][1] == 'spellpage_godly_back' then
+                pageLeftImage.Sprite = Sprite("C:/Program Files (x86)/Steam/steamapps/common/Barotrauma/LocalMods/BlackMagic/sprites/spellpages/spellpage_godly_back.jpg")
+            elseif pages[pageindex][2][1] == 'spellpage_godly_back' then
+                pageRightImage.Sprite = Sprite("C:/Program Files (x86)/Steam/steamapps/common/Barotrauma/LocalMods/BlackMagic/sprites/spellpages/spellpage_godly_back.jpg")
+            end
         end
 
         function castspell()
@@ -1223,6 +1694,7 @@ if SERVER then
     local rightcastPrefab = AfflictionPrefab.Prefabs["rightcast"]
     local spellcastingPrefab = AfflictionPrefab.Prefabs["spellcasting"]
     local manashieldPrefab = AfflictionPrefab.Prefabs["manashield"]
+    local learntsomethingPrefab = AfflictionPrefab.Prefabs["learntsomething"]
 
     local ignisPrefab = ItemPrefab.GetItemPrefab("ignis")
     local sagittaPrefab = ItemPrefab.GetItemPrefab("sagitta")
@@ -1365,7 +1837,7 @@ if SERVER then
         ESENNWNE = "Trickstus",
         ENEENW = "Restituo",
         ESE = "Armis",
-        ESSEENNESSSW = "Velo",
+        ESSEENNENWS = "Velo",
         ENESSWSE = "Telorum",
         EESWSEENN = "Memento",
         ENEES = "Snarvindur",
@@ -1378,20 +1850,20 @@ if SERVER then
         
         NENWWSWNNE = "Percutiens",
         NWNNESEENESS = "Manus Dei",
-        NNWSWNNEEESENNENWWSS = "Sanguine Restituo",
+        NNWSWNNEEESENNWNWWSE = "Sanguine Restituo",
         NWWNENWWSWNNNEESEN = "Exemplum",
         NEENESENNWWNWSWSWNNNENNWNEEESE = "Trabem Mortis",
         NNESENNWWSWNNWNEES = "Nuclei Ruina",
 
         SESW = "Cruciatus",
-        SWWSEN = "Obcillo",
-        SSENEES = "Nocere",
-        SEESWSWWN = "Divello",
+        SWSEEN = "Obcillo",
+        SSENESW = "Nocere",
+        SEESWSWN = "Divello",
 
         SSE = "Observe",
         SWSEE = "Hystericus",
         SESENES = "Simulacrum",
-        SSWSESENNW = "Dominus",
+        SSWSEENENW = "Dominus",
     }
 
     local riddles = {
@@ -1408,6 +1880,8 @@ if SERVER then
     for key, value in pairs(spells) do
         print(key, value)
     end 
+
+    local talentspellunlockerticks = 0
 
     local stoptempodecay = {}
 
@@ -1573,7 +2047,7 @@ if SERVER then
             if recievedspell ~= '' then
 
                 for key, value in pairs(spells) do
-                    if recievedspell == key then
+                    if recievedspell == key and character.Info.GetSavedStatValue(StatTypes.None, "spell_" .. value) == 1 then
                         local neuroplasticity = character.HasTalent('neuroplasticity')
                         print(value)
                         local spelltype = recievedspell:sub(1, 1)
@@ -2585,6 +3059,43 @@ if SERVER then
         end
     end)
 
+    Hook.Add("think", "talentspellunlocker", function ()
+        talentspellunlockerticks = talentspellunlockerticks + 1
+        if talentspellunlockerticks < 100 then return end
+        talentspellunlockerticks = 0
+
+        for _, characters in pairs(Character.CharacterList) do
+            if characters.IsHumanoid and characters.IsPlayer == true then
+                if characters.HasTalent("amon_reckless") and characters.Info.GetSavedStatValue(StatTypes.None, "spell_Cruciatus") == 0 then
+                    characters.Info.ChangeSavedStatValue(StatTypes.None, 1, "spell_Cruciatus", true, 1, true)
+                    characters.CharacterHealth.ApplyAffliction(characters.AnimController.GetLimb(LimbType.Torso), learntsomethingPrefab.Instantiate(1))
+                elseif characters.HasTalent("amon_selfsufficient") and characters.Info.GetSavedStatValue(StatTypes.None, "spell_Obcillo") == 0 then
+                    characters.Info.ChangeSavedStatValue(StatTypes.None, 1, "spell_Obcillo", true, 1, true)
+                    characters.CharacterHealth.ApplyAffliction(characters.AnimController.GetLimb(LimbType.Torso), learntsomethingPrefab.Instantiate(1))
+                elseif characters.HasTalent("amon_nightlord") and characters.Info.GetSavedStatValue(StatTypes.None, "spell_Nocere") == 0 then
+                    characters.Info.ChangeSavedStatValue(StatTypes.None, 1, "spell_Nocere", true, 1, true)
+                    characters.CharacterHealth.ApplyAffliction(characters.AnimController.GetLimb(LimbType.Torso), learntsomethingPrefab.Instantiate(1))
+                elseif characters.HasTalent("amon_jovianbloodline") and characters.Info.GetSavedStatValue(StatTypes.None, "spell_Divello") == 0 then
+                    characters.Info.ChangeSavedStatValue(StatTypes.None, 1, "spell_Divello", true, 1, true)
+                    characters.CharacterHealth.ApplyAffliction(characters.AnimController.GetLimb(LimbType.Torso), learntsomethingPrefab.Instantiate(1))
+
+                elseif characters.HasTalent("illusionist_masterofthecraft") and characters.Info.GetSavedStatValue(StatTypes.None, "spell_Observe") == 0 then
+                    characters.Info.ChangeSavedStatValue(StatTypes.None, 1, "spell_Observe", true, 1, true)
+                    characters.CharacterHealth.ApplyAffliction(characters.AnimController.GetLimb(LimbType.Torso), learntsomethingPrefab.Instantiate(1))
+                elseif characters.HasTalent("illusionist_strongmind") and characters.Info.GetSavedStatValue(StatTypes.None, "spell_Hystericus") == 0 then
+                    characters.Info.ChangeSavedStatValue(StatTypes.None, 1, "spell_Hystericus", true, 1, true)
+                    characters.CharacterHealth.ApplyAffliction(characters.AnimController.GetLimb(LimbType.Torso), learntsomethingPrefab.Instantiate(1))
+                elseif characters.HasTalent("illusionist_forgettable") and characters.Info.GetSavedStatValue(StatTypes.None, "spell_Simulacrum") == 0 then
+                    characters.Info.ChangeSavedStatValue(StatTypes.None, 1, "spell_Simulacrum", true, 1, true)
+                    characters.CharacterHealth.ApplyAffliction(characters.AnimController.GetLimb(LimbType.Torso), learntsomethingPrefab.Instantiate(1))
+                elseif characters.HasTalent("illusionist_mindsoothe") and characters.Info.GetSavedStatValue(StatTypes.None, "spell_Dominus") == 0 then
+                    characters.Info.ChangeSavedStatValue(StatTypes.None, 1, "spell_Dominus", true, 1, true)
+                    characters.CharacterHealth.ApplyAffliction(characters.AnimController.GetLimb(LimbType.Torso), learntsomethingPrefab.Instantiate(1))
+                end
+            end
+        end
+    end)
+
     Hook.Add("think", "exemplumspell", function ()
 
         for _, characters in pairs(Character.CharacterList) do
@@ -3059,6 +3570,15 @@ if SERVER then
 
             end)
         end
+    end)
+
+    Hook.Add("hook_learnscroll", function(effect, deltaTime, item, targets, worldPosition, element)
+        local student = item.ParentInventory.Owner
+        
+        local learntspell = element.GetAttributeString("custom", "default value")
+        student.Info.ChangeSavedStatValue(StatTypes.None, 1, "spell_" .. learntspell, true, 1, true)
+        student.CharacterHealth.ApplyAffliction(student.AnimController.GetLimb(LimbType.Torso), learntsomethingPrefab.Instantiate(1))
+        print(student.Info.GetSavedStatValue(StatTypes.None, "spell_" .. learntspell))
     end)
 
     Hook.Add("eurushook", function(effect, deltaTime, item, targets, worldPosition, element)
