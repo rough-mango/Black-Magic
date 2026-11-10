@@ -8,6 +8,7 @@
   <Afflictions file="%ModDir%/xml/afflictions.xml" />
   <Item file="%ModDir%/xml/spells.xml" />
   <Item file="%ModDir%/xml/items.xml" />
+  <Item file="%ModDir%/xml/relics.xml" />
   <Jobs file="%ModDir%/xml/magejob.xml" />
   <TalentTrees file="%ModDir%/xml/talents/talenttrees.xml" />
   <Talents file="%ModDir%/xml/talents/talents.xml" />
@@ -19,4 +20,7 @@
   <Structure file="%ModDir%/structure.xml" />
   <BeaconStation file="%ModDir%/./headspace.sub" />
   <Particles file="%ModDir%/xml/particleprefab.xml" />
+  <UIStyle file="%ModDir%/style.xml" />
+  <Item file="%ModDir%/xml/genetics.xml" />
+  <Item file="%ModDir%/xml/clothing.xml" />
 </contentpackage>

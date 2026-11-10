@@ -46,4 +46,7 @@
     <talentdescription.illusionist_forgettable>After being ragdolled for [number] seconds, turn [invisible]. Unlocks the spell [spell].</talentdescription.illusionist_forgettable>
     <talentname.illusionist_mindsoothe>Illusionist: Mindsoothe</talentname.illusionist_mindsoothe>
     <talentdescription.illusionist_mindsoothe>[reduce] the psychosis of nearby crewmembers. Unlocks the spell [spell].</talentdescription.illusionist_mindsoothe>
+
+    <entitydescription.philostone>"Every magician's favourite stone\n Fought over to the bone\n Mined from a rock long since gone\n Hid by a mage who's power shone."</entitydescription.philostone>
+    <entitydescription.riftgem>"Mythological Magic, Issue 23: The Rift Gem.\nThis magical gemstone is said to grant the user the ability to open a 'Gate'. Nigh-instant transmission allowing for vast distances travelled just by uttering the location's name, although the user must recite a chant for safe travel. Many mages speculate that neither the rift gem nor 'Gate' actually exists, but Between you and me, I believe it's out there, somewhere!"</entitydescription.riftgem>
 </infotexts>

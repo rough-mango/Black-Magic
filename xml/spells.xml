@@ -1340,8 +1340,16 @@
     <Holdable slots="RightHand" controlpose="false" aimpos="40,0" handle2="0,0" msg="ItemMsgPickUpSelect" >
         <StatusEffect type="OnUse" target="This,Character" >
           <Conditional manashield="eq 0" />
-          <ParticleEmitter particle="psychosisfx" scalemultiplier="0.1,0.1" anglemax="360" emitinterval="0.01" particleamount="20" particlespersecond="100"/>
           <Sound file="%ModDir%/sounds/shield-close.ogg" loop="true" volume="3" dontmuffle="false" />
+        </StatusEffect>
+
+        <StatusEffect type="OnUse" target="This,Character" >
+          <Conditional philostonestat="eq 0" />
+          <ParticleEmitter particle="psychosisfx" scalemultiplier="0.1,0.1" anglemax="360" emitinterval="0.01" particleamount="20" particlespersecond="100"/>
+        </StatusEffect>
+        <StatusEffect type="OnUse" target="This,Character" >
+          <Conditional philostonestat="gt 0" />
+          <ParticleEmitter particle="psychosisfx" scalemultiplier="0.1,0.1" anglemax="360" emitinterval="0.01" particleamount="20" particlespersecond="100" colormultiplier="255,0,0,255"/>
         </StatusEffect>
 
         <StatusEffect type="OnUse" target="Character" SpeedMultiplier="0" setvalue="true" >

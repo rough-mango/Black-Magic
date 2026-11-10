@@ -408,6 +408,94 @@
     </Affliction>
 
     <Affliction
+        identifier="philostonestat"
+        type="slow" 
+        limbspecific="false" 
+        indicatorlimb="Torso" 
+        activationthreshold="0" 
+        showiconthreshold="1000" 
+        showinhealthscannerthreshold="1000" 
+        maxstrength="4">
+        <icon texture="%ModDir%/sprites/Afflictions.png" sourcerect="768,0,128,128" origin="0,0"/>
+        <Effect minstrength="3" maxstrength="4" strengthchange="-999" />
+        <Effect minstrength="0" maxstrength="2"  />
+    </Affliction>
+
+    <Affliction
+        identifier="riftgemresponse"
+        type="slow" 
+        limbspecific="false" 
+        indicatorlimb="Torso" 
+        activationthreshold="0" 
+        showiconthreshold="1000" 
+        showinhealthscannerthreshold="1000" 
+        maxstrength="1">
+        <icon texture="%ModDir%/sprites/Afflictions.png" sourcerect="768,0,128,128" origin="0,0"/>
+        <Effect minstrength="0" maxstrength="1" strengthchange="-1"/>
+    </Affliction>
+
+    <Affliction
+      identifier="rushmode"
+      type="haste"
+      isbuff="true"
+      limbspecific="false"
+      maxstrength="3">
+      <Effect minstrength="2" maxstrength="3" strengthchange="-999">
+      </Effect>
+      <Effect minstrength="0" maxstrength="1">
+      </Effect>
+      <icon texture="Content/UI/MainIconsAtlas.png" sourcerect="128,896,128,128" color="10,193,114,255" origin="0,0"/>
+    </Affliction>
+
+    <Affliction
+        identifier="spiderteleport"
+        type="slow" 
+        limbspecific="false" 
+        indicatorlimb="Torso" 
+        activationthreshold="0" 
+        showiconthreshold="1000" 
+        showinhealthscannerthreshold="1000" 
+        maxstrength="1">
+        <icon texture="%ModDir%/sprites/Afflictions.png" sourcerect="768,0,128,128" origin="0,0"/>
+        <Effect minstrength="0" maxstrength="1" strengthchange="-1">
+          <StatusEffect type="Always" target="Character" targetlimbs="Head" SpeedMultiplier="-10" setvalue="true" >
+            <ParticleEmitter particle="exemplum1" AngleMax="360" ScaleMultiplier="0.9,0.9" ParticleAmount="1" ParticlesPerSecond="1" CopyEntityAngle="True" CopyTargetAngle="True" ColorMultiplier="255,255,255,255" />
+          </StatusEffect>
+          <StatusEffect type="Always" target="Character" targetlimbs="Torso" >
+            <ParticleEmitter particle="exemplum1" AngleMax="360" ScaleMultiplier="0.9,0.9" ParticleAmount="1" ParticlesPerSecond="1" CopyEntityAngle="True" CopyTargetAngle="True" ColorMultiplier="255,255,255,255" />
+          </StatusEffect>
+          <StatusEffect type="Always" target="Character" targetlimbs="LeftLeg" >
+            <ParticleEmitter particle="exemplum1" AngleMax="360" ScaleMultiplier="0.9,0.9" ParticleAmount="1" ParticlesPerSecond="1" CopyEntityAngle="True" CopyTargetAngle="True" ColorMultiplier="255,255,255,255" />
+          </StatusEffect>
+        </Effect>
+    </Affliction>
+
+    <Affliction name="Genetic Material: Verity" identifier="verity_gene_effect" nameidentifier="afflictionname.verity_gene_effect" type="geneticmaterialbuff" limbspecific="false" indicatorlimb="Head" hideiconafterdelay="true" showiconthreshold="0" showinhealthscannerthreshold="1000" treatmentthreshold="100" maxstrength="100" iconcolors="0,220,255;35,255,205;90,255,255">
+      <Effect minstrength="0" maxstrength="100" minbodytint="255,255,255,255" maxbodytint="255,255,255,255"/>
+      <icon texture="%ModDir%/sprites/Afflictions.png" sourcerect="768,0,128,128" origin="0,0"/>
+    </Affliction>
+
+    <Affliction
+        identifier="lannisamuletimmunity"
+        type="slow" 
+        isbuff="true"
+        limbspecific="false" 
+        indicatorlimb="Torso" 
+        activationthreshold="0" 
+        showiconthreshold="0" 
+        showinhealthscannerthreshold="0" 
+        maxstrength="4">
+        <icon texture="%ModDir%/sprites/Afflictions.png" sourcerect="768,0,128,128" origin="0,0"/>
+        <Effect minstrength="0" maxstrength="4" strengthchange="-1" MinResistance="0.7" MaxResistance="0.7" resistancefor="damage">
+          <StatusEffect target="Character">
+            <ReduceAffliction type="oxygenlow" amount="999" />
+            <ReduceAffliction type="poison" amount="999" />
+            <ReduceAffliction type="burn" amount="999" />
+          </StatusEffect>
+        </Effect>
+    </Affliction>
+
+    <Affliction
         identifier="learntsomething"
         type="slow" 
         limbspecific="false" 

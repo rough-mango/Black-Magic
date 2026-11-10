@@ -533,8 +533,10 @@
     </ConnectionPanel>
   </Item>
 
-  <Item name="Scroll of Ignis" identifier="scroll_ignis" category="Misc" Tags="smallitem,traitorguidelinesforsecurity" cargocontaineridentifier="metalcrate" scale="0.5" impactsoundtag="impact_soft">
-    <PreferredContainer primary="secarmcab,crewcab" secondary="locker" notpvp="true" />
+  <Item name="Scroll of Ignis" identifier="scroll_ignis" category="Misc" Tags="smallitem" cargocontaineridentifier="metalcrate" scale="0.5" impactsoundtag="impact_soft">
+    <PreferredContainer secondary="supplycab" amount="1" spawnprobability="0.02"/>
+    <PreferredContainer secondary="researchcontainer" amount="1" spawnprobability="0.1"/>
+    <PreferredContainer secondary="wrecksecarmcab,abandonedsecarmcab,piratesecarmcab,outpostsecarmcab" amount="1" spawnprobability="0.05" />
     <InventoryIcon texture="Content/Map/Outposts/Art/FactionItems.png" sourcerect="218,195,37,55" origin="0.5,0.5" />
     <Sprite texture="Content/Map/Outposts/Art/FactionItems.png" sourcerect="367,194,12,44"  origin="0.5,0.5" depth="0.8" />
     <Body width="35" height="40" density="8" />
@@ -550,8 +552,10 @@
     </CustomInterface>
   </Item>
 
-  <Item name="Scroll of Sagitta" identifier="scroll_sagitta" category="Misc" Tags="smallitem,traitorguidelinesforsecurity" cargocontaineridentifier="metalcrate" scale="0.5" impactsoundtag="impact_soft">
-    <PreferredContainer primary="secarmcab,crewcab" secondary="locker" notpvp="true" />
+  <Item name="Scroll of Sagitta" identifier="scroll_sagitta" category="Misc" Tags="smallitem" cargocontaineridentifier="metalcrate" scale="0.5" impactsoundtag="impact_soft">
+    <PreferredContainer secondary="supplycab" amount="1" spawnprobability="0.02"/>
+    <PreferredContainer secondary="researchcontainer" amount="1" spawnprobability="0.1"/>
+    <PreferredContainer secondary="wrecksecarmcab,abandonedsecarmcab,piratesecarmcab,outpostsecarmcab" amount="1" spawnprobability="0.05" />
     <InventoryIcon texture="Content/Map/Outposts/Art/FactionItems.png" sourcerect="218,195,37,55" origin="0.5,0.5" />
     <Sprite texture="Content/Map/Outposts/Art/FactionItems.png" sourcerect="367,194,12,44"  origin="0.5,0.5" depth="0.8" />
     <Body width="35" height="40" density="8" />
@@ -567,8 +571,10 @@
     </CustomInterface>
   </Item>
 
-  <Item name="Scroll of Trickstus" identifier="scroll_trickstus" category="Misc" Tags="smallitem,traitorguidelinesforsecurity" cargocontaineridentifier="metalcrate" scale="0.5" impactsoundtag="impact_soft">
-    <PreferredContainer primary="secarmcab,crewcab" secondary="locker" notpvp="true" />
+  <Item name="Scroll of Trickstus" identifier="scroll_trickstus" category="Misc" Tags="smallitem" cargocontaineridentifier="metalcrate" scale="0.5" impactsoundtag="impact_soft">
+    <PreferredContainer secondary="supplycab" amount="1" spawnprobability="0.02"/>
+    <PreferredContainer secondary="researchcontainer" amount="1" spawnprobability="0.1"/>
+    <PreferredContainer secondary="wrecksecarmcab,abandonedsecarmcab,piratesecarmcab,outpostsecarmcab" amount="1" spawnprobability="0.05" />
     <InventoryIcon texture="Content/Map/Outposts/Art/FactionItems.png" sourcerect="218,195,37,55" origin="0.5,0.5" />
     <Sprite texture="Content/Map/Outposts/Art/FactionItems.png" sourcerect="367,194,12,44"  origin="0.5,0.5" depth="0.8" />
     <Body width="35" height="40" density="8" />
@@ -584,8 +590,10 @@
     </CustomInterface>
   </Item>
 
-  <Item name="Scroll of Armis" identifier="scroll_armis" category="Misc" Tags="smallitem,traitorguidelinesforsecurity" cargocontaineridentifier="metalcrate" scale="0.5" impactsoundtag="impact_soft">
-    <PreferredContainer primary="secarmcab,crewcab" secondary="locker" notpvp="true" />
+  <Item name="Scroll of Armis" identifier="scroll_armis" category="Misc" Tags="smallitem" cargocontaineridentifier="metalcrate" scale="0.5" impactsoundtag="impact_soft">
+    <PreferredContainer secondary="supplycab" amount="1" spawnprobability="0.02"/>
+    <PreferredContainer secondary="researchcontainer" amount="1" spawnprobability="0.1"/>
+    <PreferredContainer secondary="wrecksecarmcab,abandonedsecarmcab,piratesecarmcab,outpostsecarmcab" amount="1" spawnprobability="0.05" />
     <InventoryIcon texture="Content/Map/Outposts/Art/FactionItems.png" sourcerect="218,195,37,55" origin="0.5,0.5" />
     <Sprite texture="Content/Map/Outposts/Art/FactionItems.png" sourcerect="367,194,12,44"  origin="0.5,0.5" depth="0.8" />
     <Body width="35" height="40" density="8" />
@@ -601,8 +609,10 @@
     </CustomInterface>
   </Item>
 
-  <Item name="Scroll of Telorum" identifier="scroll_telorum" category="Misc" Tags="smallitem,traitorguidelinesforsecurity" cargocontaineridentifier="metalcrate" scale="0.5" impactsoundtag="impact_soft">
-    <PreferredContainer primary="secarmcab,crewcab" secondary="locker" notpvp="true" />
+  <Item name="Scroll of Telorum" identifier="scroll_telorum" category="Misc" Tags="smallitem" cargocontaineridentifier="metalcrate" scale="0.5" impactsoundtag="impact_soft">
+    <PreferredContainer secondary="supplycab" amount="1" spawnprobability="0.02"/>
+    <PreferredContainer secondary="researchcontainer" amount="1" spawnprobability="0.1"/>
+    <PreferredContainer secondary="wrecksecarmcab,abandonedsecarmcab,piratesecarmcab,outpostsecarmcab" amount="1" spawnprobability="0.05" />
     <InventoryIcon texture="Content/Map/Outposts/Art/FactionItems.png" sourcerect="218,195,37,55" origin="0.5,0.5" />
     <Sprite texture="Content/Map/Outposts/Art/FactionItems.png" sourcerect="367,194,12,44"  origin="0.5,0.5" depth="0.8" />
     <Body width="35" height="40" density="8" />
@@ -618,8 +628,10 @@
     </CustomInterface>
   </Item>
 
-  <Item name="Scroll of Velo" identifier="scroll_velo" category="Misc" Tags="smallitem,traitorguidelinesforsecurity" cargocontaineridentifier="metalcrate" scale="0.5" impactsoundtag="impact_soft">
-    <PreferredContainer primary="secarmcab,crewcab" secondary="locker" notpvp="true" />
+  <Item name="Scroll of Velo" identifier="scroll_velo" category="Misc" Tags="smallitem" cargocontaineridentifier="metalcrate" scale="0.5" impactsoundtag="impact_soft">
+    <PreferredContainer secondary="supplycab" amount="1" spawnprobability="0.02"/>
+    <PreferredContainer secondary="researchcontainer" amount="1" spawnprobability="0.1"/>
+    <PreferredContainer secondary="wrecksecarmcab,abandonedsecarmcab,piratesecarmcab,outpostsecarmcab" amount="1" spawnprobability="0.05" />
     <InventoryIcon texture="Content/Map/Outposts/Art/FactionItems.png" sourcerect="218,195,37,55" origin="0.5,0.5" />
     <Sprite texture="Content/Map/Outposts/Art/FactionItems.png" sourcerect="367,194,12,44"  origin="0.5,0.5" depth="0.8" />
     <Body width="35" height="40" density="8" />
@@ -635,8 +647,10 @@
     </CustomInterface>
   </Item>
 
-  <Item name="Scroll of Restituo" identifier="scroll_restituo" category="Misc" Tags="smallitem,traitorguidelinesforsecurity" cargocontaineridentifier="metalcrate" scale="0.5" impactsoundtag="impact_soft">
-    <PreferredContainer primary="secarmcab,crewcab" secondary="locker" notpvp="true" />
+  <Item name="Scroll of Restituo" identifier="scroll_restituo" category="Misc" Tags="smallitem" cargocontaineridentifier="metalcrate" scale="0.5" impactsoundtag="impact_soft">
+    <PreferredContainer secondary="supplycab" amount="1" spawnprobability="0.02"/>
+    <PreferredContainer secondary="researchcontainer" amount="1" spawnprobability="0.1"/>
+    <PreferredContainer secondary="wrecksecarmcab,abandonedsecarmcab,piratesecarmcab,outpostsecarmcab" amount="1" spawnprobability="0.05" />
     <InventoryIcon texture="Content/Map/Outposts/Art/FactionItems.png" sourcerect="218,195,37,55" origin="0.5,0.5" />
     <Sprite texture="Content/Map/Outposts/Art/FactionItems.png" sourcerect="367,194,12,44"  origin="0.5,0.5" depth="0.8" />
     <Body width="35" height="40" density="8" />
@@ -652,8 +666,10 @@
     </CustomInterface>
   </Item>
 
-  <Item name="Scroll of Snarvindur" identifier="scroll_snarvindur" category="Misc" Tags="smallitem,traitorguidelinesforsecurity" cargocontaineridentifier="metalcrate" scale="0.5" impactsoundtag="impact_soft">
-    <PreferredContainer primary="secarmcab,crewcab" secondary="locker" notpvp="true" />
+  <Item name="Scroll of Snarvindur" identifier="scroll_snarvindur" category="Misc" Tags="smallitem" cargocontaineridentifier="metalcrate" scale="0.5" impactsoundtag="impact_soft">
+    <PreferredContainer secondary="supplycab" amount="1" spawnprobability="0.02"/>
+    <PreferredContainer secondary="researchcontainer" amount="1" spawnprobability="0.1"/>
+    <PreferredContainer secondary="wrecksecarmcab,abandonedsecarmcab,piratesecarmcab,outpostsecarmcab" amount="1" spawnprobability="0.05" />
     <InventoryIcon texture="Content/Map/Outposts/Art/FactionItems.png" sourcerect="218,195,37,55" origin="0.5,0.5" />
     <Sprite texture="Content/Map/Outposts/Art/FactionItems.png" sourcerect="367,194,12,44"  origin="0.5,0.5" depth="0.8" />
     <Body width="35" height="40" density="8" />
@@ -669,8 +685,10 @@
     </CustomInterface>
   </Item>
 
-  <Item name="Scroll of Memento" identifier="scroll_memento" category="Misc" Tags="smallitem,traitorguidelinesforsecurity" cargocontaineridentifier="metalcrate" scale="0.5" impactsoundtag="impact_soft">
-    <PreferredContainer primary="secarmcab,crewcab" secondary="locker" notpvp="true" />
+  <Item name="Scroll of Memento" identifier="scroll_memento" category="Misc" Tags="smallitem" cargocontaineridentifier="metalcrate" scale="0.5" impactsoundtag="impact_soft">
+    <PreferredContainer secondary="supplycab" amount="1" spawnprobability="0.02"/>
+    <PreferredContainer secondary="researchcontainer" amount="1" spawnprobability="0.1"/>
+    <PreferredContainer secondary="wrecksecarmcab,abandonedsecarmcab,piratesecarmcab,outpostsecarmcab" amount="1" spawnprobability="0.05" />
     <InventoryIcon texture="Content/Map/Outposts/Art/FactionItems.png" sourcerect="218,195,37,55" origin="0.5,0.5" />
     <Sprite texture="Content/Map/Outposts/Art/FactionItems.png" sourcerect="367,194,12,44"  origin="0.5,0.5" depth="0.8" />
     <Body width="35" height="40" density="8" />
@@ -686,8 +704,10 @@
     </CustomInterface>
   </Item>
 
-  <Item name="Scroll of Eurus" identifier="scroll_eurus" category="Misc" Tags="smallitem,traitorguidelinesforsecurity" cargocontaineridentifier="metalcrate" scale="0.5" impactsoundtag="impact_soft">
-    <PreferredContainer primary="secarmcab,crewcab" secondary="locker" notpvp="true" />
+  <Item name="Scroll of Eurus" identifier="scroll_eurus" category="Misc" Tags="smallitem" cargocontaineridentifier="metalcrate" scale="0.5" impactsoundtag="impact_soft">
+    <PreferredContainer secondary="supplycab" amount="1" spawnprobability="0.02"/>
+    <PreferredContainer secondary="researchcontainer" amount="1" spawnprobability="0.1"/>
+    <PreferredContainer secondary="wrecksecarmcab,abandonedsecarmcab,piratesecarmcab,outpostsecarmcab" amount="1" spawnprobability="0.05" />
     <InventoryIcon texture="Content/Map/Outposts/Art/FactionItems.png" sourcerect="218,195,37,55" origin="0.5,0.5" />
     <Sprite texture="Content/Map/Outposts/Art/FactionItems.png" sourcerect="367,194,12,44"  origin="0.5,0.5" depth="0.8" />
     <Body width="35" height="40" density="8" />
@@ -703,8 +723,10 @@
     </CustomInterface>
   </Item>
 
-  <Item name="Scroll of Augere" identifier="scroll_augere" category="Misc" Tags="smallitem,traitorguidelinesforsecurity" cargocontaineridentifier="metalcrate" scale="0.5" impactsoundtag="impact_soft">
-    <PreferredContainer primary="secarmcab,crewcab" secondary="locker" notpvp="true" />
+  <Item name="Scroll of Augere" identifier="scroll_augere" category="Misc" Tags="smallitem" cargocontaineridentifier="metalcrate" scale="0.5" impactsoundtag="impact_soft">
+    <PreferredContainer secondary="supplycab" amount="1" spawnprobability="0.02"/>
+    <PreferredContainer secondary="researchcontainer" amount="1" spawnprobability="0.1"/>
+    <PreferredContainer secondary="wrecksecarmcab,abandonedsecarmcab,piratesecarmcab,outpostsecarmcab" amount="1" spawnprobability="0.05" />
     <InventoryIcon texture="Content/Map/Outposts/Art/FactionItems.png" sourcerect="218,195,37,55" origin="0.5,0.5" />
     <Sprite texture="Content/Map/Outposts/Art/FactionItems.png" sourcerect="367,194,12,44"  origin="0.5,0.5" depth="0.8" />
     <Body width="35" height="40" density="8" />
@@ -720,7 +742,7 @@
     </CustomInterface>
   </Item>
 
-  <Item name="Scroll of Percutiens" identifier="scroll_percutiens" category="Misc" Tags="smallitem,traitorguidelinesforsecurity" cargocontaineridentifier="metalcrate" scale="0.5" impactsoundtag="impact_soft">
+  <Item name="Scroll of Percutiens" identifier="scroll_percutiens" category="Misc" Tags="smallitem" cargocontaineridentifier="metalcrate" scale="0.5" impactsoundtag="impact_soft">
     <PreferredContainer primary="secarmcab,crewcab" secondary="locker" notpvp="true" />
     <InventoryIcon texture="Content/Map/Outposts/Art/FactionItems.png" sourcerect="218,195,37,55" origin="0.5,0.5" />
     <Sprite texture="Content/Map/Outposts/Art/FactionItems.png" sourcerect="367,194,12,44"  origin="0.5,0.5" depth="0.8" />
@@ -737,7 +759,7 @@
     </CustomInterface>
   </Item>
 
-  <Item name="Scroll of Manus Dei" identifier="scroll_manusdei" category="Misc" Tags="smallitem,traitorguidelinesforsecurity" cargocontaineridentifier="metalcrate" scale="0.5" impactsoundtag="impact_soft">
+  <Item name="Scroll of Manus Dei" identifier="scroll_manusdei" category="Misc" Tags="smallitem" cargocontaineridentifier="metalcrate" scale="0.5" impactsoundtag="impact_soft">
     <PreferredContainer primary="secarmcab,crewcab" secondary="locker" notpvp="true" />
     <InventoryIcon texture="Content/Map/Outposts/Art/FactionItems.png" sourcerect="218,195,37,55" origin="0.5,0.5" />
     <Sprite texture="Content/Map/Outposts/Art/FactionItems.png" sourcerect="367,194,12,44"  origin="0.5,0.5" depth="0.8" />
@@ -754,7 +776,7 @@
     </CustomInterface>
   </Item>
 
-  <Item name="Scroll of Sanguine Restituo" identifier="scroll_sanguinerestituo" category="Misc" Tags="smallitem,traitorguidelinesforsecurity" cargocontaineridentifier="metalcrate" scale="0.5" impactsoundtag="impact_soft">
+  <Item name="Scroll of Sanguine Restituo" identifier="scroll_sanguinerestituo" category="Misc" Tags="smallitem" cargocontaineridentifier="metalcrate" scale="0.5" impactsoundtag="impact_soft">
     <PreferredContainer primary="secarmcab,crewcab" secondary="locker" notpvp="true" />
     <InventoryIcon texture="Content/Map/Outposts/Art/FactionItems.png" sourcerect="218,195,37,55" origin="0.5,0.5" />
     <Sprite texture="Content/Map/Outposts/Art/FactionItems.png" sourcerect="367,194,12,44"  origin="0.5,0.5" depth="0.8" />
@@ -771,7 +793,7 @@
     </CustomInterface>
   </Item>
 
-  <Item name="Scroll of Exemplum" identifier="scroll_exemplum" category="Misc" Tags="smallitem,traitorguidelinesforsecurity" cargocontaineridentifier="metalcrate" scale="0.5" impactsoundtag="impact_soft">
+  <Item name="Scroll of Exemplum" identifier="scroll_exemplum" category="Misc" Tags="smallitem" cargocontaineridentifier="metalcrate" scale="0.5" impactsoundtag="impact_soft">
     <PreferredContainer primary="secarmcab,crewcab" secondary="locker" notpvp="true" />
     <InventoryIcon texture="Content/Map/Outposts/Art/FactionItems.png" sourcerect="218,195,37,55" origin="0.5,0.5" />
     <Sprite texture="Content/Map/Outposts/Art/FactionItems.png" sourcerect="367,194,12,44"  origin="0.5,0.5" depth="0.8" />
@@ -788,7 +810,7 @@
     </CustomInterface>
   </Item>
 
-  <Item name="Scroll of Trabem Mortis" identifier="scroll_trabemmortis" category="Misc" Tags="smallitem,traitorguidelinesforsecurity" cargocontaineridentifier="metalcrate" scale="0.5" impactsoundtag="impact_soft">
+  <Item name="Scroll of Trabem Mortis" identifier="scroll_trabemmortis" category="Misc" Tags="smallitem" cargocontaineridentifier="metalcrate" scale="0.5" impactsoundtag="impact_soft">
     <PreferredContainer primary="secarmcab,crewcab" secondary="locker" notpvp="true" />
     <InventoryIcon texture="Content/Map/Outposts/Art/FactionItems.png" sourcerect="218,195,37,55" origin="0.5,0.5" />
     <Sprite texture="Content/Map/Outposts/Art/FactionItems.png" sourcerect="367,194,12,44"  origin="0.5,0.5" depth="0.8" />
@@ -805,7 +827,7 @@
     </CustomInterface>
   </Item>
 
-  <Item name="Scroll of Nuclei Ruina" identifier="scroll_nucleiruina" category="Misc" Tags="smallitem,traitorguidelinesforsecurity" cargocontaineridentifier="metalcrate" scale="0.5" impactsoundtag="impact_soft">
+  <Item name="Scroll of Nuclei Ruina" identifier="scroll_nucleiruina" category="Misc" Tags="smallitem" cargocontaineridentifier="metalcrate" scale="0.5" impactsoundtag="impact_soft">
     <PreferredContainer primary="secarmcab,crewcab" secondary="locker" notpvp="true" />
     <InventoryIcon texture="Content/Map/Outposts/Art/FactionItems.png" sourcerect="218,195,37,55" origin="0.5,0.5" />
     <Sprite texture="Content/Map/Outposts/Art/FactionItems.png" sourcerect="367,194,12,44"  origin="0.5,0.5" depth="0.8" />

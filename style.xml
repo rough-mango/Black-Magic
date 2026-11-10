@@ -1,0 +1,7 @@
+<Override>
+  <style>
+    <riftgemUI color="255,255,255,242" textcolor="0,0,0,255">
+      <Sprite name="riftgem" texture="%ModDir%/sprites/riftgem.png" sourcerect="0,0,752,752" maintainaspectratio="true" tile="false" origin="0.5,0.5" compress="true" />
+    </riftgemUI>
+  </style>
+</Override>

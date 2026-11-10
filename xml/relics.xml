@@ -1,0 +1,130 @@
+<Items>
+  <Item name="Philosopher's Stone" identifier="philostone" category="Weapon" interactthroughwalls="true" cargocontaineridentifier="metalcrate" Scale="0.5" tags="smallitem" impactsoundtag="impact_metal_light">
+      <PreferredContainer secondary="wrecksecarmcab,abandonedsecarmcab,piratesecarmcab,outpostsecarmcab" amount="1" spawnprobability="0.002" />
+      <PreferredContainer secondary="outpostmedcab" amount="1" spawnprobability="0.003" />
+      <PreferredContainer secondary="wreckmedcab,abandonedmedcab,piratemedcab" amount="1" spawnprobability="0.004" />
+      <PreferredContainer secondary="researchcontainer" amount="1" spawnprobability="0.005"/>
+      <PreferredContainer secondary="ruinstoragesmall,ruinstorage,ruinstoragelarge,ruintreasure" amount="1" spawnprobability="0.008" />
+      <PreferredContainer primary="ruintreasure" amount="1" spawnprobability="0.01" />
+      
+      <InventoryIcon texture="Content/Items/InventoryIconAtlas.png" sourcerect="704,384,64,64" origin="0.5,0.5" />
+      <Sprite texture="Content/Items/Weapons/weapons_new.png" sourcerect="191,290,21,7" depth="0.55" origin="0.5,0.5" />
+      <Body width="29" height="10" density="30" />
+      <Pickable slots="Any" msg="ItemMsgPickUpSelect" />
+      <Upgrade gameversion="0.10.0.0" scale="0.5" />
+    </Item>
+
+  <Item name="Lannis' Amulet" identifier="lannisamulet" category="Equipment" tags="mediumitem,mobilecontainer,tool" showcontentsintooltip="true" Scale="0.5" fireproof="true" impactsoundtag="impact_soft">
+      <PreferredContainer secondary="wrecksecarmcab,abandonedsecarmcab,piratesecarmcab,outpostsecarmcab" amount="1" spawnprobability="0.002" />
+      <PreferredContainer secondary="outpostmedcab" amount="1" spawnprobability="0.003" />
+      <PreferredContainer secondary="wreckmedcab,abandonedmedcab,piratemedcab" amount="1" spawnprobability="0.004" />
+      <PreferredContainer secondary="researchcontainer" amount="1" spawnprobability="0.005"/>
+      <PreferredContainer secondary="ruinstoragesmall,ruinstorage,ruinstoragelarge,ruintreasure" amount="1" spawnprobability="0.008" />
+      <PreferredContainer primary="ruintreasure" amount="1" spawnprobability="0.01" />
+      <InventoryIcon texture="Content/Items/InventoryIconAtlas.png" sourcerect="832,576,64,64" origin="0.5,0.5" />
+      <Sprite texture="Content/Items/Tools/tools.png" sourcerect="256,102,112,54" depth="0.6" />
+      <Body width="100" height="45" density="15" />
+      <Wearable slots="Bag" msg="ItemMsgEquipSelect" canbeselected="false" canbepicked="true" pickkey="Select">
+        <StatusEffect type="OnWearing" target="Character" PressureProtection="99999.0" >
+          <Affliction identifier="lannisamuletimmunity" strength="4" />
+        </StatusEffect>
+        <sprite name="ToolBelt" texture="Content/Items/Tools/tools.png" sourcerect="256,102,112,54" limb="Torso" inherittexturescale="true" origin="0.5,-0.2" />
+      </Wearable>
+      <Holdable slots="Any" holdpos="0,-70" handle1="-5,0" handle2="10,-20" holdangle="0" msg="ItemMsgPickUpUse" canbeselected="false" canbepicked="true" pickkey="Use" allowswappingwhenpicked="false" />
+    </Item>
+
+  <Item name="Rift Gem" identifier="riftgem" category="Material" Tags="smallitem" maxstacksize="1" maxstacksizecharacterinventory="1" canbepicked="true" cargocontaineridentifier="metalcrate" scale="0.2" impactsoundtag="impact_metal_light">
+    <PreferredContainer secondary="wrecksecarmcab,abandonedsecarmcab,piratesecarmcab,outpostsecarmcab" amount="1" spawnprobability="0.002" />
+    <PreferredContainer secondary="outpostmedcab" amount="1" spawnprobability="0.003" />
+    <PreferredContainer secondary="wreckmedcab,abandonedmedcab,piratemedcab" amount="1" spawnprobability="0.004" />
+    <PreferredContainer secondary="researchcontainer" amount="1" spawnprobability="0.005"/>
+    <PreferredContainer secondary="ruinstoragesmall,ruinstorage,ruinstoragelarge,ruintreasure" amount="1" spawnprobability="0.008" />
+    <PreferredContainer primary="ruintreasure" amount="1" spawnprobability="0.01" />
+    <LightComponent lightcolor="88,121,142,225" range="100" powerconsumption="0" flicker="0.0" flickerspeed="0.5" pulsefrequency="0.4" pulseamount="0" ison="true" drawbehindsubs="true">
+      <LightTexture texture="Content/Lights/pointlight_rays.png" origin="0.5,0.5" />
+    </LightComponent>
+    <Sprite texture="Content/Items/Materials/Minerals.png" depth="0.3" sourcerect="647,769,119,123" origin="0.5,0.5" />
+    <Body radius="40" width="20" density="25" />
+    <Holdable slots="Any,RightHand+LeftHand" handle1="-10,-18" handle2="-10,-18" holdangle="0" holdpos="30,-5" aimangle="-5" aimable="false"  msg="ItemMsgPickUpSelect" >
+      <StatusEffect type="Always" target="This,Character">
+        <Conditional riftgemresponse="gt 0" />
+        <ParticleEmitter particle="riftgem" AngleMax="360" ScaleMultiplier="0.05,0.05" particleamount="1" ParticlesPerSecond="1" ColorMultiplier="255,255,255,255" />
+      </StatusEffect>
+
+      <StatusEffect type="Always" target="This,Character" interval="1.2">
+        <Conditional riftgemresponse="gt 0" />
+        <Sound file="%ModDir%/sounds/shocking.ogg" loop="false" volume="1" dontmuffle="false" />
+      </StatusEffect>
+        
+    </Holdable>
+    <Terminal canbeselected="true" msg="ItemMsgInteractSelect" AllowInGameEditing="false" AutoHideScrollbar="true" readonly="true" autoscrolltobottom="false" linestartsymbol="" marginmultiplier="1.5" drawhudwhenequipped="true">
+      <GuiFrame relativesize="0.3,0.3" anchor="CenterLeft" style="riftgemUI" hidedragicons="true" />
+    </Terminal>
+  </Item>
+
+  <Item name="Gate" identifier="gatespell" category="Material" Tags="smallitem" maxstacksize="1" maxstacksizecharacterinventory="1" canbepicked="true" cargocontaineridentifier="metalcrate" scale="0.2" impactsoundtag="impact_metal_light">
+    <LightComponent lightcolor="88,121,142,225" range="100" powerconsumption="0" flicker="0.0" flickerspeed="0.5" pulsefrequency="0.4" pulseamount="0" ison="true" drawbehindsubs="true">
+      <LightTexture texture="Content/Lights/pointlight_rays.png" origin="0.5,0.5" />
+    </LightComponent>
+    <Sprite texture="Content/Items/Materials/Minerals.png" depth="0.3" sourcerect="647,769,119,123" origin="999,999" />
+    <Body radius="40" width="20" density="25" gravityscale="0"/>
+    <Holdable slots="Any,RightHand+LeftHand" handle1="-10,-18" handle2="-10,-18" holdangle="0" holdpos="30,-5" aimangle="-5" aimable="false"  msg="ItemMsgPickUpSelect" >
+      <StatusEffect type="Always" target="This" Condition="-10">
+        <Conditional Condition="gte 75"/>
+        <ParticleEmitter particle="gate1" AngleMax="360" ScaleMultiplier="0.3,0.3" ParticleAmount="1" ParticlesPerSecond="0.5" ColorMultiplier="255,255,255,255" />
+      </StatusEffect>
+
+      <StatusEffect type="Always" target="This" Condition="-25">
+        <Conditional Condition="lt 75"/>
+        <ParticleEmitter particle="gate1" AngleMax="360" ScaleMultiplier="0.7,0.7" ParticleAmount="1" ParticlesPerSecond="0.5" ColorMultiplier="255,255,255,255" />
+        <ParticleEmitter particle="gate2" AngleMax="360" ScaleMultiplier="0.01,0.01" ParticleAmount="1" ParticlesPerSecond="0.5" ColorMultiplier="255,255,255,125" />
+      </StatusEffect>
+
+      <StatusEffect type="Always" target="This" interval="5">
+        <Conditional Condition="lt 75"/>
+        <Sound file="%ModDir%/sounds/gate.ogg" loop="false" volume="1" dontmuffle="false" />
+      </StatusEffect>
+
+      <StatusEffect type="OnBroken" target="This" >
+        <Remove/>
+      </StatusEffect>
+    </Holdable>
+  </Item>
+
+  <Item name="Spider Cloak" identifier="spidercloak" category="Equipment" tags="mediumitem,mobilecontainer,tool" showcontentsintooltip="true" Scale="0.5" fireproof="true" impactsoundtag="impact_soft">
+      <PreferredContainer secondary="wrecksecarmcab,abandonedsecarmcab,piratesecarmcab,outpostsecarmcab" amount="1" spawnprobability="0.002" />
+      <PreferredContainer secondary="outpostmedcab" amount="1" spawnprobability="0.003" />
+      <PreferredContainer secondary="wreckmedcab,abandonedmedcab,piratemedcab" amount="1" spawnprobability="0.004" />
+      <PreferredContainer secondary="researchcontainer" amount="1" spawnprobability="0.005"/>
+      <PreferredContainer secondary="ruinstoragesmall,ruinstorage,ruinstoragelarge,ruintreasure" amount="1" spawnprobability="0.008" />
+      <PreferredContainer primary="ruintreasure" amount="1" spawnprobability="0.01" />
+      <InventoryIcon texture="Content/Items/InventoryIconAtlas.png" sourcerect="832,576,64,64" origin="0.5,0.5" />
+      <Sprite texture="Content/Items/Tools/tools.png" sourcerect="256,102,112,54" depth="0.6" />
+      <Body width="100" height="45" density="15" />
+      <Wearable slots="Any,InnerClothes" msg="ItemMsgPickUpSelect">
+        <sprite name="Assistant's Uniform Torso" texture="Illusionist.png" limb="Torso" hidelimb="false" inherittexturescale="true" inheritorigin="true" inheritsourcerect="true" />
+        <sprite name="Assistant's Uniform Right Hand" texture="Illusionist.png" limb="RightHand" hidelimb="true" inherittexturescale="true" inheritorigin="true" inheritsourcerect="true" />
+        <sprite name="Assistant's Uniform Left Hand" texture="Illusionist.png" limb="LeftHand" hidelimb="true" inherittexturescale="true" inheritorigin="true" inheritsourcerect="true" />
+        <sprite name="Assistant's Uniform Left Lower Arm" texture="Illusionist.png" limb="LeftForearm" hidelimb="true" inherittexturescale="true" inheritorigin="true" inheritsourcerect="true" />
+        <sprite name="Assistant's Uniform Right Lower Arm" texture="Illusionist.png" limb="RightForearm" hidelimb="true" inherittexturescale="true" inheritorigin="true" inheritsourcerect="true" />
+        <sprite name="Assistant's Uniform Left Upper Arm" texture="Illusionist.png" limb="LeftArm" hidelimb="true" inherittexturescale="true" inheritorigin="true" inheritsourcerect="true" />
+        <sprite name="Assistant's Uniform Right Upper Arm" texture="Illusionist.png" limb="RightArm" hidelimb="true" inherittexturescale="true" inheritorigin="true" inheritsourcerect="true" />
+        <sprite name="Assistant's Uniform Waist" texture="Illusionist.png" limb="Waist" hidelimb="true" inherittexturescale="true" inheritorigin="true" inheritsourcerect="true" />
+        <sprite name="Assistant's Uniform Right Thigh" texture="Illusionist.png" limb="RightThigh" hidelimb="true" inherittexturescale="true" inheritorigin="true" inheritsourcerect="true" />
+        <sprite name="Assistant's Uniform Left Thigh" texture="Illusionist.png" limb="LeftThigh" hidelimb="true" inherittexturescale="true" inheritorigin="true" inheritsourcerect="true" />
+        <sprite name="Assistant's Uniform Right Leg" texture="Illusionist.png" limb="RightLeg" hidelimb="true" inherittexturescale="true" inheritorigin="true" inheritsourcerect="true" />
+        <sprite name="Assistant's Uniform Left Leg" texture="Illusionist.png" limb="LeftLeg" hidelimb="true" inherittexturescale="true" inheritorigin="true" inheritsourcerect="true" />
+        <sprite name="Assistant's Uniform Right Shoe" texture="Illusionist.png" limb="RightFoot" hidelimb="true" inherittexturescale="true" inheritorigin="true" inheritsourcerect="true" />
+        <sprite name="Assistant's Uniform Left Shoe" texture="Illusionist.png" limb="LeftFoot" hidelimb="true" inherittexturescale="true" inheritorigin="true" inheritsourcerect="true" />
+        <StatusEffect type="OnWearing" target="This,Character" SpeedMultiplier="1.7" setvalue="true" disabledeltatime="true" />
+      </Wearable>
+    </Item>
+
+  <Item name="Spider Coord" identifier="spidercoord" category="Equipment" maxstacksize="32" maxstacksizecharacterinventory="8" cargocontaineridentifier="metalcrate" Scale="0.5" tags="smallitem,light,provocative" impactsoundtag="impact_soft" isshootable="true" damagedbymonsters="true" health="50" ondamagedthreshold="2" nonplayerteaminteractable="True">
+    <InventoryIcon texture="Content/Items/InventoryIconAtlas.png" sourcerect="640,0,64,64" origin="0.5,0.5" />
+    <Sprite texture="Content/Items/Tools/tools.png" sourcerect="227,204,54,18" depth="0.55" origin="999,999" />
+    <Body width="1" height="1" density="0" gravityscale="0"/>
+    <Holdable slots="Any,RightHand+LeftHand" handle1="-10,-18" handle2="-10,-18" holdangle="0" holdpos="30,-5" aimangle="-5" aimable="false"  msg="ItemMsgPickUpSelect" >
+    </Holdable>
+  </Item>
+</Items>

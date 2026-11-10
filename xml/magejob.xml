@@ -23,8 +23,13 @@
     </Skills>
     <ItemSet>
       <Item identifier="idcard" equip="true" showpreview="false"/>
-      <Item identifier="captainscap1" identifierteam2="piratecaptainhat" equip="true"/>
-      <Item identifier="captainsuniform1" identifierteam2="captainseparatistsuniform1" equip="true" outfit="true"/>
+      <Item identifier="magerobes" equip="true" outfit="true"/>
+      <Item identifier="headset" equip="true" showpreview="false"/>
+      <Item identifier="magictome" equip="false" />
+    </ItemSet>
+    <ItemSet>
+      <Item identifier="idcard" equip="true" showpreview="false"/>
+      <Item identifier="wizardrobes" equip="true" outfit="true"/>
       <Item identifier="headset" equip="true" showpreview="false"/>
       <Item identifier="magictome" equip="false" />
     </ItemSet>

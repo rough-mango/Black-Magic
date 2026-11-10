@@ -16,7 +16,7 @@ if CLIENT then
     local index = 1
     local observing = false
     local dominusobserving = false
-    local observecharacter = ''
+    local observecharacter = nil
     local observe_snapback = false
     local observecharacterindex = 0
     local tempobreak = false
@@ -31,6 +31,10 @@ if CLIENT then
     local wasanorb = false
     local euruslastpos = nil
     local lastselected = nil
+    local running = false
+    local cachedcoord = nil
+    local spidercounter = 0
+    local updatecounter = 0
 
     local frame = GUI.Frame(GUI.RectTransform(Vector2(1, 1)), nil)
     frame.CanBeFocused = false
@@ -91,6 +95,17 @@ if CLIENT then
     local menuList_amonrage = GUI.ListBox(GUI.RectTransform(Vector2(1, 1), menuContent_amonrage.RectTransform, GUI.Anchor.BottomRight))
     local progressbar_amonrage = GUI.ProgressBar(GUI.RectTransform(Vector2(0.995, 1), menuList_amonrage.Content.RectTransform), 0, Color((255), (0), (0)), "GUIProgressBar", true)
     progressbar_amonrage.CanBeFocused = false
+
+    local menu_observedistance = GUI.Frame(GUI.RectTransform(Vector2(0.2, 0.25), frame.RectTransform, GUI.Anchor.BottomRight), nil)
+    menu_observedistance.CanBeFocused = false
+    menu_observedistance.Visible = false
+    menu_observedistance.RectTransform.AbsoluteOffset = Point(12, 72)
+    local menuContent_observedistance = GUI.Frame(GUI.RectTransform(Vector2(0.3, 0.2), menu_observedistance.RectTransform, GUI.Anchor.BottomRight))
+    menuContent_observedistance.CanBeFocused = false
+    menuContent_observedistance.RectTransform.AbsoluteOffset = Point(300, 300)
+    local menuList_observedistance = GUI.ListBox(GUI.RectTransform(Vector2(1, 1), menuContent_observedistance.RectTransform, GUI.Anchor.BottomRight))
+    local observedistanceText = GUI.TextBlock(GUI.RectTransform(Vector2(1, 0.3), menuList_observedistance.Content.RectTransform), "Distance:", nil, GUI.Style.Font, GUI.Alignment.Center)
+    local observedistanceNumber = GUI.TextBlock(GUI.RectTransform(Vector2(1, 0.7), menuList_observedistance.Content.RectTransform), "9999", nil, GUI.Style.LargeFont, GUI.Alignment.Center)
 
     local menu_dominus = GUI.Frame(GUI.RectTransform(Vector2(1, 1), frame.RectTransform, GUI.Anchor.TopLeft), nil)
     menu_dominus.CanBeFocused = true
@@ -337,6 +352,19 @@ if CLIENT then
         medicalskill.Pulse = false
         medicalskill.ExternalHighlight = false
     end
+    
+    local menu_spiderstamina = GUI.Frame(GUI.RectTransform(Vector2(0.25, 0.1), frame.RectTransform, GUI.Anchor.BottomRight), nil)
+    menu_spiderstamina.CanBeFocused = false
+    menu_spiderstamina.Visible = false
+    menu_spiderstamina.RectTransform.AbsoluteOffset = Point(85, 50)
+    local menuContent_spiderstamina = GUI.Frame(GUI.RectTransform(Vector2(0.3, 0.2), menu_spiderstamina.RectTransform, GUI.Anchor.BottomRight))
+    menuContent_spiderstamina.CanBeFocused = false
+    menuContent_spiderstamina.RectTransform.AbsoluteOffset = Point(85, 50)
+    local menuList_spiderstamina = GUI.ListBox(GUI.RectTransform(Vector2(1, 1), menuContent_spiderstamina.RectTransform, GUI.Anchor.BottomRight))
+    local progressbar_spiderstamina = GUI.ProgressBar(GUI.RectTransform(Vector2(0.995, 1), menuList_spiderstamina.Content.RectTransform), 0, Color((52), (171), (235)), "GUIProgressBar", true)
+    progressbar_spiderstamina.CanBeFocused = false
+
+    progressbar_spiderstamina.BarSize = spidercounter/5
 
     Hook.Patch("Barotrauma.GameScreen", "AddToGUIUpdateList", function()
         frame.AddToGUIUpdateList()
@@ -355,6 +383,25 @@ if CLIENT then
                     frame.AddToGUIUpdateList()
                 end)
             end
+        end
+
+        if observecharacter.Inventory.GetItemInLimbSlot(InvSlotType.InnerClothes) ~= nil then
+            if observecharacter.Inventory.GetItemInLimbSlot(InvSlotType.InnerClothes).Prefab.Identifier == 'spidercloak' then
+                if menu_spiderstamina.Visible == false then
+                    menu_spiderstamina.Visible = not menu_spiderstamina.Visible
+                end
+                if spidercounter < 5 and running == false then
+                    spidercounter = spidercounter + 0.005
+                    progressbar_spiderstamina.BarSize = spidercounter/5
+                elseif spidercounter > 5 then
+                    spidercounter = 5
+                    progressbar_spiderstamina.BarSize = spidercounter/5
+                end
+            elseif menu_spiderstamina.Visible == true then
+                menu_spiderstamina.Visible = not menu_spiderstamina.Visible
+            end
+        elseif menu_spiderstamina.Visible == true then
+            menu_spiderstamina.Visible = not menu_spiderstamina.Visible
         end
 
         if menu_amonrage.Visible == true then
@@ -878,91 +925,111 @@ if CLIENT then
                 uniquecast = true
 
             elseif item2 == 'Dominus' and PlayerInput.PrimaryMouseButtonHeld() and uniquecast == false then
-                local finalmessage = 'Dominus,' .. observetarget.Name .. ',START'
-                local message = Networking.Start("spelleffect")
-                message.WriteString(finalmessage)
-                Networking.Send(message)
-                uniquecast = true
-                dominusanimation = true
+                if observetarget.Group != "abyss" and observetarget.Group != "ancientalien" then
+                    local maxtempo = ((math.floor(tonumber(observecharacter.GetSkillLevel('magic'))) * 1.5) - observecharacter.Info.GetSavedStatValue(StatTypes.None, "dominus_tempocost"))
+                    if observecharacter.CharacterHealth.GetAfflictionStrength('slow', 'philostonestat', true) > 0 then
+                        maxtempo = maxtempo + 200
+                    end
+                    local distance = math.floor(math.sqrt((observetarget.WorldPosition.X - observecharacter.WorldPosition.X)^2 + (observetarget.WorldPosition.Y - observetarget.WorldPosition.Y)^2)/100) 
+                    if maxtempo - distance < 0 then
+                        local finalmessage = 'Dominus,' .. observetarget.Name .. ',TEMPOBREAK'
+                        local message = Networking.Start("spelleffect")
+                        message.WriteString(finalmessage)
+                        Networking.Send(message)
+                    else
+                        local finalmessage = 'Dominus,' .. observetarget.Name .. ',START'
+                        local message = Networking.Start("spelleffect")
+                        message.WriteString(finalmessage)
+                        Networking.Send(message)
+                        uniquecast = true
+                        dominusanimation = true
 
-                if string.sub(tostring(observetarget.Name), -1) == 's' then
-                    titletext.Text = tostring(observetarget.Name) .. "' Mind"
+                        if string.sub(tostring(observetarget.Name), -1) == 's' then
+                            titletext.Text = tostring(observetarget.Name) .. "' Mind"
+                        else
+                            titletext.Text = tostring(observetarget.Name) .. "'s Mind"
+                        end
+                        
+                        if observetarget.CharacterHealth.GetAfflictionStrength('slow', 'dominuslegs', true) == 0 then
+                            tickbox_legs.Selected = true
+                        else
+                            tickbox_legs.Selected = false
+                        end
+
+                        if observetarget.CharacterHealth.GetAfflictionStrength('slow', 'dominusblindness', true) == 0 then
+                            tickbox_sight.Selected = true
+                        else
+                            tickbox_sight.Selected = false
+                        end
+
+                        if observetarget.CharacterHealth.GetAfflictionStrength('slow', 'dominussilenced', true) == 0 then
+                            tickbox_speech.Selected = true
+                        else
+                            tickbox_speech.Selected = false
+                        end
+
+                        if observetarget.CharacterHealth.GetAfflictionStrength('slow', 'dominuspain', true) == 0 then
+                            tickbox_pain.Selected = true
+                        else
+                            tickbox_pain.Selected = false
+                        end
+
+                        if observetarget.CharacterHealth.GetAfflictionStrength('slow', 'dominusconscious', true) == 0 then
+                            tickbox_conscious.Selected = true
+                        else
+                            tickbox_conscious.Selected = false
+                        end
+
+                        if observetarget.CharacterHealth.GetAfflictionStrength('slow', 'dominusperception', true) == 0 then
+                            tickbox_perception.Selected = true
+                        else
+                            tickbox_perception.Selected = false
+                        end
+
+                        weaponskill.Pulse = false
+                        weaponskill.ExternalHighlight = false
+                        helmskill.Pulse = false
+                        helmskill.ExternalHighlight = false
+                        mechanicsskill.Pulse = false
+                        mechanicsskill.ExternalHighlight = false
+                        electricalskill.Pulse = false
+                        electricalskill.ExternalHighlight = false
+                        medicalskill.Pulse = false
+                        medicalskill.ExternalHighlight = false
+
+                        if observetarget.CharacterHealth.GetAfflictionStrength('slow', 'dominusskill_weapons', true) > 0 then
+                            weaponskill.Pulse = true
+                            weaponskill.ExternalHighlight = true
+                        elseif observetarget.CharacterHealth.GetAfflictionStrength('slow', 'dominusskill_helm', true) > 0 then
+                            helmskill.Pulse = true
+                            helmskill.ExternalHighlight = true
+                        elseif observetarget.CharacterHealth.GetAfflictionStrength('slow', 'dominusskill_mechanics', true) > 0 then
+                            mechanicsskill.Pulse = true
+                            mechanicsskill.ExternalHighlight = true
+                        elseif observetarget.CharacterHealth.GetAfflictionStrength('slow', 'dominusskill_electrical', true) > 0 then
+                            electricalskill.Pulse = true
+                            electricalskill.ExternalHighlight = true
+                        elseif observetarget.CharacterHealth.GetAfflictionStrength('slow', 'dominusskill_medical', true) > 0 then
+                            medicalskill.Pulse = true
+                            medicalskill.ExternalHighlight = true
+                        end
+
+                        print('team: ' .. tostring(observetarget.TeamID))
+
+                        if observetarget.TeamID == 1 then
+                            dropDown.Text = "Friendly"
+                            dropDown.Select(0)
+                        else
+                            -- TODO: not every non crewmember is team2 (bandits, outpost dwellers, creatures), make sure it aligns with their version of hostile
+                            dropDown.Text = "Hostile"
+                            dropDown.Select(1)
+                        end
+                    end
                 else
-                    titletext.Text = tostring(observetarget.Name) .. "'s Mind"
-                end
-                
-                if observetarget.CharacterHealth.GetAfflictionStrength('slow', 'dominuslegs', true) == 0 then
-                    tickbox_legs.Selected = true
-                else
-                    tickbox_legs.Selected = false
-                end
-
-                if observetarget.CharacterHealth.GetAfflictionStrength('slow', 'dominusblindness', true) == 0 then
-                    tickbox_sight.Selected = true
-                else
-                    tickbox_sight.Selected = false
-                end
-
-                if observetarget.CharacterHealth.GetAfflictionStrength('slow', 'dominussilenced', true) == 0 then
-                    tickbox_speech.Selected = true
-                else
-                    tickbox_speech.Selected = false
-                end
-
-                if observetarget.CharacterHealth.GetAfflictionStrength('slow', 'dominuspain', true) == 0 then
-                    tickbox_pain.Selected = true
-                else
-                    tickbox_pain.Selected = false
-                end
-
-                if observetarget.CharacterHealth.GetAfflictionStrength('slow', 'dominusconscious', true) == 0 then
-                    tickbox_conscious.Selected = true
-                else
-                    tickbox_conscious.Selected = false
-                end
-
-                if observetarget.CharacterHealth.GetAfflictionStrength('slow', 'dominusperception', true) == 0 then
-                    tickbox_perception.Selected = true
-                else
-                    tickbox_perception.Selected = false
-                end
-
-                weaponskill.Pulse = false
-                weaponskill.ExternalHighlight = false
-                helmskill.Pulse = false
-                helmskill.ExternalHighlight = false
-                mechanicsskill.Pulse = false
-                mechanicsskill.ExternalHighlight = false
-                electricalskill.Pulse = false
-                electricalskill.ExternalHighlight = false
-                medicalskill.Pulse = false
-                medicalskill.ExternalHighlight = false
-
-                if observetarget.CharacterHealth.GetAfflictionStrength('slow', 'dominusskill_weapons', true) > 0 then
-                    weaponskill.Pulse = true
-                    weaponskill.ExternalHighlight = true
-                elseif observetarget.CharacterHealth.GetAfflictionStrength('slow', 'dominusskill_helm', true) > 0 then
-                    helmskill.Pulse = true
-                    helmskill.ExternalHighlight = true
-                elseif observetarget.CharacterHealth.GetAfflictionStrength('slow', 'dominusskill_mechanics', true) > 0 then
-                    mechanicsskill.Pulse = true
-                    mechanicsskill.ExternalHighlight = true
-                elseif observetarget.CharacterHealth.GetAfflictionStrength('slow', 'dominusskill_electrical', true) > 0 then
-                    electricalskill.Pulse = true
-                    electricalskill.ExternalHighlight = true
-                elseif observetarget.CharacterHealth.GetAfflictionStrength('slow', 'dominusskill_medical', true) > 0 then
-                    medicalskill.Pulse = true
-                    medicalskill.ExternalHighlight = true
-                end
-
-                print('team: ' .. tostring(observetarget.TeamID))
-
-                if observetarget.TeamID == 1 then
-                    dropDown.Text = "Friendly"
-                    dropDown.Select(0)
-                else
-                    dropDown.Text = "Hostile"
-                    dropDown.Select(1)
+                    local finalmessage = 'Dominus,' .. observetarget.Name .. ',TEMPOBREAK'
+                    local message = Networking.Start("spelleffect")
+                    message.WriteString(finalmessage)
+                    Networking.Send(message)
                 end
                 
             elseif item2 == 'Crucio' and PlayerInput.PrimaryMouseButtonHeld() and uniquecast == false then
@@ -1115,6 +1182,7 @@ if CLIENT then
                 Networking.Send(message)
                 uniquecast = true
                 observing = true
+                menu_observedistance.Visible = not menu_observedistance.Visible
             elseif item2 == 'Observe' and uniquecast == true then
                 if PlayerInput.PrimaryMouseButtonHeld() == false or PlayerInput.SecondaryMouseButtonHeld() == false then
                     local finalmessage = 'Observe,' .. Character.Controlled.Name .. ',STOP'
@@ -1476,6 +1544,14 @@ if CLIENT then
             observetarget = Character.CharacterList[index]
             local observetarget_location = observetarget.WorldPosition
 
+            local targetcharaposX = observetarget.WorldPosition.X
+            local targetcharaposY = observetarget.WorldPosition.Y
+            local controlledcharacterposX = observecharacter.WorldPosition.X
+            local controlledcharacterposY = observecharacter.WorldPosition.Y
+            local distance = math.floor(math.sqrt((targetcharaposX - controlledcharacterposX)^2 + (targetcharaposY - controlledcharacterposY)^2)/100)
+
+            observedistanceNumber.Text = tostring(distance)
+
             Game.GameScreen.Cam.position = observetarget_location
         elseif PlayerInput.PrimaryMouseButtonHeld() == false and uniquecast == true and observing == true or tempobreak == true then
             uniquecast = false
@@ -1489,6 +1565,7 @@ if CLIENT then
             Networking.Send(message)
             index = observecharacterindex
             Game.GameScreen.Cam.position = observecharacter.WorldPosition
+            menu_observedistance.Visible = not menu_observedistance.Visible
         elseif dominusobserving == true and PlayerInput.PrimaryMouseButtonHeld() == true and observe_snapback == false then
             local finalmessage = 'Observe_Dominus,' .. observecharacter.Name .. ',START'
             local message = Networking.Start("spelleffect")
@@ -1574,6 +1651,91 @@ if CLIENT then
         end
     end)
 
+    Hook.Add("think", "cloakfunction", function ()
+        if observecharacter == nil then return end
+        if observecharacter.Inventory.GetItemInLimbSlot(InvSlotType.InnerClothes) ~= nil then
+            if observecharacter.Inventory.GetItemInLimbSlot(InvSlotType.InnerClothes).Prefab.Identifier == 'spidercloak' then
+                local oldrunning = running
+                running = false
+                if PlayerInput.KeyDown(Keys.LeftShift) and PlayerInput.KeyDown(Keys.LeftControl) then
+                    running = true
+                end
+                if running ~= oldrunning then
+                    local finalmessage = observecharacter.ID ..  ',' .. tostring(running)
+                    local message = Networking.Start("spidercloakmovementchecker")
+                    message.WriteString(finalmessage)
+                    Networking.Send(message)
+                    if running == false then
+                        cachedcoord = nil
+                        local message = Networking.Start("spidercloakteleporter")
+                        message.WriteString(Game.GameScreen.Cam.TargetPos.X .. "," .. Game.GameScreen.Cam.TargetPos.Y)
+                        Networking.Send(message)
+                        progressbar_spiderstamina.BarSize = spidercounter/5
+                        Hook.Patch("Barotrauma.GameScreen", "AddToGUIUpdateList", function()
+                            frame.AddToGUIUpdateList()
+                        end)
+                    end
+
+                end
+                if PlayerInput.PrimaryMouseButtonClicked() and running == true and spidercounter >= 1 then
+                    local spidercloakcursorpos = Submarine.GetRelativeSimPositionFromWorldPosition(observecharacter.CursorWorldPosition, observecharacter.Submarine, observecharacter.Submarine)
+                    local message = Networking.Start("spidercloakcoords")
+                    message.WriteString(observecharacter.CursorWorldPosition.X .. "," .. observecharacter.CursorWorldPosition.Y)
+                    Networking.Send(message)
+                end
+            end
+        end
+        
+    end)
+
+    Networking.Receive("spidercloakcacher", function(message)
+        local cleanmessage = message.ReadString()
+
+
+        for _, item in pairs(Item.ItemList) do
+            if tostring(item.ID) == cleanmessage then
+                if cachedcoord == nil then
+                    cachedcoord = item
+                    print(cachedcoord)
+                elseif observecharacter.CanSeeTarget(item, cachedcoord, false, false) then
+                    cachedcoord = item
+                    print(cachedcoord)
+                    if spidercounter >= 1 then
+                        spidercounter = spidercounter - 1
+                    else
+                        spidercounter = 0
+                    end
+                    progressbar_spiderstamina.BarSize = spidercounter/5
+                    Hook.Patch("Barotrauma.GameScreen", "AddToGUIUpdateList", function()
+                        frame.AddToGUIUpdateList()
+                    end)
+                end
+            end
+        end
+    end)
+
+    Hook.Patch(
+        "Barotrauma.Character",
+        "UpdateControlled",
+        {"System.Single", "Barotrauma.Camera"},
+        function(instance, ptable)
+            if instance ~= observecharacter and observecharacter ~= nil then
+                return
+            end
+            if observecharacter.Inventory.GetItemInLimbSlot(InvSlotType.InnerClothes) == nil then return end
+            local lightManagerType = LuaUserData.CreateStatic("Barotrauma.Lights.LightManager")
+
+            if observecharacter.Inventory.GetItemInLimbSlot(InvSlotType.InnerClothes).Prefab.Identifier ~= 'spidercloak' then
+                return
+            end
+
+            if cachedcoord ~= nil then
+                lightManagerType.ViewTarget = cachedcoord
+            end
+        end,
+        Hook.HookMethodType.After
+    )
+
     Networking.Receive("eurusantispam", function(message)
         local cleanmessage = message.ReadString()
 
@@ -1583,7 +1745,7 @@ if CLIENT then
     end)
 
     Hook.Add("think", "enrageanimator", function ()
-        if observecharacter ~= '' then
+        if observecharacter ~= nil then
             if observecharacter.CharacterHealth.GetAfflictionStrength('slow', 'amon_enragedmodeanimation', true) > 0 then
                 Game.GameScreen.Cam.position = observecharacter.WorldPosition
             end
@@ -1657,8 +1819,32 @@ if CLIENT then
         end
     end)
 
+    Hook.Add("chatMessage", "riftfunction", function (message, sender)
+        if sender == nil then return end
+        if sender.Character.Inventory.GetItemInLimbSlot(InvSlotType.RightHand) == nil then return end
+        local item = sender.Character.Inventory.GetItemInLimbSlot(InvSlotType.RightHand).Name
+        if item == 'Rift Gem' then
+            if string.find(message, "Gemma Fissurae, per te cursum dirigo et iter suscipere cupio ad", 1, true) then
+                local destination = string.sub(message, 64)
+                destination = destination:gsub("%W", "") 
+                local finalmessage = 'Rift,' .. sender.Character.Name .. ',' .. string.lower(destination)
+                local message = Networking.Start("spelleffect")
+                message.WriteString(finalmessage)
+                Networking.Send(message)
+            else
+                local finalmessage = 'Rift,' .. sender.Character.Name .. ',' .. "BACKFIRE"
+                local message = Networking.Start("spelleffect")
+                message.WriteString(finalmessage)
+                Networking.Send(message)
+            end
+        end
+    end)
+
     Networking.Receive("tempobarupdater", function(message)
-        local maxtempo = math.floor(tonumber(observecharacter.GetSkillLevel('magic'))) * 1.5
+        local maxtempo = ((math.floor(tonumber(observecharacter.GetSkillLevel('magic'))) * 1.5) - observecharacter.Info.GetSavedStatValue(StatTypes.None, "dominus_tempocost"))
+        if observecharacter.CharacterHealth.GetAfflictionStrength('slow', 'philostonestat', true) > 0 then
+            maxtempo = maxtempo + 200
+        end
         recievedtempo = tonumber(message.ReadString())
         progressbar.BarSize = recievedtempo/maxtempo
         local introspection = observecharacter.HasTalent('introspection')
@@ -1757,6 +1943,14 @@ if SERVER then
     local enragedPrefab = AfflictionPrefab.Prefabs["amon_enragedmodeaffliction"]
     local enragedanimPrefab = AfflictionPrefab.Prefabs["amon_enragedmodeanimation"]
     local enragedscreamPrefab = AfflictionPrefab.Prefabs["amon_enragedmodescream"]
+
+    local philostonestatPrefab = AfflictionPrefab.Prefabs["philostonestat"]
+    local gatePrefab = ItemPrefab.GetItemPrefab("gatespell")
+    local riftgemresponsePrefab = AfflictionPrefab.Prefabs["riftgemresponse"]
+    local activegate = {}
+    local rushmodePrefab = AfflictionPrefab.Prefabs["rushmode"]
+    local spidercoordPrefab = ItemPrefab.GetItemPrefab("spidercoord")
+    local spiderteleportPrefab = AfflictionPrefab.Prefabs["spiderteleport"]
     
     local divello_amputations = {
         "divelloamputationla",
@@ -1961,6 +2155,8 @@ if SERVER then
     local bloodlineticks = 0
     local bloodline_menacinglevitate = {}
 
+    local philoticks = 0
+
     local successfulcast = false
 
     Hook.Patch("Barotrauma.HumanAIController", "IsFriendly", {"Barotrauma.Character", "Barotrauma.Character", "System.Boolean", "System.Boolean"}, function(instance, ptable)
@@ -2002,9 +2198,13 @@ if SERVER then
                     end
                     if notempogain ~= true then
                         tempo[key] = value + 3
-                        if tempo[key] >= math.floor(tonumber(character.GetSkillLevel('magic'))) * 1.5 then
+                        local maxtempo = ((math.floor(tonumber(character.GetSkillLevel('magic'))) * 1.5) - character.Info.GetSavedStatValue(StatTypes.None, "dominus_tempocost"))
+                        if character.CharacterHealth.GetAfflictionStrength('slow', 'philostonestat', true) > 0 then
+                            maxtempo = maxtempo + 200
+                        end
+                        if tempo[key] >= maxtempo then
                             local reckless = character.HasTalent('amon_reckless') 
-                            tempo[key] = (math.floor(tonumber(character.GetSkillLevel('magic'))) * 1.5) * 0.7
+                            tempo[key] = maxtempo * 0.7
                             if reckless == false then
                                 character.CharacterHealth.ApplyAffliction(character.AnimController.GetLimb(LimbType.Head), bleedingPrefab.Instantiate(85))
                             end
@@ -2053,27 +2253,27 @@ if SERVER then
                         local spelltype = recievedspell:sub(1, 1)
                         if spelltype == 'W' then
                             if neuroplasticity then
-                                character.Info.SetSkillLevel('magic', tonumber(character.GetSkillLevel('magic')) + 0.02, false)
+                                character.Info.SetSkillLevel('magic', tonumber(character.Info.Job.GetSkillLevel('magic')) + 0.02, false)
                             else
-                                character.Info.SetSkillLevel('magic', tonumber(character.GetSkillLevel('magic')) + 0.01, false)
+                                character.Info.SetSkillLevel('magic', tonumber(character.Info.Job.GetSkillLevel('magic')) + 0.01, false)
                             end
                         elseif spelltype == 'E' then
                             if neuroplasticity then
-                                character.Info.SetSkillLevel('magic', tonumber(character.GetSkillLevel('magic')) + 0.1, false)
+                                character.Info.SetSkillLevel('magic', tonumber(character.Info.Job.GetSkillLevel('magic')) + 0.1, false)
                             else
-                                character.Info.SetSkillLevel('magic', tonumber(character.GetSkillLevel('magic')) + 0.05, false)
+                                character.Info.SetSkillLevel('magic', tonumber(character.Info.Job.GetSkillLevel('magic')) + 0.05, false)
                             end
                         elseif spelltype == 'S' then
                             if neuroplasticity then
-                                character.Info.SetSkillLevel('magic', tonumber(character.GetSkillLevel('magic')) + 0.2, false)
+                                character.Info.SetSkillLevel('magic', tonumber(character.Info.Job.GetSkillLevel('magic')) + 0.2, false)
                             else
-                                character.Info.SetSkillLevel('magic', tonumber(character.GetSkillLevel('magic')) + 0.1, false)
+                                character.Info.SetSkillLevel('magic', tonumber(character.Info.Job.GetSkillLevel('magic')) + 0.1, false)
                             end
                         elseif spelltype == 'N' then
                             if neuroplasticity then
-                                character.Info.SetSkillLevel('magic', tonumber(character.GetSkillLevel('magic')) + 0.5, false)
+                                character.Info.SetSkillLevel('magic', tonumber(character.Info.Job.GetSkillLevel('magic')) + 0.5, false)
                             else
-                                character.Info.SetSkillLevel('magic', tonumber(character.GetSkillLevel('magic')) + 0.25, false)
+                                character.Info.SetSkillLevel('magic', tonumber(character.Info.Job.GetSkillLevel('magic')) + 0.25, false)
                             end
                         end
                         successfulcast = true
@@ -2314,6 +2514,10 @@ if SERVER then
                         end
                     end
 
+                    if character.CharacterHealth.GetAfflictionStrength('slow', 'philostonestat', true) > 0 then
+                        safe = true
+                    end
+
                     local spelltype = recievedspell:sub(1, 1)
 
                     if spelltype == 'E' and safe == false then
@@ -2421,9 +2625,13 @@ if SERVER then
                             else
                                 tempo[characters.Name] = tempo[characters.Name] + 4
                             end
-                            if tempo[characters.Name] >= math.floor(tonumber(characters.GetSkillLevel('magic'))) * 1.5 then
+                            local maxtempo = ((math.floor(tonumber(characters.GetSkillLevel('magic'))) * 1.5) - characters.Info.GetSavedStatValue(StatTypes.None, "dominus_tempocost"))
+                            if characters.CharacterHealth.GetAfflictionStrength('slow', 'philostonestat', true) > 0 then
+                                maxtempo = maxtempo + 200
+                            end
+                            if tempo[characters.Name] >= maxtempo then
                                 local reckless = characters.HasTalent('amon_reckless') 
-                                tempo[characters.Name] = (math.floor(tonumber(characters.GetSkillLevel('magic'))) * 1.5) * 0.7
+                                tempo[characters.Name] = maxtempo * 0.7
                                 characters.CharacterHealth.ApplyAffliction(characters.AnimController.GetLimb(LimbType.Head), manashieldPrefab.Instantiate(3))
                                 if reckless == false then
                                     characters.CharacterHealth.ApplyAffliction(characters.AnimController.GetLimb(LimbType.Head), bleedingPrefab.Instantiate(85))
@@ -2450,9 +2658,13 @@ if SERVER then
                     if characters.Inventory.GetItemInLimbSlot(InvSlotType.RightHand).Name == "Observe" then
                         if characters.IsRemotelyControlled == false then
                             tempo[characters.Name] = tempo[characters.Name] + 1
-                            if tempo[characters.Name] >= math.floor(tonumber(characters.GetSkillLevel('magic'))) * 1.5 then
+                            local maxtempo = ((math.floor(tonumber(characters.GetSkillLevel('magic'))) * 1.5) - characters.Info.GetSavedStatValue(StatTypes.None, "dominus_tempocost"))
+                            if characters.CharacterHealth.GetAfflictionStrength('slow', 'philostonestat', true) > 0 then
+                                maxtempo = maxtempo + 200
+                            end
+                            if tempo[characters.Name] >= maxtempo then
                                 local reckless = characters.HasTalent('amon_reckless') 
-                                tempo[characters.Name] = (math.floor(tonumber(characters.GetSkillLevel('magic'))) * 1.5) * 0.7
+                                tempo[characters.Name] = maxtempo * 0.7
                                 characters.CharacterHealth.ApplyAffliction(characters.AnimController.GetLimb(LimbType.Head), manashieldPrefab.Instantiate(3))
                                 if reckless == false then
                                     characters.CharacterHealth.ApplyAffliction(characters.AnimController.GetLimb(LimbType.Head), bleedingPrefab.Instantiate(85))
@@ -2489,8 +2701,12 @@ if SERVER then
                 if characters.CharacterHealth.GetAfflictionStrength('slow', 'flightimmunity', true) > 0 and characters.CharacterHealth.GetAfflictionStrength('slow', 'flightimmunity', true) <= 1 then
                     if characters.IsRemotelyControlled == false then
                         tempo[characters.Name] = tempo[characters.Name] + 1
-                        if tempo[characters.Name] >= math.floor(tonumber(characters.GetSkillLevel('magic'))) * 1.5 then
-                            tempo[characters.Name] = (math.floor(tonumber(characters.GetSkillLevel('magic'))) * 1.5) * 0.7
+                        local maxtempo = ((math.floor(tonumber(characters.GetSkillLevel('magic'))) * 1.5) - characters.Info.GetSavedStatValue(StatTypes.None, "dominus_tempocost"))
+                        if characters.CharacterHealth.GetAfflictionStrength('slow', 'philostonestat', true) > 0 then
+                            maxtempo = maxtempo + 200
+                        end
+                        if tempo[characters.Name] >= maxtempo then
+                            tempo[characters.Name] = maxtempo * 0.7
                             local flightorb = nil
                             for flightid, characterid in pairs(eurus_users) do
                                 if tostring(characterid) == tostring(characters.ID) then
@@ -2620,6 +2836,23 @@ if SERVER then
         Timer.Wait(function()
             character.CharacterHealth.ApplyAffliction(character.AnimController.GetLimb(LimbType.Torso), enragedanimPrefab.Instantiate(3))
         end, 3200)
+    end)
+
+    Hook.Add("think", "relic_philo", function ()
+        philoticks = philoticks + 1
+        if philoticks < 50 then return end
+        philoticks = 0
+        for _, characters in pairs(Character.CharacterList) do
+            if characters.IsHumanoid == true then
+                if characters.Inventory.FindItemByIdentifier("philostone", false) ~= nil and characters.CharacterHealth.GetAfflictionStrength('slow', 'philostonestat', true) == 0 then
+                    characters.CharacterHealth.ApplyAffliction(characters.AnimController.GetLimb(LimbType.Torso), philostonestatPrefab.Instantiate(1))
+                    print('given')
+                elseif characters.Inventory.FindItemByIdentifier("philostone", false) == nil and characters.CharacterHealth.GetAfflictionStrength('slow', 'philostonestat', true) > 0 then
+                    characters.CharacterHealth.ApplyAffliction(characters.AnimController.GetLimb(LimbType.Torso), philostonestatPrefab.Instantiate(3))
+                    print('taken')
+                end
+            end
+        end
     end)
 
     Hook.Add("think", "amon_enrage_menacinglevitate", function ()
@@ -2830,12 +3063,6 @@ if SERVER then
             print('observe stop')
             client.SetClientCharacter(target)
             observer[client.SteamID] = nil
-        
-        elseif spell == 'Observe_Dominus' and optional_cmd == "START" then
-            client.SetClientCharacter(nil)
-        
-        elseif spell == 'Observe_Dominus' and optional_cmd == "STOP" then
-            client.SetClientCharacter(target) 
 
         elseif spell == 'Hystericus' then
             -- TODO: per character cooldown so you cant spam it
@@ -2849,6 +3076,14 @@ if SERVER then
         elseif spell == 'Dominus' then 
             if optional_cmd == 'START' then
                 dominus_users[client.SteamID] = client.Character.ID
+                if target.TeamID != CharacterTeamType.Team1 then
+                    local distance = math.floor(math.sqrt((target.WorldPosition.X - client.Character.WorldPosition.X)^2 + (target.WorldPosition.Y - client.Character.WorldPosition.Y)^2)/100)
+                    if client.Character.Info.GetSavedStatValue(StatTypes.None, "dominus_tempocost") == 0 then
+                        client.Character.Info.ChangeSavedStatValue(StatTypes.None, distance, "dominus_tempocost", true, 999, true)
+                    else
+                        client.Character.Info.ChangeSavedStatValue(StatTypes.None, distance, "dominus_tempocost", false)
+                    end
+                end
                 client.SetClientCharacter(nil)
             elseif optional_cmd == 'STOP' then
                 for _, characters in pairs(Character.CharacterList) do
@@ -2857,6 +3092,20 @@ if SERVER then
                         dominus_users[client.SteamID] = nil
                     end
                 end
+            elseif optional_cmd == 'TEMPOBREAK' then
+                local maxtempo = ((math.floor(tonumber(client.Character.GetSkillLevel('magic'))) * 1.5) - client.Character.Info.GetSavedStatValue(StatTypes.None, "dominus_tempocost"))
+                if client.Character.CharacterHealth.GetAfflictionStrength('slow', 'philostonestat', true) > 0 then
+                    maxtempo = maxtempo + 200
+                end
+                local reckless = client.Character.HasTalent('amon_reckless') 
+                tempo[client.Character.Name] = maxtempo * 0.7
+                client.Character.CharacterHealth.ApplyAffliction(client.Character.AnimController.GetLimb(LimbType.Head), manashieldPrefab.Instantiate(3))
+                if reckless == false then
+                    client.Character.CharacterHealth.ApplyAffliction(client.Character.AnimController.GetLimb(LimbType.Head), bleedingPrefab.Instantiate(85))
+                end
+                client.Character.CharacterHealth.ApplyAffliction(client.Character.AnimController.GetLimb(LimbType.Head), internaldamagePrefab.Instantiate(20))
+                client.Character.CharacterHealth.ApplyAffliction(client.Character.AnimController.GetLimb(LimbType.Head), neurotraumaPrefab.Instantiate(20))
+                client.Character.CharacterHealth.ApplyAffliction(client.Character.AnimController.GetLimb(LimbType.Head), tempobreakPrefab.Instantiate(10))
 
             elseif optional_cmd == 'BODY_ARMS_TRUE' then
                 target.CharacterHealth.ApplyAffliction(target.AnimController.GetLimb(LimbType.Head), dominusarmsPrefab.Instantiate(3))
@@ -2892,7 +3141,7 @@ if SERVER then
                 SetTeamChange(target, CharacterTeamType.Team1, "mindcontrol_friendly", true)
             elseif optional_cmd == 'MIND_TEAM_HOSTILE' then
                 RemoveTeamChange(target, "mindcontrol_friendly")
-                SetTeamChange(target, CharacterTeamType.Team2, "mindcontrol_hostile", true)
+                SetTeamChange(target, CharacterTeamType.None, "mindcontrol_hostile", true)
             elseif optional_cmd == 'SKILL_WEAPONS' then
                 if target.CharacterHealth.GetAfflictionStrength('slow', 'dominusskill_weapons', true) > 0 then
                     target.CharacterHealth.ApplyAffliction(target.AnimController.GetLimb(LimbType.Head), dominusskill_weaponsPrefab.Instantiate(3))
@@ -3013,6 +3262,69 @@ if SERVER then
             clone2.TeamID = CharacterTeamType.Team1
             clone2.GiveJobItems(false)
             clone2.CharacterHealth.ApplyAffliction(clone2.AnimController.GetLimb(LimbType.Head), exemplumshadowPrefab.Instantiate(100))
+
+        elseif spell == 'Rift' then
+            -- Gemma Fissurae, per te cursum dirigo et iter suscipere cupio ad
+            client.Character.CharacterHealth.ApplyAffliction(client.Character.AnimController.GetLimb(LimbType.Head), riftgemresponsePrefab.Instantiate(1))
+            print('recieved rift')
+            print(optional_cmd)
+            local wreck = false
+            local beacon = false
+            local enemy = false
+            local targetroom = nil
+            if string.sub(optional_cmd, 1,5) == 'wreck' then
+                wreck = true
+            elseif string.sub(optional_cmd, 1,6) == 'beacon' then
+                beacon = true
+            elseif string.sub(optional_cmd, 1,5) == 'enemy' then
+                enemy = true
+            end
+
+            for room in Hull.HullList do
+                if wreck == false and beacon == false and enemy == false then
+                    if string.find(string.lower(room.RoomName), optional_cmd, 1, true) then
+                        if room.Submarine == Submarine.MainSub then
+                            print(room.WorldPosition)
+                            targetroom = room
+                            break
+                        end
+                    end
+                elseif wreck == true then
+                    if room.Submarine.Info.IsWreck == true then
+                        print(room.WorldPosition)
+                        targetroom = room
+                        break
+                    end
+                elseif beacon == true then
+                    if room.Submarine.Info.IsBeacon == true then
+                        print(room.WorldPosition)
+                        targetroom = room
+                        break
+                    end
+                elseif enemy == true then
+                    if string.find(string.lower(room.RoomName), string.sub(optional_cmd, 6), 1, true) then
+                        if room.Submarine.Info.IsEnemySubmarine == true then
+                            print(room.WorldPosition)
+                            targetroom = room
+                            break
+                        end
+                    end
+                end
+            end
+
+            if string.sub(optional_cmd, 1,5) == 'abyss' then
+                targetroom = "abyss"
+            elseif string.sub(optional_cmd, 1,8) == 'BACKFIRE' then
+                -- maybe this is too evil
+
+                --targetroom = "abyss"
+            end
+
+            if targetroom != nil then
+                Entity.Spawner.AddItemToSpawnQueue(gatePrefab, client.Character.WorldPosition, nil, nil, function(item)
+                    activegate[item] = targetroom
+                end)
+            end
         end
 
         function delayedHystericus()
@@ -3021,6 +3333,36 @@ if SERVER then
             return math.sqrt(dx * dx + dy * dy)
         end
 
+    end)
+
+    Hook.Add("think", "relichook", function ()
+        for _, item in pairs(Item.ItemList) do
+            if item.Prefab.Identifier == 'gatespell' then
+                for _, characters in pairs(Character.CharacterList) do
+                    local targetcharaposX = characters.WorldPosition.X
+                    local targetcharaposY = characters.WorldPosition.Y
+                    local gateposX = item.WorldPosition.X
+                    local gateposY = item.WorldPosition.Y
+                    local distance = math.floor(math.sqrt((targetcharaposX - gateposX)^2 + (targetcharaposY - gateposY)^2)/100)
+                    if distance == 0 then
+                        for room in Hull.HullList do
+                            if activegate[item] == room then
+                                if item.Condition < 75 then
+                                    characters.TeleportTo(room.WorldPosition)
+                                end
+                            end
+                        end
+                        if activegate[item] == "abyss" then
+                            if item.Condition < 75 then
+                                local abyssrect = Game.GameSession.Level.AbyssArea
+                                local abysscoord = Vector2(abyssrect.Center.X, abyssrect.Center.Y)
+                                characters.TeleportTo(abysscoord)
+                            end
+                        end
+                    end
+                end
+            end
+        end
     end)
 
     Hook.Add("think", "sanguinespell", function ()
@@ -3213,9 +3555,13 @@ if SERVER then
                 if characters.IsHumanoid == true then
                     if tostring(characters.ID) == tostring(characterid) then
                         tempo[characters.Name] = tempo[characters.Name] + 2
-                        if tempo[characters.Name] >= math.floor(tonumber(characters.GetSkillLevel('magic'))) * 1.5 then
+                        local maxtempo = ((math.floor(tonumber(characters.GetSkillLevel('magic'))) * 1.5) - characters.Info.GetSavedStatValue(StatTypes.None, "dominus_tempocost"))
+                        if characters.CharacterHealth.GetAfflictionStrength('slow', 'philostonestat', true) > 0 then
+                            maxtempo = maxtempo + 200
+                        end
+                        if tempo[characters.Name] >= maxtempo then
                             local reckless = characters.HasTalent('amon_reckless') 
-                            tempo[characters.Name] = (math.floor(tonumber(characters.GetSkillLevel('magic'))) * 1.5) * 0.7
+                            tempo[characters.Name] = maxtempo * 0.7
                             characters.CharacterHealth.ApplyAffliction(characters.AnimController.GetLimb(LimbType.Head), manashieldPrefab.Instantiate(3))
                             if reckless == false then
                                 characters.CharacterHealth.ApplyAffliction(characters.AnimController.GetLimb(LimbType.Head), bleedingPrefab.Instantiate(85))
@@ -3254,6 +3600,57 @@ if SERVER then
         
     end)
 
+    Networking.Receive("spidercloakmovementchecker", function(message, client)
+        local recieved = message.ReadString()
+        local target = ''
+        local spiderrun = false
+        local result = {}
+        for item in string.gmatch(recieved, "([^,]+)") do
+            table.insert(result, item)
+        end
+
+        for index, value in ipairs(result) do
+            if index == 1 then
+                for _, characters in pairs(Character.CharacterList) do
+                    if tostring(characters.ID) == value then
+                        target = characters
+                    end
+                end
+            elseif index == 2 then
+                spiderrun = value
+            end
+        end
+        print(spiderrun)
+
+        if spiderrun == 'true' then
+            --client.SetClientCharacter(nil)
+            local itemcoord = nil
+            Entity.Spawner.AddItemToSpawnQueue(spidercoordPrefab, client.Character.WorldPosition, nil, nil, function(item)
+                if item == nil then return end
+
+                item.AddTag(tostring(client.Character.ID))
+
+                Timer.Wait(function()
+                    local message = Networking.Start("spidercloakcacher")
+                    message.WriteString(tostring(item.ID))
+
+                    Networking.Send(message, client.Connection)
+                end, 100)
+
+                print('test')
+            end)
+            print("coord spawned")
+        elseif spiderrun == 'false' then
+            for _, item in pairs(Item.ItemList) do
+                if item.HasTag(tostring(client.Character.ID)) then
+                    Entity.Spawner.AddEntityToRemoveQueue(item)
+                    item.Remove()
+                    print("coord removed")
+                end
+            end
+        end
+    end)
+
     Networking.Receive("eurusmovementchecker", function(message, client)
         local recieved = message.ReadString()
         local target = ''
@@ -3289,9 +3686,13 @@ if SERVER then
                                 victim.AnimController.MainLimb.body.MoveToPos(Vector2(magicman.SimPosition.X + 1, magicman.SimPosition.Y + 1.2), 3)
                             end
                             tempo[magicman.Name] = tempo[magicman.Name] + 0.05
-                            if tempo[magicman.Name] >= math.floor(tonumber(magicman.GetSkillLevel('magic'))) * 1.5 then
+                            local maxtempo = ((math.floor(tonumber(magicman.GetSkillLevel('magic'))) * 1.5) - magicman.Info.GetSavedStatValue(StatTypes.None, "dominus_tempocost"))
+                            if magicman.CharacterHealth.GetAfflictionStrength('slow', 'philostonestat', true) > 0 then
+                                maxtempo = maxtempo + 200
+                            end
+                            if tempo[magicman.Name] >= maxtempo then
                                 local reckless = magicman.HasTalent('amon_reckless') 
-                                tempo[magicman.Name] = (math.floor(tonumber(magicman.GetSkillLevel('magic'))) * 1.5) * 0.7
+                                tempo[magicman.Name] = maxtempo * 0.7
                                 if reckless == false then
                                     magicman.CharacterHealth.ApplyAffliction(magicman.AnimController.GetLimb(LimbType.Head), bleedingPrefab.Instantiate(85))
                                 end
@@ -3511,6 +3912,71 @@ if SERVER then
         end
     end)
 
+    Networking.Receive("spidercloakcoords", function(message, client)
+        local recieved = message.ReadString()
+        local cursorposX = nil
+        local cursorposY = nil
+        local result = {}
+        for item in string.gmatch(recieved, "([^,]+)") do
+            table.insert(result, item)
+        end
+
+        for index, value in ipairs(result) do
+            if index == 1 then
+                cursorposX = value
+            elseif index == 2 then
+                cursorposY = value
+            end
+        end
+
+        local cursorpos = Vector2(tonumber(cursorposX), tonumber(cursorposY))
+
+        for _, item in pairs(Item.ItemList) do
+            if item.HasTag(tostring(client.Character.ID)) then
+                Entity.Spawner.AddEntityToRemoveQueue(item)
+                item.Remove()
+                Entity.Spawner.AddItemToSpawnQueue(spidercoordPrefab, cursorpos, nil, nil, function(item2)
+                    if item2 == nil then return end
+
+                    item2.AddTag(tostring(client.Character.ID))
+
+                    Timer.Wait(function()
+                        local message = Networking.Start("spidercloakcacher")
+                        message.WriteString(tostring(item.ID))
+
+                        Networking.Send(message, client.Connection)
+                    end, 100)
+                    print('test')
+                end)
+                break
+            end
+        end
+    end)
+
+    Networking.Receive("spidercloakteleporter", function(message, client)
+        local recieved = message.ReadString()
+        local teleposX = nil
+        local teleposY = nil
+        local result = {}
+        for item in string.gmatch(recieved, "([^,]+)") do
+            table.insert(result, item)
+        end
+
+        for index, value in ipairs(result) do
+            if index == 1 then
+                teleposX = value
+            elseif index == 2 then
+                teleposY = value
+            end
+        end
+
+        local telepos = Vector2(tonumber(teleposX), tonumber(teleposY))
+
+        client.Character.TeleportTo(telepos)
+
+        client.Character.CharacterHealth.ApplyAffliction(client.Character.AnimController.GetLimb(LimbType.Torso), spiderteleportPrefab.Instantiate(1))
+    end)
+
     Hook.Add("mementostorage", function(effect, deltaTime, item, targets, worldPosition, element)
         -- TODO: memento conserves the condition and quality of the item. items within items are just placed in the central container. cache items at start of round so on roundend it goes back to what you had.
         local caster = item.ParentInventory.Owner
@@ -3544,7 +4010,7 @@ if SERVER then
         for paint in item.OwnInventory.GetAllItems(false) do
             Entity.Spawner.AddEntityToRemoveQueue(paint)
             paint.Remove()
-        end     
+        end
         if paintcolour == 'blue' then
             Entity.Spawner.AddItemToSpawnQueue(bluepaintPrefab, item.OwnInventory, nil, nil, function(item2)
 
@@ -3635,6 +4101,11 @@ if SERVER then
 
     Hook.Add("roundEnd", "reset stuff", function ()
         roundhasstarted = false
+        for _, characters in pairs(Character.CharacterList) do
+            if characters.Info.GetSavedStatValue(StatTypes.None, "dominus_tempocost") > 0 then
+                characters.Info.ResetSavedStatValue("dominus_tempocost")
+            end
+        end
     end)
 
     Hook.Add("roundStart", "start stuff", function ()
