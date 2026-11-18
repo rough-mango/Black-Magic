@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
-<contentpackage name="Black Magic" modversion="0.00000000000000000001" corepackage="False" steamworkshopid="3799533227" gameversion="1.13.4.0">
+<contentpackage name="Black Magic" modversion="0.0101010101010101001010" corepackage="False" steamworkshopid="3799533227" gameversion="1.13.5.0">
   <Other file="%ModDir%/sprites/Afflictions.png" />
   <Other file="%ModDir%/sprites/circle.jpg" />
   <Other file="%ModDir%/sprites/FactionItems.png" />

@@ -530,8 +530,7 @@
         <Effect minstrength="2" maxstrength="3" >
           <StatusEffect target="Character" setvalue="true">
             <Affliction identifier="strangle" strength="0"/> 
-            <Affliction identifier="oxygenlow" strength="60"/> 
-            <Affliction identifier="hypoxemia" strength="50"/> 
+            <Affliction identifier="oxygenlow" strength="10"/> 
           </StatusEffect >
         </Effect>
         <Effect minstrength="0" maxstrength="1" >
@@ -543,10 +542,6 @@
           <StatusEffect target="Character">
             <Sound file="%ModDir%/sounds/bloodbending-final.ogg" loop="true" volume="0.7" dontmuffle="false" />
           </StatusEffect>
-          <StatusEffect target="Character">
-            <Conditional oxygenlow="gt 180" />
-            <Affliction identifier="cerebralhypoxia" strength="10"/> 
-          </StatusEffect >
           <StatusEffect target="Character" setvalue="true">
             <Affliction identifier="stun" strength="1"/> 
           </StatusEffect >
@@ -598,11 +593,12 @@
         <icon texture="%ModDir%/sprites/Afflictions.png" sourcerect="768,0,128,128" origin="0,0"/> <!-- I stole this from Real Sonar -->
         <Effect minstrength="4" maxstrength="5">
           <StatusEffect target="Character" setvalue="true" targetlimbs="LeftArm">
-            <Affliction identifier="gate_ta_la" strength="0.5"/> 
             <Affliction identifier="divelloamputationla" strength="0"/>
             <Affliction identifier="divello_limbcut" strength="0" />
             <Affliction identifier="lacerations" strength="200" />
-            <Affliction identifier="internaldamage" strength="200" />
+            <Affliction identifier="internaldamage" strength="40" />
+            <Sound file="%ModDir%/sounds/tempobreak.ogg" loop="false" volume="1" dontmuffle="false" />
+            <ParticleEmitter particle="bloodsplash" scalemultiplier="1,1" anglemax="360" emitinterval="0.5" particleamount="5" particlespersecond="20"/>
           </StatusEffect >
         </Effect>
         <Effect minstrength="0" maxstrength="3" strengthchange="5">
@@ -627,11 +623,12 @@
         <icon texture="%ModDir%/sprites/Afflictions.png" sourcerect="768,0,128,128" origin="0,0"/> <!-- I stole this from Real Sonar -->
         <Effect minstrength="4" maxstrength="5">
           <StatusEffect target="Character" setvalue="true" targetlimbs="RightArm">
-            <Affliction identifier="gate_ta_ra" strength="0.5"/> 
             <Affliction identifier="divelloamputationra" strength="0"/> 
             <Affliction identifier="divello_limbcut" strength="0" />
             <Affliction identifier="lacerations" strength="200" />
-            <Affliction identifier="internaldamage" strength="200" />
+            <Affliction identifier="internaldamage" strength="40" />
+            <Sound file="%ModDir%/sounds/tempobreak.ogg" loop="false" volume="1" dontmuffle="false" />
+            <ParticleEmitter particle="bloodsplash" scalemultiplier="1,1" anglemax="360" emitinterval="0.5" particleamount="5" particlespersecond="20"/>
           </StatusEffect >
         </Effect>
         <Effect minstrength="0" maxstrength="3" strengthchange="5">
@@ -656,11 +653,12 @@
         <icon texture="%ModDir%/sprites/Afflictions.png" sourcerect="768,0,128,128" origin="0,0"/> <!-- I stole this from Real Sonar -->
         <Effect minstrength="4" maxstrength="5">
           <StatusEffect target="Character" setvalue="true" targetlimbs="LeftLeg">
-            <Affliction identifier="gate_ta_ll" strength="0.5"/> 
             <Affliction identifier="divelloamputationll" strength="0"/> 
             <Affliction identifier="divello_limbcut" strength="0" />
             <Affliction identifier="lacerations" strength="200" />
-            <Affliction identifier="internaldamage" strength="200" />
+            <Affliction identifier="internaldamage" strength="40" />
+            <Sound file="%ModDir%/sounds/tempobreak.ogg" loop="false" volume="1" dontmuffle="false" />
+            <ParticleEmitter particle="bloodsplash" scalemultiplier="1,1" anglemax="360" emitinterval="0.5" particleamount="5" particlespersecond="20"/>
           </StatusEffect >
         </Effect>
         <Effect minstrength="0" maxstrength="3" strengthchange="5">
@@ -685,11 +683,12 @@
         <icon texture="%ModDir%/sprites/Afflictions.png" sourcerect="768,0,128,128" origin="0,0"/> <!-- I stole this from Real Sonar -->
         <Effect minstrength="4" maxstrength="5">
           <StatusEffect target="Character" setvalue="true" targetlimbs="RightLeg">
-            <Affliction identifier="gate_ta_rl" strength="0.5"/> 
             <Affliction identifier="divelloamputationrl" strength="0"/> 
             <Affliction identifier="divello_limbcut" strength="0" />
             <Affliction identifier="lacerations" strength="200" />
-            <Affliction identifier="internaldamage" strength="200" />
+            <Affliction identifier="internaldamage" strength="40" />
+            <Sound file="%ModDir%/sounds/tempobreak.ogg" loop="false" volume="1" dontmuffle="false" />
+            <ParticleEmitter particle="bloodsplash" scalemultiplier="1,1" anglemax="360" emitinterval="0.5" particleamount="5" particlespersecond="20"/>
           </StatusEffect >
         </Effect>
         <Effect minstrength="0" maxstrength="3" strengthchange="5">
@@ -716,7 +715,10 @@
           <StatusEffect target="Character" setvalue="true">
             <Affliction identifier="divelloamputationh" strength="0"/> 
             <Affliction identifier="divello_limbcut" strength="0" />
-            <Affliction identifier="gate_ta_h" strength="0.5"/> 
+            <Affliction identifier="lacerations" strength="200" />
+            <Affliction identifier="internaldamage" strength="40" />
+            <Sound file="%ModDir%/sounds/tempobreak.ogg" loop="false" volume="1" dontmuffle="false" />
+            <ParticleEmitter particle="bloodsplash" scalemultiplier="1,1" anglemax="360" emitinterval="0.5" particleamount="5" particlespersecond="20"/>
           </StatusEffect >
         </Effect>
         <Effect minstrength="0" maxstrength="3" strengthchange="1">
@@ -908,10 +910,7 @@
       <Effect minstrength="0" maxstrength="1" resistancefor="damage,stun" minresistance="0.25" maxresistance="0.25">
         <StatusEffect target="Character">
           <Affliction identifier="psychosis" strength="1"/> 
-          <Affliction identifier="cerebralhypoxia" strength="1.5"/> 
-        </StatusEffect>
-        <StatusEffect target="Character" setvalue="true">
-          <Affliction identifier="analgesia" strength="20"/> 
+          <Affliction identifier="internaldamage" strength="1.5"/> 
         </StatusEffect>
       </Effect>
     </Affliction>
@@ -1184,7 +1183,6 @@
           <StatusEffect target="Character" interval="0.1" disabledeltatime="true">
             <ReduceAffliction identifier="bloodloss" strength="0.05"/>
             <ReduceAffliction identifier="bleeding" strength="0.05"/>
-            <ReduceAffliction identifier="internalbleeding" strength="0.05"/>
           </StatusEffect>
         </Effect>
     </Affliction>

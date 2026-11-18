@@ -1,5 +1,5 @@
 <Items>
-  <Item name="Philosopher's Stone" identifier="philostone" category="Weapon" interactthroughwalls="true" cargocontaineridentifier="metalcrate" Scale="0.5" tags="smallitem" impactsoundtag="impact_metal_light">
+  <Item name="Philosopher's Stone" identifier="philostone" category="Weapon" interactthroughwalls="true" cargocontaineridentifier="metalcrate" Scale="0.2" tags="smallitem" impactsoundtag="impact_metal_light">
       <PreferredContainer secondary="wrecksecarmcab,abandonedsecarmcab,piratesecarmcab,outpostsecarmcab" amount="1" spawnprobability="0.002" />
       <PreferredContainer secondary="outpostmedcab" amount="1" spawnprobability="0.003" />
       <PreferredContainer secondary="wreckmedcab,abandonedmedcab,piratemedcab" amount="1" spawnprobability="0.004" />
@@ -7,14 +7,13 @@
       <PreferredContainer secondary="ruinstoragesmall,ruinstorage,ruinstoragelarge,ruintreasure" amount="1" spawnprobability="0.008" />
       <PreferredContainer primary="ruintreasure" amount="1" spawnprobability="0.01" />
       
-      <InventoryIcon texture="Content/Items/InventoryIconAtlas.png" sourcerect="704,384,64,64" origin="0.5,0.5" />
-      <Sprite texture="Content/Items/Weapons/weapons_new.png" sourcerect="191,290,21,7" depth="0.55" origin="0.5,0.5" />
+      <Sprite texture="%ModDir%/sprites/Gems.png" depth="0.3" sourcerect="520,769,119,123" origin="0.5,0.5" />
       <Body width="29" height="10" density="30" />
       <Pickable slots="Any" msg="ItemMsgPickUpSelect" />
       <Upgrade gameversion="0.10.0.0" scale="0.5" />
     </Item>
 
-  <Item name="Lannis' Amulet" identifier="lannisamulet" category="Equipment" tags="mediumitem,mobilecontainer,tool" showcontentsintooltip="true" Scale="0.5" fireproof="true" impactsoundtag="impact_soft">
+  <Item name="Lannis' Amulet" identifier="lannisamulet" category="Equipment" tags="mediumitem,mobilecontainer,tool" showcontentsintooltip="true" Scale="0.2" fireproof="true" impactsoundtag="impact_soft">
       <PreferredContainer secondary="wrecksecarmcab,abandonedsecarmcab,piratesecarmcab,outpostsecarmcab" amount="1" spawnprobability="0.002" />
       <PreferredContainer secondary="outpostmedcab" amount="1" spawnprobability="0.003" />
       <PreferredContainer secondary="wreckmedcab,abandonedmedcab,piratemedcab" amount="1" spawnprobability="0.004" />
@@ -43,7 +42,7 @@
     <LightComponent lightcolor="88,121,142,225" range="100" powerconsumption="0" flicker="0.0" flickerspeed="0.5" pulsefrequency="0.4" pulseamount="0" ison="true" drawbehindsubs="true">
       <LightTexture texture="Content/Lights/pointlight_rays.png" origin="0.5,0.5" />
     </LightComponent>
-    <Sprite texture="Content/Items/Materials/Minerals.png" depth="0.3" sourcerect="647,769,119,123" origin="0.5,0.5" />
+    <Sprite texture="%ModDir%/sprites/Gems.png" depth="0.3" sourcerect="647,769,119,123" origin="0.5,0.5" />
     <Body radius="40" width="20" density="25" />
     <Holdable slots="Any,RightHand+LeftHand" handle1="-10,-18" handle2="-10,-18" holdangle="0" holdpos="30,-5" aimangle="-5" aimable="false"  msg="ItemMsgPickUpSelect" >
       <StatusEffect type="Always" target="This,Character">
@@ -57,7 +56,7 @@
       </StatusEffect>
         
     </Holdable>
-    <Terminal canbeselected="true" msg="ItemMsgInteractSelect" AllowInGameEditing="false" AutoHideScrollbar="true" readonly="true" autoscrolltobottom="false" linestartsymbol="" marginmultiplier="1.5" drawhudwhenequipped="true">
+    <Terminal canbeselected="true" msg="ItemMsgInteractSelect" AllowInGameEditing="false" AutoHideScrollbar="true" readonly="true" autoscrolltobottom="false" linestartsymbol="" marginmultiplier="0" drawhudwhenequipped="true">
       <GuiFrame relativesize="0.3,0.3" anchor="CenterLeft" style="riftgemUI" hidedragicons="true" />
     </Terminal>
   </Item>
@@ -98,24 +97,24 @@
       <PreferredContainer secondary="researchcontainer" amount="1" spawnprobability="0.005"/>
       <PreferredContainer secondary="ruinstoragesmall,ruinstorage,ruinstoragelarge,ruintreasure" amount="1" spawnprobability="0.008" />
       <PreferredContainer primary="ruintreasure" amount="1" spawnprobability="0.01" />
-      <InventoryIcon texture="Content/Items/InventoryIconAtlas.png" sourcerect="832,576,64,64" origin="0.5,0.5" />
-      <Sprite texture="Content/Items/Tools/tools.png" sourcerect="256,102,112,54" depth="0.6" />
+      <InventoryIcon texture="%ModDir%/xml/OutfitIcons.png" sheetindex="6,9" sheetelementsize="64,64" />
+      <Sprite name="Amon Armour" texture="%ModDir%/xml/OutfitDropIcons.png" sourcerect="745,150,125,77" depth="0.6" origin="0.5,0.5" />
       <Body width="100" height="45" density="15" />
       <Wearable slots="Any,InnerClothes" msg="ItemMsgPickUpSelect">
-        <sprite name="Assistant's Uniform Torso" texture="Illusionist.png" limb="Torso" hidelimb="false" inherittexturescale="true" inheritorigin="true" inheritsourcerect="true" />
-        <sprite name="Assistant's Uniform Right Hand" texture="Illusionist.png" limb="RightHand" hidelimb="true" inherittexturescale="true" inheritorigin="true" inheritsourcerect="true" />
-        <sprite name="Assistant's Uniform Left Hand" texture="Illusionist.png" limb="LeftHand" hidelimb="true" inherittexturescale="true" inheritorigin="true" inheritsourcerect="true" />
-        <sprite name="Assistant's Uniform Left Lower Arm" texture="Illusionist.png" limb="LeftForearm" hidelimb="true" inherittexturescale="true" inheritorigin="true" inheritsourcerect="true" />
-        <sprite name="Assistant's Uniform Right Lower Arm" texture="Illusionist.png" limb="RightForearm" hidelimb="true" inherittexturescale="true" inheritorigin="true" inheritsourcerect="true" />
-        <sprite name="Assistant's Uniform Left Upper Arm" texture="Illusionist.png" limb="LeftArm" hidelimb="true" inherittexturescale="true" inheritorigin="true" inheritsourcerect="true" />
-        <sprite name="Assistant's Uniform Right Upper Arm" texture="Illusionist.png" limb="RightArm" hidelimb="true" inherittexturescale="true" inheritorigin="true" inheritsourcerect="true" />
-        <sprite name="Assistant's Uniform Waist" texture="Illusionist.png" limb="Waist" hidelimb="true" inherittexturescale="true" inheritorigin="true" inheritsourcerect="true" />
-        <sprite name="Assistant's Uniform Right Thigh" texture="Illusionist.png" limb="RightThigh" hidelimb="true" inherittexturescale="true" inheritorigin="true" inheritsourcerect="true" />
-        <sprite name="Assistant's Uniform Left Thigh" texture="Illusionist.png" limb="LeftThigh" hidelimb="true" inherittexturescale="true" inheritorigin="true" inheritsourcerect="true" />
-        <sprite name="Assistant's Uniform Right Leg" texture="Illusionist.png" limb="RightLeg" hidelimb="true" inherittexturescale="true" inheritorigin="true" inheritsourcerect="true" />
-        <sprite name="Assistant's Uniform Left Leg" texture="Illusionist.png" limb="LeftLeg" hidelimb="true" inherittexturescale="true" inheritorigin="true" inheritsourcerect="true" />
-        <sprite name="Assistant's Uniform Right Shoe" texture="Illusionist.png" limb="RightFoot" hidelimb="true" inherittexturescale="true" inheritorigin="true" inheritsourcerect="true" />
-        <sprite name="Assistant's Uniform Left Shoe" texture="Illusionist.png" limb="LeftFoot" hidelimb="true" inherittexturescale="true" inheritorigin="true" inheritsourcerect="true" />
+        <sprite name="Spider Cloak Torso" texture="spidercloak.png" limb="Torso" hidelimb="false" inherittexturescale="true" inheritorigin="true" inheritsourcerect="true" />
+        <sprite name="Spider Cloak Right Hand" texture="spidercloak.png" limb="RightHand" hidelimb="true" inherittexturescale="true" inheritorigin="true" inheritsourcerect="true" />
+        <sprite name="Spider Cloak Left Hand" texture="spidercloak.png" limb="LeftHand" hidelimb="true" inherittexturescale="true" inheritorigin="true" inheritsourcerect="true" />
+        <sprite name="Spider Cloak Left Lower Arm" texture="spidercloak.png" limb="LeftForearm" hidelimb="true" inherittexturescale="true" inheritorigin="true" inheritsourcerect="true" />
+        <sprite name="Spider Cloak Right Lower Arm" texture="spidercloak.png" limb="RightForearm" hidelimb="true" inherittexturescale="true" inheritorigin="true" inheritsourcerect="true" />
+        <sprite name="Spider Cloak Left Upper Arm" texture="spidercloak.png" limb="LeftArm" hidelimb="true" inherittexturescale="true" inheritorigin="true" inheritsourcerect="true" />
+        <sprite name="Spider Cloak Right Upper Arm" texture="spidercloak.png" limb="RightArm" hidelimb="true" inherittexturescale="true" inheritorigin="true" inheritsourcerect="true" />
+        <sprite name="Spider Cloak Waist" texture="spidercloak.png" limb="Waist" hidelimb="true" inherittexturescale="true" inheritorigin="true" inheritsourcerect="true" />
+        <sprite name="Spider Cloak Right Thigh" texture="spidercloak.png" limb="RightThigh" hidelimb="true" inherittexturescale="true" inheritorigin="true" inheritsourcerect="true" />
+        <sprite name="Spider Cloak Left Thigh" texture="spidercloak.png" limb="LeftThigh" hidelimb="true" inherittexturescale="true" inheritorigin="true" inheritsourcerect="true" />
+        <sprite name="Spider Cloak Right Leg" texture="spidercloak.png" limb="RightLeg" hidelimb="true" inherittexturescale="true" inheritorigin="true" inheritsourcerect="true" />
+        <sprite name="Spider Cloak Left Leg" texture="spidercloak.png" limb="LeftLeg" hidelimb="true" inherittexturescale="true" inheritorigin="true" inheritsourcerect="true" />
+        <sprite name="Spider Cloak Right Shoe" texture="spidercloak.png" limb="RightFoot" hidelimb="true" inherittexturescale="true" inheritorigin="true" inheritsourcerect="true" />
+        <sprite name="Spider Cloak Left Shoe" texture="spidercloak.png" limb="LeftFoot" hidelimb="true" inherittexturescale="true" inheritorigin="true" inheritsourcerect="true" />
         <StatusEffect type="OnWearing" target="This,Character" SpeedMultiplier="1.7" setvalue="true" disabledeltatime="true" />
       </Wearable>
     </Item>

@@ -1,6 +1,6 @@
 <Talents>
   <Talent identifier="corporesano">
-    <Icon texture="Content/UI/TalentsIcons2.png" sheetindex="1,1" sheetelementsize="128,128"/>
+    <Icon texture="%ModDir%/sprites/TalentIcons.png" sheetindex="0,0" sheetelementsize="128,128"/>
     <Description tag="talentdescription.corporesano" >
       <Replace tag="[amount]" value="20" color="gui.green" />
     </Description>
@@ -11,7 +11,7 @@
     </AbilityGroupEffect>
   </Talent>
   <Talent identifier="sharedknowledge">
-    <Icon texture="Content/UI/TalentsIcons2.png" sheetindex="1,1" sheetelementsize="128,128"/>
+    <Icon texture="%ModDir%/sprites/TalentIcons.png" sheetindex="1,0" sheetelementsize="128,128"/>
     <Description tag="talentdescription.appliestoallcrew"/>
     <Description tag="talentdescription.sharedknowledge" >
       <Replace tag="[amount]" value="50" color="gui.green"/>
@@ -37,7 +37,7 @@
     </Description>
   </Talent>
   <Talent identifier="lawbreaker">
-    <Icon texture="Content/UI/TalentsIcons2.png" sheetindex="1,1" sheetelementsize="128,128"/>
+    <Icon texture="%ModDir%/sprites/TalentIcons.png" sheetindex="2,0" sheetelementsize="128,128"/>
     <Description tag="talentdescription.lawbreaker" >
       <Replace tag="[amount]" value="10" color="gui.green" />
       <Replace tag="[stattype]" value="Backfiring" color="gui.red"/>
@@ -74,7 +74,7 @@
     </Description>
   </Talent>
   <Talent identifier="levelzerospells">
-    <Icon texture="Content/UI/TalentsIcons2.png" sheetindex="1,1" sheetelementsize="128,128"/>
+    <Icon texture="%ModDir%/sprites/TalentIcons.png" sheetindex="3,0" sheetelementsize="128,128"/>
     <Description tag="talentdescription.levelzerospells" >
       <Replace tag="[spell]" value="Cantrips" color="gui.textcolorbright" />
       <Replace tag="[stattype]" value="Tempo" color="gui.blue"/>
@@ -96,7 +96,7 @@
     </AbilityGroupEffect>
   </Talent>
   <Talent identifier="mageintuition">
-    <Icon texture="Content/UI/TalentsIcons2.png" sheetindex="1,1" sheetelementsize="128,128"/>
+    <Icon texture="%ModDir%/sprites/TalentIcons.png" sheetindex="4,0" sheetelementsize="128,128"/>
     <Description tag="talentdescription.mageintuition" >
       <Replace tag="[wreck]" value="Creature" color="gui.orange"/>
       <Replace tag="[stattype]" value="5" color="gui.green"/>
@@ -137,11 +137,23 @@
     <Icon texture="Content/UI/TalentsIcons2.png" sheetindex="1,1" sheetelementsize="128,128"/>
     <Description tag="talentdescription.allegiance_amon" >
     </Description>
+    <Description tag="talentdescription.unlockrecipe">
+      <Replace tag="[itemname]" value="Amon Armour" color="gui.orange"/>
+    </Description>
+    <Description tag="talentdescription.unlockrecipe">
+      <Replace tag="[itemname]" value="Amon Mask" color="gui.orange"/>
+    </Description>
+    <AddedRecipe itemidentifier="amonarmour"/>
+    <AddedRecipe itemidentifier="amonmask"/>
   </Talent>
   <Talent identifier="allegiance_illusionist">
     <Icon texture="Content/UI/TalentsIcons2.png" sheetindex="1,1" sheetelementsize="128,128"/>
     <Description tag="talentdescription.allegiance_illusionist" >
     </Description>
+    <Description tag="talentdescription.unlockrecipe">
+      <Replace tag="[itemname]" value="Illusionist Uniform" color="gui.orange"/>
+    </Description>
+    <AddedRecipe itemidentifier="illusionistuniform"/>
   </Talent>
 
   <Talent identifier="amon_reckless">

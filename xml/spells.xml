@@ -37,7 +37,7 @@
       <!-- do burn damage to characters -->
       <StatusEffect type="OnUse" target="UseTarget" >
         <Conditional InWater="false"/>
-        <Affliction identifier="burn" amount="10" />
+        <Affliction identifier="burn" amount="3" />
         <Affliction identifier="burning" amount="10" />
         <Affliction identifier="stun" amount="5" />
       </StatusEffect>

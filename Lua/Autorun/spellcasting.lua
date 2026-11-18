@@ -2015,8 +2015,6 @@ if SERVER then
         "backfire_manusdei"
     }
 
-    local neurotraumaPrefab = AfflictionPrefab.Prefabs["cerebralhypoxia"]
-    local internalbleedingPrefab = AfflictionPrefab.Prefabs["internalbleeding"]
     local internaldamagePrefab = AfflictionPrefab.Prefabs["internaldamage"]
     local bleedingPrefab = AfflictionPrefab.Prefabs["bleeding"]
     local bloodlossPrefab = AfflictionPrefab.Prefabs["bloodloss"]
@@ -2209,7 +2207,6 @@ if SERVER then
                                 character.CharacterHealth.ApplyAffliction(character.AnimController.GetLimb(LimbType.Head), bleedingPrefab.Instantiate(85))
                             end
                             character.CharacterHealth.ApplyAffliction(character.AnimController.GetLimb(LimbType.Head), internaldamagePrefab.Instantiate(20))
-                            character.CharacterHealth.ApplyAffliction(character.AnimController.GetLimb(LimbType.Head), neurotraumaPrefab.Instantiate(20))
                             character.CharacterHealth.ApplyAffliction(character.AnimController.GetLimb(LimbType.Head), tempobreakPrefab.Instantiate(10))
                         end
                     end
@@ -2637,7 +2634,6 @@ if SERVER then
                                     characters.CharacterHealth.ApplyAffliction(characters.AnimController.GetLimb(LimbType.Head), bleedingPrefab.Instantiate(85))
                                 end
                                 characters.CharacterHealth.ApplyAffliction(characters.AnimController.GetLimb(LimbType.Head), internaldamagePrefab.Instantiate(20))
-                                characters.CharacterHealth.ApplyAffliction(characters.AnimController.GetLimb(LimbType.Head), neurotraumaPrefab.Instantiate(20))
                                 characters.CharacterHealth.ApplyAffliction(characters.AnimController.GetLimb(LimbType.Head), tempobreakPrefab.Instantiate(10))
                             end
                         end
@@ -2670,7 +2666,6 @@ if SERVER then
                                     characters.CharacterHealth.ApplyAffliction(characters.AnimController.GetLimb(LimbType.Head), bleedingPrefab.Instantiate(85))
                                 end
                                 characters.CharacterHealth.ApplyAffliction(characters.AnimController.GetLimb(LimbType.Head), internaldamagePrefab.Instantiate(20))
-                                characters.CharacterHealth.ApplyAffliction(characters.AnimController.GetLimb(LimbType.Head), neurotraumaPrefab.Instantiate(20))
                                 characters.CharacterHealth.ApplyAffliction(characters.AnimController.GetLimb(LimbType.Head), tempobreakPrefab.Instantiate(10))
                                 for _, client in pairs(Client.ClientList) do
                                     for steamid, observername in pairs(observer) do
@@ -2740,7 +2735,6 @@ if SERVER then
                                 characters.CharacterHealth.ApplyAffliction(characters.AnimController.GetLimb(LimbType.Head), bleedingPrefab.Instantiate(85))
                             end
                             characters.CharacterHealth.ApplyAffliction(characters.AnimController.GetLimb(LimbType.Head), internaldamagePrefab.Instantiate(20))
-                            characters.CharacterHealth.ApplyAffliction(characters.AnimController.GetLimb(LimbType.Head), neurotraumaPrefab.Instantiate(20))
                             characters.CharacterHealth.ApplyAffliction(characters.AnimController.GetLimb(LimbType.Head), tempobreakPrefab.Instantiate(10))
                         end
                     end
@@ -3104,7 +3098,6 @@ if SERVER then
                     client.Character.CharacterHealth.ApplyAffliction(client.Character.AnimController.GetLimb(LimbType.Head), bleedingPrefab.Instantiate(85))
                 end
                 client.Character.CharacterHealth.ApplyAffliction(client.Character.AnimController.GetLimb(LimbType.Head), internaldamagePrefab.Instantiate(20))
-                client.Character.CharacterHealth.ApplyAffliction(client.Character.AnimController.GetLimb(LimbType.Head), neurotraumaPrefab.Instantiate(20))
                 client.Character.CharacterHealth.ApplyAffliction(client.Character.AnimController.GetLimb(LimbType.Head), tempobreakPrefab.Instantiate(10))
 
             elseif optional_cmd == 'BODY_ARMS_TRUE' then
@@ -3567,7 +3560,6 @@ if SERVER then
                                 characters.CharacterHealth.ApplyAffliction(characters.AnimController.GetLimb(LimbType.Head), bleedingPrefab.Instantiate(85))
                             end
                             characters.CharacterHealth.ApplyAffliction(characters.AnimController.GetLimb(LimbType.Head), internaldamagePrefab.Instantiate(20))
-                            characters.CharacterHealth.ApplyAffliction(characters.AnimController.GetLimb(LimbType.Head), neurotraumaPrefab.Instantiate(20))
                             characters.CharacterHealth.ApplyAffliction(characters.AnimController.GetLimb(LimbType.Head), tempobreakPrefab.Instantiate(10))
                         end
                     end
@@ -3697,7 +3689,6 @@ if SERVER then
                                     magicman.CharacterHealth.ApplyAffliction(magicman.AnimController.GetLimb(LimbType.Head), bleedingPrefab.Instantiate(85))
                                 end
                                 magicman.CharacterHealth.ApplyAffliction(magicman.AnimController.GetLimb(LimbType.Head), internaldamagePrefab.Instantiate(20))
-                                magicman.CharacterHealth.ApplyAffliction(magicman.AnimController.GetLimb(LimbType.Head), neurotraumaPrefab.Instantiate(20))
                                 magicman.CharacterHealth.ApplyAffliction(magicman.AnimController.GetLimb(LimbType.Head), tempobreakPrefab.Instantiate(10))
                                 victim.CharacterHealth.ApplyAffliction(victim.AnimController.GetLimb(LimbType.Torso), stranglePrefab.Instantiate(3))
                                 nocere_victims[victim.Name] = nil

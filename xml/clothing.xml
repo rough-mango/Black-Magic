@@ -1,29 +1,38 @@
 <Items>
     <Item name="Mage Robes" identifier="magerobes" category="Equipment" tags="mediumitem,mobilecontainer,tool" showcontentsintooltip="true" Scale="0.5" fireproof="true" impactsoundtag="impact_soft">
-      <PreferredContainer secondary="wrecksecarmcab,abandonedsecarmcab,piratesecarmcab,outpostsecarmcab" amount="1" spawnprobability="0.002" />
-      <PreferredContainer secondary="outpostmedcab" amount="1" spawnprobability="0.003" />
-      <PreferredContainer secondary="wreckmedcab,abandonedmedcab,piratemedcab" amount="1" spawnprobability="0.004" />
-      <PreferredContainer secondary="researchcontainer" amount="1" spawnprobability="0.005"/>
-      <PreferredContainer secondary="ruinstoragesmall,ruinstorage,ruinstoragelarge,ruintreasure" amount="1" spawnprobability="0.008" />
-      <PreferredContainer primary="ruintreasure" amount="1" spawnprobability="0.01" />
+      <Price baseprice="500">
+        <Price storeidentifier="merchantoutpost" sold="false" multiplier="1.3" />
+        <Price storeidentifier="merchantcity" multiplier="1.2" minavailable="1" sold="false" />
+        <Price storeidentifier="merchantresearch" sold="false" />
+        <Price storeidentifier="merchantmilitary" multiplier="0.9" minavailable="3" />
+        <Price storeidentifier="merchantmine" sold="false" />
+        <Price storeidentifier="merchantarmory" multiplier="0.9" minavailable="3" />
+      </Price>
+      <Deconstruct time="40">
+        <Item identifier="ballisticfiber" amount="2" />
+      </Deconstruct>
+      <Fabricate suitablefabricators="fabricator" requiredtime="30">
+        <RequiredSkill identifier="magic" level="20" />
+        <RequiredItem identifier="ballisticfiber" amount="6" />
+      </Fabricate>
       <InventoryIcon texture="%ModDir%/xml/OutfitIcons.png" sheetindex="6,8" sheetelementsize="64,64" />
       <Sprite texture="%ModDir%/xml/OutfitDropIcons.png" sourcerect="769,297,120,56" depth="0.6" origin="0.5,0.5" />
       <Body width="100" height="45" density="15" />
       <Wearable slots="Any,InnerClothes" msg="ItemMsgPickUpSelect">
-        <sprite name="Assistant's Uniform Torso" texture="Mage.png" limb="Torso" hidelimb="false" inherittexturescale="true" inheritorigin="true" inheritsourcerect="true" />
-        <sprite name="Assistant's Uniform Right Hand" texture="Mage.png" limb="RightHand" hidelimb="true" inherittexturescale="true" inheritorigin="true" inheritsourcerect="true" />
-        <sprite name="Assistant's Uniform Left Hand" texture="Mage.png" limb="LeftHand" hidelimb="true" inherittexturescale="true" inheritorigin="true" inheritsourcerect="true" />
-        <sprite name="Assistant's Uniform Left Lower Arm" texture="Mage.png" limb="LeftForearm" hidelimb="true" inherittexturescale="true" inheritorigin="true" inheritsourcerect="true" />
-        <sprite name="Assistant's Uniform Right Lower Arm" texture="Mage.png" limb="RightForearm" hidelimb="true" inherittexturescale="true" inheritorigin="true" inheritsourcerect="true" />
-        <sprite name="Assistant's Uniform Left Upper Arm" texture="Mage.png" limb="LeftArm" hidelimb="true" inherittexturescale="true" inheritorigin="true" inheritsourcerect="true" />
-        <sprite name="Assistant's Uniform Right Upper Arm" texture="Mage.png" limb="RightArm" hidelimb="true" inherittexturescale="true" inheritorigin="true" inheritsourcerect="true" />
-        <sprite name="Assistant's Uniform Waist" texture="Mage.png" limb="Waist" hidelimb="true" inherittexturescale="true" inheritorigin="true" inheritsourcerect="true" />
-        <sprite name="Assistant's Uniform Right Thigh" texture="Mage.png" limb="RightThigh" hidelimb="true" inherittexturescale="true" inheritorigin="true" inheritsourcerect="true" />
-        <sprite name="Assistant's Uniform Left Thigh" texture="Mage.png" limb="LeftThigh" hidelimb="true" inherittexturescale="true" inheritorigin="true" inheritsourcerect="true" />
-        <sprite name="Assistant's Uniform Right Leg" texture="Mage.png" limb="RightLeg" hidelimb="true" inherittexturescale="true" inheritorigin="true" inheritsourcerect="true" />
-        <sprite name="Assistant's Uniform Left Leg" texture="Mage.png" limb="LeftLeg" hidelimb="true" inherittexturescale="true" inheritorigin="true" inheritsourcerect="true" />
-        <sprite name="Assistant's Uniform Right Shoe" texture="Mage.png" limb="RightFoot" hidelimb="true" inherittexturescale="true" inheritorigin="true" inheritsourcerect="true" />
-        <sprite name="Assistant's Uniform Left Shoe" texture="Mage.png" limb="LeftFoot" hidelimb="true" inherittexturescale="true" inheritorigin="true" inheritsourcerect="true" />
+        <sprite name="Mage's Uniform Torso" texture="Mage.png" limb="Torso" hidelimb="false" inherittexturescale="true" inheritorigin="true" inheritsourcerect="true" />
+        <sprite name="Mage's Uniform Right Hand" texture="Mage.png" limb="RightHand" hidelimb="true" inherittexturescale="true" inheritorigin="true" inheritsourcerect="true" />
+        <sprite name="Mage's Uniform Left Hand" texture="Mage.png" limb="LeftHand" hidelimb="true" inherittexturescale="true" inheritorigin="true" inheritsourcerect="true" />
+        <sprite name="Mage's Uniform Left Lower Arm" texture="Mage.png" limb="LeftForearm" hidelimb="true" inherittexturescale="true" inheritorigin="true" inheritsourcerect="true" />
+        <sprite name="Mage's Uniform Right Lower Arm" texture="Mage.png" limb="RightForearm" hidelimb="true" inherittexturescale="true" inheritorigin="true" inheritsourcerect="true" />
+        <sprite name="Mage's Uniform Left Upper Arm" texture="Mage.png" limb="LeftArm" hidelimb="true" inherittexturescale="true" inheritorigin="true" inheritsourcerect="true" />
+        <sprite name="Mage's Uniform Right Upper Arm" texture="Mage.png" limb="RightArm" hidelimb="true" inherittexturescale="true" inheritorigin="true" inheritsourcerect="true" />
+        <sprite name="Mage's Uniform Waist" texture="Mage.png" limb="Waist" hidelimb="true" inherittexturescale="true" inheritorigin="true" inheritsourcerect="true" />
+        <sprite name="Mage's Uniform Right Thigh" texture="Mage.png" limb="RightThigh" hidelimb="true" inherittexturescale="true" inheritorigin="true" inheritsourcerect="true" />
+        <sprite name="Mage's Uniform Left Thigh" texture="Mage.png" limb="LeftThigh" hidelimb="true" inherittexturescale="true" inheritorigin="true" inheritsourcerect="true" />
+        <sprite name="Mage's Uniform Right Leg" texture="Mage.png" limb="RightLeg" hidelimb="true" inherittexturescale="true" inheritorigin="true" inheritsourcerect="true" />
+        <sprite name="Mage's Uniform Left Leg" texture="Mage.png" limb="LeftLeg" hidelimb="true" inherittexturescale="true" inheritorigin="true" inheritsourcerect="true" />
+        <sprite name="Mage's Uniform Right Shoe" texture="Mage.png" limb="RightFoot" hidelimb="true" inherittexturescale="true" inheritorigin="true" inheritsourcerect="true" />
+        <sprite name="Mage's Uniform Left Shoe" texture="Mage.png" limb="LeftFoot" hidelimb="true" inherittexturescale="true" inheritorigin="true" inheritsourcerect="true" />
         <SkillModifier skillidentifier="magic" skillvalue="5" />
         <damagemodifier armorsector="0.0,360.0" afflictionidentifiers="burn," damagemultiplier="0.95" />
         <damagemodifier armorsector="0.0,360.0" afflictionidentifiers="gunshotwound, lacerations" damagemultiplier="0.9" />
@@ -31,31 +40,113 @@
     </Item>
 
     <Item name="Wizard Robes" identifier="wizardrobes" category="Equipment" tags="mediumitem,mobilecontainer,tool" showcontentsintooltip="true" Scale="0.5" fireproof="true" impactsoundtag="impact_soft">
-      <PreferredContainer secondary="wrecksecarmcab,abandonedsecarmcab,piratesecarmcab,outpostsecarmcab" amount="1" spawnprobability="0.002" />
-      <PreferredContainer secondary="outpostmedcab" amount="1" spawnprobability="0.003" />
-      <PreferredContainer secondary="wreckmedcab,abandonedmedcab,piratemedcab" amount="1" spawnprobability="0.004" />
-      <PreferredContainer secondary="researchcontainer" amount="1" spawnprobability="0.005"/>
-      <PreferredContainer secondary="ruinstoragesmall,ruinstorage,ruinstoragelarge,ruintreasure" amount="1" spawnprobability="0.008" />
-      <PreferredContainer primary="ruintreasure" amount="1" spawnprobability="0.01" />
+      <Price baseprice="500">
+        <Price storeidentifier="merchantoutpost" sold="false" multiplier="1.3" />
+        <Price storeidentifier="merchantcity" multiplier="1.2" minavailable="1" sold="false" />
+        <Price storeidentifier="merchantresearch" sold="false" />
+        <Price storeidentifier="merchantmilitary" multiplier="0.9" minavailable="3" />
+        <Price storeidentifier="merchantmine" sold="false" />
+        <Price storeidentifier="merchantarmory" multiplier="0.9" minavailable="3" />
+      </Price>
+      <Deconstruct time="40">
+        <Item identifier="ballisticfiber" amount="2" />
+      </Deconstruct>
+      <Fabricate suitablefabricators="fabricator" requiredtime="30">
+        <RequiredSkill identifier="magic" level="20" />
+        <RequiredItem identifier="ballisticfiber" amount="6" />
+      </Fabricate>
       <InventoryIcon texture="%ModDir%/xml/OutfitIcons.png" sheetindex="5,8" sheetelementsize="64,64" />
       <Sprite texture="%ModDir%/xml/OutfitDropIcons.png" sourcerect="769,297,120,56" depth="0.6" origin="0.5,0.5" />
       <Body width="100" height="45" density="15" />
       <Wearable slots="Any,InnerClothes" msg="ItemMsgPickUpSelect">
-        <sprite name="Assistant's Uniform Torso" texture="Wizard.png" limb="Torso" hidelimb="false" inherittexturescale="true" inheritorigin="true" inheritsourcerect="true" />
-        <sprite name="Assistant's Uniform Right Hand" texture="Wizard.png" limb="RightHand" hidelimb="true" inherittexturescale="true" inheritorigin="true" inheritsourcerect="true" />
-        <sprite name="Assistant's Uniform Left Hand" texture="Wizard.png" limb="LeftHand" hidelimb="true" inherittexturescale="true" inheritorigin="true" inheritsourcerect="true" />
-        <sprite name="Assistant's Uniform Left Lower Arm" texture="Wizard.png" limb="LeftForearm" hidelimb="true" inherittexturescale="true" inheritorigin="true" inheritsourcerect="true" />
-        <sprite name="Assistant's Uniform Right Lower Arm" texture="Wizard.png" limb="RightForearm" hidelimb="true" inherittexturescale="true" inheritorigin="true" inheritsourcerect="true" />
-        <sprite name="Assistant's Uniform Left Upper Arm" texture="Wizard.png" limb="LeftArm" hidelimb="true" inherittexturescale="true" inheritorigin="true" inheritsourcerect="true" />
-        <sprite name="Assistant's Uniform Right Upper Arm" texture="Wizard.png" limb="RightArm" hidelimb="true" inherittexturescale="true" inheritorigin="true" inheritsourcerect="true" />
-        <sprite name="Assistant's Uniform Waist" texture="Wizard.png" limb="Waist" hidelimb="true" inherittexturescale="true" inheritorigin="true" inheritsourcerect="true" />
-        <sprite name="Assistant's Uniform Right Thigh" texture="Wizard.png" limb="RightThigh" hidelimb="true" inherittexturescale="true" inheritorigin="true" inheritsourcerect="true" />
-        <sprite name="Assistant's Uniform Left Thigh" texture="Wizard.png" limb="LeftThigh" hidelimb="true" inherittexturescale="true" inheritorigin="true" inheritsourcerect="true" />
-        <sprite name="Assistant's Uniform Right Leg" texture="Wizard.png" limb="RightLeg" hidelimb="true" inherittexturescale="true" inheritorigin="true" inheritsourcerect="true" />
-        <sprite name="Assistant's Uniform Left Leg" texture="Wizard.png" limb="LeftLeg" hidelimb="true" inherittexturescale="true" inheritorigin="true" inheritsourcerect="true" />
-        <sprite name="Assistant's Uniform Right Shoe" texture="Wizard.png" limb="RightFoot" hidelimb="true" inherittexturescale="true" inheritorigin="true" inheritsourcerect="true" />
-        <sprite name="Assistant's Uniform Left Shoe" texture="Wizard.png" limb="LeftFoot" hidelimb="true" inherittexturescale="true" inheritorigin="true" inheritsourcerect="true" />
+        <sprite name="Wizard's Uniform Torso" texture="Wizard.png" limb="Torso" hidelimb="false" inherittexturescale="true" inheritorigin="true" inheritsourcerect="true" />
+        <sprite name="Wizard's Uniform Right Hand" texture="Wizard.png" limb="RightHand" hidelimb="true" inherittexturescale="true" inheritorigin="true" inheritsourcerect="true" />
+        <sprite name="Wizard's Uniform Left Hand" texture="Wizard.png" limb="LeftHand" hidelimb="true" inherittexturescale="true" inheritorigin="true" inheritsourcerect="true" />
+        <sprite name="Wizard's Uniform Left Lower Arm" texture="Wizard.png" limb="LeftForearm" hidelimb="true" inherittexturescale="true" inheritorigin="true" inheritsourcerect="true" />
+        <sprite name="Wizard's Uniform Right Lower Arm" texture="Wizard.png" limb="RightForearm" hidelimb="true" inherittexturescale="true" inheritorigin="true" inheritsourcerect="true" />
+        <sprite name="Wizard's Uniform Left Upper Arm" texture="Wizard.png" limb="LeftArm" hidelimb="true" inherittexturescale="true" inheritorigin="true" inheritsourcerect="true" />
+        <sprite name="Wizard's Uniform Right Upper Arm" texture="Wizard.png" limb="RightArm" hidelimb="true" inherittexturescale="true" inheritorigin="true" inheritsourcerect="true" />
+        <sprite name="Wizard's Uniform Waist" texture="Wizard.png" limb="Waist" hidelimb="true" inherittexturescale="true" inheritorigin="true" inheritsourcerect="true" />
+        <sprite name="Wizard's Uniform Right Thigh" texture="Wizard.png" limb="RightThigh" hidelimb="true" inherittexturescale="true" inheritorigin="true" inheritsourcerect="true" />
+        <sprite name="Wizard's Uniform Left Thigh" texture="Wizard.png" limb="LeftThigh" hidelimb="true" inherittexturescale="true" inheritorigin="true" inheritsourcerect="true" />
+        <sprite name="Wizard's Uniform Right Leg" texture="Wizard.png" limb="RightLeg" hidelimb="true" inherittexturescale="true" inheritorigin="true" inheritsourcerect="true" />
+        <sprite name="Wizard's Uniform Left Leg" texture="Wizard.png" limb="LeftLeg" hidelimb="true" inherittexturescale="true" inheritorigin="true" inheritsourcerect="true" />
+        <sprite name="Wizard's Uniform Right Shoe" texture="Wizard.png" limb="RightFoot" hidelimb="true" inherittexturescale="true" inheritorigin="true" inheritsourcerect="true" />
+        <sprite name="Wizard's Uniform Left Shoe" texture="Wizard.png" limb="LeftFoot" hidelimb="true" inherittexturescale="true" inheritorigin="true" inheritsourcerect="true" />
         <SkillModifier skillidentifier="magic" skillvalue="10" />
+      </Wearable>
+    </Item>
+
+    <Item name="Illusionist Uniform" identifier="illusionistuniform" category="Equipment" tags="mediumitem,mobilecontainer,tool" showcontentsintooltip="true" Scale="0.5" fireproof="true" impactsoundtag="impact_soft">
+      <Fabricate suitablefabricators="fabricator" requiredtime="40" requiresrecipe="true">
+        <RequiredSkill identifier="magic" level="50" />
+        <RequiredItem identifier="ballisticfiber" amount="6" />
+      </Fabricate>
+      <InventoryIcon name="Illusionist Uniform Icon" texture="Content/Items/InventoryIconAtlas.png" sourcerect="385,319,64,64" origin="0.5,0.5" />
+      <Sprite name="Illusionist Uniform" texture="Content/Items/Jobgear/MiscJobGear.png" sourcerect="0,360,125,77" depth="0.6" origin="0.5,0.5" />
+      <Body width="100" height="45" density="15" />
+      <Wearable slots="Any,InnerClothes" msg="ItemMsgPickUpSelect">
+        <sprite name="Illusionist's Uniform Torso" texture="Illusionist.png" limb="Torso" hidelimb="false" inherittexturescale="true" inheritorigin="true" inheritsourcerect="true" />
+        <sprite name="Illusionist's Uniform Right Hand" texture="Illusionist.png" limb="RightHand" hidelimb="true" inherittexturescale="true" inheritorigin="true" inheritsourcerect="true" />
+        <sprite name="Illusionist's Uniform Left Hand" texture="Illusionist.png" limb="LeftHand" hidelimb="true" inherittexturescale="true" inheritorigin="true" inheritsourcerect="true" />
+        <sprite name="Illusionist's Uniform Left Lower Arm" texture="Illusionist.png" limb="LeftForearm" hidelimb="true" inherittexturescale="true" inheritorigin="true" inheritsourcerect="true" />
+        <sprite name="Illusionist's Uniform Right Lower Arm" texture="Illusionist.png" limb="RightForearm" hidelimb="true" inherittexturescale="true" inheritorigin="true" inheritsourcerect="true" />
+        <sprite name="Illusionist's Uniform Left Upper Arm" texture="Illusionist.png" limb="LeftArm" hidelimb="true" inherittexturescale="true" inheritorigin="true" inheritsourcerect="true" />
+        <sprite name="Illusionist's Uniform Right Upper Arm" texture="Illusionist.png" limb="RightArm" hidelimb="true" inherittexturescale="true" inheritorigin="true" inheritsourcerect="true" />
+        <sprite name="Illusionist's Uniform Waist" texture="Illusionist.png" limb="Waist" hidelimb="true" inherittexturescale="true" inheritorigin="true" inheritsourcerect="true" />
+        <sprite name="Illusionist's Uniform Right Thigh" texture="Illusionist.png" limb="RightThigh" hidelimb="true" inherittexturescale="true" inheritorigin="true" inheritsourcerect="true" />
+        <sprite name="Illusionist's Uniform Left Thigh" texture="Illusionist.png" limb="LeftThigh" hidelimb="true" inherittexturescale="true" inheritorigin="true" inheritsourcerect="true" />
+        <sprite name="Illusionist's Uniform Right Leg" texture="Illusionist.png" limb="RightLeg" hidelimb="true" inherittexturescale="true" inheritorigin="true" inheritsourcerect="true" />
+        <sprite name="Illusionist's Uniform Left Leg" texture="Illusionist.png" limb="LeftLeg" hidelimb="true" inherittexturescale="true" inheritorigin="true" inheritsourcerect="true" />
+        <sprite name="Illusionist's Uniform Right Shoe" texture="Illusionist.png" limb="RightFoot" hidelimb="true" inherittexturescale="true" inheritorigin="true" inheritsourcerect="true" />
+        <sprite name="Illusionist's Uniform Left Shoe" texture="Illusionist.png" limb="LeftFoot" hidelimb="true" inherittexturescale="true" inheritorigin="true" inheritsourcerect="true" />
+        <SkillModifier skillidentifier="magic" skillvalue="20" />
+        <damagemodifier armorsector="0.0,360.0" afflictionidentifiers="burn,gunshotwound,lacerations,bluntforcetrauma," damagemultiplier="0.85" />
+      </Wearable>
+    </Item>
+
+    <Item name="Amon Armour" identifier="amonarmour" category="Equipment" tags="mediumitem,mobilecontainer,tool" showcontentsintooltip="true" Scale="0.5" fireproof="true" impactsoundtag="impact_soft">
+      <Fabricate suitablefabricators="fabricator" requiredtime="40" requiresrecipe="true">
+        <RequiredSkill identifier="magic" level="50" />
+        <RequiredItem identifier="ballisticfiber" amount="6" />
+      </Fabricate>
+      <InventoryIcon texture="%ModDir%/xml/OutfitIcons.png" sheetindex="3,10" sheetelementsize="64,64" />
+      <Sprite name="Amon Armour" texture="%ModDir%/xml/OutfitDropIcons.png" sourcerect="622,150,125,77" depth="0.6" origin="0.5,0.5" />
+      <Body width="100" height="45" density="15" />
+      <Wearable slots="Any,InnerClothes" msg="ItemMsgPickUpSelect">
+        <sprite name="Amon's Armour Torso" texture="Amon.png" limb="Torso" hidelimb="false" inherittexturescale="true" inheritorigin="true" inheritsourcerect="true" />
+        <sprite name="Amon's Armour Right Hand" texture="Amon.png" limb="RightHand" hidelimb="true" inherittexturescale="true" inheritorigin="true" inheritsourcerect="true" />
+        <sprite name="Amon's Armour Left Hand" texture="Amon.png" limb="LeftHand" hidelimb="true" inherittexturescale="true" inheritorigin="true" inheritsourcerect="true" />
+        <sprite name="Amon's Armour Left Lower Arm" texture="Amon.png" limb="LeftForearm" hidelimb="true" inherittexturescale="true" inheritorigin="true" inheritsourcerect="true" />
+        <sprite name="Amon's Armour Right Lower Arm" texture="Amon.png" limb="RightForearm" hidelimb="true" inherittexturescale="true" inheritorigin="true" inheritsourcerect="true" />
+        <sprite name="Amon's Armour Left Upper Arm" texture="Amon.png" limb="LeftArm" hidelimb="true" inherittexturescale="true" inheritorigin="true" inheritsourcerect="true" />
+        <sprite name="Amon's Armour Right Upper Arm" texture="Amon.png" limb="RightArm" hidelimb="true" inherittexturescale="true" inheritorigin="true" inheritsourcerect="true" />
+        <sprite name="Amon's Armour Waist" texture="Amon.png" limb="Waist" hidelimb="true" inherittexturescale="true" inheritorigin="true" inheritsourcerect="true" />
+        <sprite name="Amon's Armour Right Thigh" texture="Amon.png" limb="RightThigh" hidelimb="true" inherittexturescale="true" inheritorigin="true" inheritsourcerect="true" />
+        <sprite name="Amon's Armour Left Thigh" texture="Amon.png" limb="LeftThigh" hidelimb="true" inherittexturescale="true" inheritorigin="true" inheritsourcerect="true" />
+        <sprite name="Amon's Armour Right Leg" texture="Amon.png" limb="RightLeg" hidelimb="true" inherittexturescale="true" inheritorigin="true" inheritsourcerect="true" />
+        <sprite name="Amon's Armour Left Leg" texture="Amon.png" limb="LeftLeg" hidelimb="true" inherittexturescale="true" inheritorigin="true" inheritsourcerect="true" />
+        <sprite name="Amon's Armour Right Shoe" texture="Amon.png" limb="RightFoot" hidelimb="true" inherittexturescale="true" inheritorigin="true" inheritsourcerect="true" />
+        <sprite name="Amon's Armour Left Shoe" texture="Amon.png" limb="LeftFoot" hidelimb="true" inherittexturescale="true" inheritorigin="true" inheritsourcerect="true" />
+        <sprite name="Amon Hood" texture="AmonHood.png" limb="Head" hidewearablesoftype="Hair" hidelimb="false" inheritlimbdepth="false" sourcerect="394,537,118,130" inherittexturescale="true" origin="0.55,0.6" />
+        <SkillModifier skillidentifier="magic" skillvalue="10" />
+        <damagemodifier armorsector="0.0,360.0" afflictionidentifiers="burn,gunshotwound,lacerations,bluntforcetrauma," damagemultiplier="0.85" />
+      </Wearable>
+    </Item>
+
+    <Item name="Amon Mask" identifier="amonmask" category="Equipment" cargocontaineridentifier="metalcrate" tags="smallitem,clownmask,clowns" description="" scale="0.5">
+      <Fabricate suitablefabricators="fabricator" requiredtime="40" requiresrecipe="true">
+        <RequiredSkill identifier="magic" level="50" />
+        <RequiredItem identifier="ballisticfiber" amount="3" />
+      </Fabricate>
+      <Sprite name="Clown Mask" texture="%ModDir%/xml/AmonHood.png" depth="0.6" sourcerect="414,318,89,71" origin="0.5,0.5" scale="0.5" />
+      <Body width="40" radius="30" density="15" />
+      <Wearable limbtype="Head" slots="Any,Head" msg="ItemMsgPickUpSelect">
+        <sprite name="Amon Mask" texture="AmonHood.png" limb="Head" inheritlimbdepth="true" inheritscale="true" ignorelimbscale="true" scale="0.75" sourcerect="414,318,89,71" origin="0.5,0.6" />
+        <StatusEffect type="OnWearing" target="Character" HideFace="true" duration="0.1" stackable="false" />
+        <damagemodifier armorsector="0.0,360.0" afflictionidentifiers="bleeding," damagemultiplier="0.40" />
+        <damagemodifier armorsector="0.0,360.0" afflictionidentifiers="gunshotwound,lacerations" damagemultiplier="0.80" />
+        <SkillModifier skillidentifier="aura" skillvalue="99" />
       </Wearable>
     </Item>
 </Items>

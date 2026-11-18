@@ -125,9 +125,8 @@ if SERVER then
 
     local rumorPrefab = AfflictionPrefab.Prefabs["rumorenchant"]
     local cooldownPrefab = AfflictionPrefab.Prefabs["rumorcooldown"]
-    local lungdamagePrefab = AfflictionPrefab.Prefabs["lungdamage"]
-    local bloodvomitPrefab = AfflictionPrefab.Prefabs["sym_hematemesis"]
 
+    local internaldamagePrefab = AfflictionPrefab.Prefabs["internaldamage"]
     local stunPrefab = AfflictionPrefab.Prefabs["stun"]
     local shockPrefab = AfflictionPrefab.Prefabs["electricshock"]
     local burningPrefab = AfflictionPrefab.Prefabs["burning"]
@@ -147,7 +146,7 @@ if SERVER then
         rumorer.Speak("I heard a rumor that you...", ChatMessageType.Default)
         if rumorer.CharacterHealth.GetAfflictionStrength('slow', 'rumorcooldown', true) > 0 then
             rumorer.CharacterHealth.ApplyAffliction(rumorer.AnimController.GetLimb(LimbType.Head), cooldownPrefab.Instantiate(30))
-            rumorer.CharacterHealth.ApplyAffliction(rumorer.AnimController.GetLimb(LimbType.Torso), lungdamagePrefab.Instantiate(51))
+            rumorer.CharacterHealth.ApplyAffliction(rumorer.AnimController.GetLimb(LimbType.Torso), internaldamagePrefab.Instantiate(50))
         else
             rumorer.CharacterHealth.ApplyAffliction(rumorer.AnimController.GetLimb(LimbType.Head), cooldownPrefab.Instantiate(15))
         end
