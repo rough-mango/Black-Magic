@@ -44,7 +44,7 @@
     </Description>
   </Talent>
   <Talent identifier="introspection">
-    <Icon texture="Content/UI/TalentsIcons2.png" sheetindex="1,1" sheetelementsize="128,128"/>
+    <Icon texture="%ModDir%/sprites/TalentIcons.png" sheetindex="7,0" sheetelementsize="128,128"/>
     <Description tag="talentdescription.introspection" >
       <Replace tag="[stattype]" value="Tempo" color="gui.blue"/>
     </Description>
@@ -67,7 +67,7 @@
     </AbilityGroupInterval>
   </Talent>
   <Talent identifier="overflowingdam">
-    <Icon texture="Content/UI/TalentsIcons2.png" sheetindex="1,1" sheetelementsize="128,128"/>
+    <Icon texture="%ModDir%/sprites/TalentIcons.png" sheetindex="6,0" sheetelementsize="128,128"/>
     <Description tag="talentdescription.overflowingdam" >
       <Replace tag="[amount]" value="twice" color="gui.green" />
       <Replace tag="[stattype]" value="Tempo" color="gui.blue"/>
@@ -81,7 +81,7 @@
     </Description>
   </Talent>
   <Talent identifier="ancestralwisdom">
-    <Icon texture="Content/UI/TalentsIcons2.png" sheetindex="1,1" sheetelementsize="128,128"/>
+    <Icon texture="%ModDir%/sprites/TalentIcons.png" sheetindex="5,0" sheetelementsize="128,128"/>
     <Description tag="talentdescription.ancestralwisdom" >
       <Replace tag="[amount]" value="50" color="gui.green"/>
       <Replace tag="[ruin]" value="Ruin" color="gui.orange"/>
@@ -134,7 +134,7 @@
   </Talent>
 
   <Talent identifier="allegiance_amon">
-    <Icon texture="Content/UI/TalentsIcons2.png" sheetindex="1,1" sheetelementsize="128,128"/>
+    <Icon texture="%ModDir%/sprites/TalentIcons.png" sheetindex="1,1" sheetelementsize="128,128"/>
     <Description tag="talentdescription.allegiance_amon" >
     </Description>
     <Description tag="talentdescription.unlockrecipe">
@@ -147,7 +147,7 @@
     <AddedRecipe itemidentifier="amonmask"/>
   </Talent>
   <Talent identifier="allegiance_illusionist">
-    <Icon texture="Content/UI/TalentsIcons2.png" sheetindex="1,1" sheetelementsize="128,128"/>
+    <Icon texture="%ModDir%/sprites/TalentIcons.png" sheetindex="0,1" sheetelementsize="128,128"/>
     <Description tag="talentdescription.allegiance_illusionist" >
     </Description>
     <Description tag="talentdescription.unlockrecipe">
@@ -157,14 +157,14 @@
   </Talent>
 
   <Talent identifier="amon_reckless">
-    <Icon texture="Content/UI/TalentsIcons2.png" sheetindex="1,1" sheetelementsize="128,128"/>
+    <Icon texture="%ModDir%/sprites/TalentIcons.png" sheetindex="1,1" sheetelementsize="128,128"/>
     <Description tag="talentdescription.amon_reckless" >
       <Replace tag="[spell]" value="Crucio" color="gui.textcolorbright" />
       <Replace tag="[tempobreaking]" value="Tempobreaking" color="gui.red"/>
     </Description>
   </Talent>
   <Talent identifier="amon_selfsufficient">
-    <Icon texture="Content/UI/TalentsIcons2.png" sheetindex="1,1" sheetelementsize="128,128"/>
+    <Icon texture="%ModDir%/sprites/TalentIcons.png" sheetindex="1,1" sheetelementsize="128,128"/>
     <Description tag="talentdescription.amon_selfsufficient" >
       <Replace tag="[spell]" value="Obcillo" color="gui.textcolorbright" />
       <Replace tag="[reduce]" value="Reduce" color="gui.orange"/>
@@ -182,7 +182,7 @@
     </AbilityGroupInterval>
   </Talent>
   <Talent identifier="amon_nightlord">
-    <Icon texture="Content/UI/TalentsIcons2.png" sheetindex="1,1" sheetelementsize="128,128"/>
+    <Icon texture="%ModDir%/sprites/TalentIcons.png" sheetindex="1,1" sheetelementsize="128,128"/>
     <Description tag="talentdescription.amon_nightlord" >
       <Replace tag="[spell]" value="Nocere" color="gui.textcolorbright" />
       <Replace tag="[regenerate]" value="Regenerate" color="gui.orange"/>
@@ -204,7 +204,7 @@
     </AbilityGroupInterval>
   </Talent>
   <Talent identifier="amon_jovianbloodline">
-    <Icon texture="Content/UI/TalentsIcons2.png" sheetindex="1,1" sheetelementsize="128,128"/>
+    <Icon texture="%ModDir%/sprites/TalentIcons.png" sheetindex="1,1" sheetelementsize="128,128"/>
     <Description tag="talentdescription.amon_jovianbloodline" >
       <Replace tag="[spellreq]" value="Crucio" color="gui.textcolorbright" />
       <Replace tag="[spell]" value="Divello" color="gui.textcolorbright" />
@@ -214,14 +214,14 @@
   </Talent>
 
   <Talent identifier="illusionist_masterofthecraft">
-    <Icon texture="Content/UI/TalentsIcons2.png" sheetindex="1,1" sheetelementsize="128,128"/>
+    <Icon texture="%ModDir%/sprites/TalentIcons.png" sheetindex="0,1" sheetelementsize="128,128"/>
     <Description tag="talentdescription.illusionist_masterofthecraft" >
       <Replace tag="[mindspell]" value="Mind Spells" color="gui.textcolorbright" />
       <Replace tag="[spell]" value="Observe" color="gui.textcolorbright" />
     </Description>
   </Talent>
   <Talent identifier="illusionist_strongmind">
-    <Icon texture="Content/UI/TalentsIcons2.png" sheetindex="1,1" sheetelementsize="128,128"/>
+    <Icon texture="%ModDir%/sprites/TalentIcons.png" sheetindex="0,1" sheetelementsize="128,128"/>
     <Description tag="talentdescription.illusionist_strongmind" >
       <Replace tag="[spell]" value="Hystericus" color="gui.textcolorbright" />
       <Replace tag="[stattype]" value="Completely Immune" color="gui.orange" />
@@ -239,7 +239,7 @@
     </AbilityGroupInterval>
   </Talent>
   <Talent identifier="illusionist_forgettable">
-    <Icon texture="Content/UI/TalentsIcons2.png" sheetindex="1,1" sheetelementsize="128,128"/>
+    <Icon texture="%ModDir%/sprites/TalentIcons.png" sheetindex="0,1" sheetelementsize="128,128"/>
     <Description tag="talentdescription.illusionist_forgettable" >
       <Replace tag="[spell]" value="Simulacrum" color="gui.textcolorbright" />
       <Replace tag="[number]" value="2" color="gui.green" />
@@ -255,7 +255,7 @@
     </AbilityGroupInterval>
   </Talent>
   <Talent identifier="illusionist_mindsoothe">
-    <Icon texture="Content/UI/TalentsIcons2.png" sheetindex="1,1" sheetelementsize="128,128"/>
+    <Icon texture="%ModDir%/sprites/TalentIcons.png" sheetindex="0,1" sheetelementsize="128,128"/>
     <Description tag="talentdescription.illusionist_mindsoothe" >
       <Replace tag="[spell]" value="Dominus" color="gui.textcolorbright" />
       <Replace tag="[reduce]" value="Reduce" color="gui.green" />

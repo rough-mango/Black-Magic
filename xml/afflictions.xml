@@ -482,8 +482,8 @@
         limbspecific="false" 
         indicatorlimb="Torso" 
         activationthreshold="0" 
-        showiconthreshold="0" 
-        showinhealthscannerthreshold="0" 
+        showiconthreshold="1000" 
+        showinhealthscannerthreshold="1000" 
         maxstrength="4">
         <icon texture="%ModDir%/sprites/Afflictions.png" sourcerect="768,0,128,128" origin="0,0"/>
         <Effect minstrength="0" maxstrength="4" strengthchange="-1" MinResistance="0.7" MaxResistance="0.7" resistancefor="damage">

@@ -854,24 +854,28 @@
         <ParticleEmitter particle="nucleiruina1" AngleMax="360" ScaleMultiplier="2,2" ParticleAmount="5" ParticlesPerSecond="5" ColorMultiplier="255,255,255,255" />
         <ParticleEmitter particle="nucleiruina2" AngleMax="360" ScaleMultiplier="0.5,0.5" ParticleAmount="5" ParticlesPerSecond="5" ColorMultiplier="255,255,255,255" />
         <ParticleEmitter particle="nucleiruina3" AngleMax="360" ScaleMultiplier="1,1" ParticleAmount="5" ParticlesPerSecond="2" ColorMultiplier="255,255,255,255" />
+        <Sound file="%ModDir%/sounds/charge1.ogg" loop="false" volume="1" dontmuffle="false" />
       </StatusEffect>
       <StatusEffect type="OnImpact" target="This" delay="1.5" >
         <Explosion range="100.0" force="-1000" shockwave="false" smoke="false" flames="false" sparks="false" underwaterbubble="false" camerashake="0.0" />
         <ParticleEmitter particle="nucleiruina1" AngleMax="360" ScaleMultiplier="2,2" ParticleAmount="5" ParticlesPerSecond="5" ColorMultiplier="255,255,255,255" />
         <ParticleEmitter particle="nucleiruina2" AngleMax="360" ScaleMultiplier="0.5,0.5" ParticleAmount="5" ParticlesPerSecond="5" ColorMultiplier="255,255,255,255" />
         <ParticleEmitter particle="nucleiruina3" AngleMax="360" ScaleMultiplier="1,1" ParticleAmount="5" ParticlesPerSecond="2" ColorMultiplier="255,255,255,255" />
+        <Sound file="%ModDir%/sounds/charge2.ogg" loop="false" volume="1" dontmuffle="false" />
       </StatusEffect>
       <StatusEffect type="OnImpact" target="This" delay="2" >
         <Explosion range="100.0" force="-1000" shockwave="false" smoke="false" flames="false" sparks="false" underwaterbubble="false" camerashake="0.0" />
         <ParticleEmitter particle="nucleiruina1" AngleMax="360" ScaleMultiplier="2,2" ParticleAmount="5" ParticlesPerSecond="5" ColorMultiplier="255,255,255,255" />
         <ParticleEmitter particle="nucleiruina2" AngleMax="360" ScaleMultiplier="0.5,0.5" ParticleAmount="5" ParticlesPerSecond="5" ColorMultiplier="255,255,255,255" />
         <ParticleEmitter particle="nucleiruina3" AngleMax="360" ScaleMultiplier="1,1" ParticleAmount="5" ParticlesPerSecond="2" ColorMultiplier="255,255,255,255" />
+        <Sound file="%ModDir%/sounds/charge3.ogg" loop="false" volume="1" dontmuffle="false" />
       </StatusEffect>
       <StatusEffect type="OnImpact" target="This" delay="2.5" >
         <Explosion range="100.0" force="-1000" shockwave="false" smoke="false" flames="false" sparks="false" underwaterbubble="false" camerashake="0.0" />
         <ParticleEmitter particle="nucleiruina1" AngleMax="360" ScaleMultiplier="5,5" ParticleAmount="20" ParticlesPerSecond="20" ColorMultiplier="255,255,255,255" />
         <ParticleEmitter particle="nucleiruina2" AngleMax="360" ScaleMultiplier="1,1" ParticleAmount="20" ParticlesPerSecond="20" ColorMultiplier="255,255,255,255" />
         <ParticleEmitter particle="nucleiruina3" AngleMax="360" ScaleMultiplier="1,1" ParticleAmount="5" ParticlesPerSecond="2" ColorMultiplier="255,255,255,255" />
+        <Sound file="%ModDir%/sounds/charge4.ogg" loop="false" volume="1" dontmuffle="false" />
       </StatusEffect>
 
       <StatusEffect type="OnImpact" target="This" delay="3" >

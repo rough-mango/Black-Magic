@@ -13,21 +13,21 @@
       <Upgrade gameversion="0.10.0.0" scale="0.5" />
     </Item>
 
-  <Item name="Lannis' Amulet" identifier="lannisamulet" category="Equipment" tags="mediumitem,mobilecontainer,tool" showcontentsintooltip="true" Scale="0.2" fireproof="true" impactsoundtag="impact_soft">
+  <Item name="Lannis' Amulet" identifier="lannisamulet" category="Equipment" tags="mediumitem,mobilecontainer,tool" showcontentsintooltip="true" Scale="0.5" fireproof="true" impactsoundtag="impact_soft">
       <PreferredContainer secondary="wrecksecarmcab,abandonedsecarmcab,piratesecarmcab,outpostsecarmcab" amount="1" spawnprobability="0.002" />
       <PreferredContainer secondary="outpostmedcab" amount="1" spawnprobability="0.003" />
       <PreferredContainer secondary="wreckmedcab,abandonedmedcab,piratemedcab" amount="1" spawnprobability="0.004" />
       <PreferredContainer secondary="researchcontainer" amount="1" spawnprobability="0.005"/>
       <PreferredContainer secondary="ruinstoragesmall,ruinstorage,ruinstoragelarge,ruintreasure" amount="1" spawnprobability="0.008" />
       <PreferredContainer primary="ruintreasure" amount="1" spawnprobability="0.01" />
-      <InventoryIcon texture="Content/Items/InventoryIconAtlas.png" sourcerect="832,576,64,64" origin="0.5,0.5" />
-      <Sprite texture="Content/Items/Tools/tools.png" sourcerect="256,102,112,54" depth="0.6" />
+      <InventoryIcon texture="%ModDir%/sprites/tools.png" sourcerect="3,259,68,60" origin="0.5,0.5" />
+      <Sprite texture="%ModDir%/sprites/tools.png" sourcerect="3,259,68,100" depth="0.6" />
       <Body width="100" height="45" density="15" />
       <Wearable slots="Bag" msg="ItemMsgEquipSelect" canbeselected="false" canbepicked="true" pickkey="Select">
         <StatusEffect type="OnWearing" target="Character" PressureProtection="99999.0" >
           <Affliction identifier="lannisamuletimmunity" strength="4" />
         </StatusEffect>
-        <sprite name="ToolBelt" texture="Content/Items/Tools/tools.png" sourcerect="256,102,112,54" limb="Torso" inherittexturescale="true" origin="0.5,-0.2" />
+        <sprite name="Amulet" texture="%ModDir%/sprites/tools.png" sourcerect="3,259,68,100" limb="Torso" depthlimb="Waist" inherittexturescale="true" origin="0.5,0.5" />
       </Wearable>
       <Holdable slots="Any" holdpos="0,-70" handle1="-5,0" handle2="10,-20" holdangle="0" msg="ItemMsgPickUpUse" canbeselected="false" canbepicked="true" pickkey="Use" allowswappingwhenpicked="false" />
     </Item>

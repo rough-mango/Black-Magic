@@ -1,5 +1,5 @@
 <Items>
-    <Item name="Genetic Material: Verity" description="" identifier="verity_geneticmaterial" category="Material" maxstacksize="1" tags="smallitem,geneticmaterial,blackmarketgenes" cargocontaineridentifier="mediccrate" scale="0.3" impactsoundtag="impact_metal_light" hideconditionbar="true" hideconditionintooltip="false" allowsellingwhenbroken="true">
+    <Item name="Genetic Material: (Verity)" identifier="verity_geneticmaterial" category="Material" maxstacksize="1" tags="smallitem,geneticmaterial,blackmarketgenes" cargocontaineridentifier="mediccrate" scale="0.3" impactsoundtag="impact_metal_light" hideconditionbar="true" hideconditionintooltip="false" allowsellingwhenbroken="true">
         <GeneticMaterial nameidentifier="entityname.verity_geneticmaterial" effect="verity_gene_effect" conditionincreaseoncombinemin="0.0" conditionincreaseoncombinemax="0.0" ConditionIncreaseOnLowQualityCombine="0.0" ConditionIncreaseOnHighQualityCombine="0.0" tooltipvaluemin="100" tooltipvaluemax="100" SetTaintedOnDeath="true" CanBeUntainted="true">
             <StatusEffect type="OnWearing" target="Character" duration="0.0">
                 <Sound file="Content/Sounds/Damage/Gore1.ogg" type="OnUse" range="500" />

@@ -590,6 +590,14 @@ if CLIENT then
                     end
                 end
 
+                if observecharacter.Info.GetSavedStatValue(StatTypes.None, "spell_Cantrips1") == 1 then
+                    table.insert(pagebuffer, {"spellpage_basic_cantrips"}) 
+                    if #pagebuffer == 2 then
+                        table.insert(pages, pagebuffer) 
+                        pagebuffer = {}
+                    end
+                end
+
                 if observecharacter.Info.GetSavedStatValue(StatTypes.None, "spell_Cruciatus") == 1 then
                     table.insert(pagebuffer, {"spellpage_amon_crucio"}) 
                     if #pagebuffer == 2 then
@@ -1350,6 +1358,11 @@ if CLIENT then
             elseif pages[pageindex][2][1] == 'spellpage_basic_augere' then
                 pageRightImage.Sprite = Sprite("C:/Program Files (x86)/Steam/steamapps/common/Barotrauma/LocalMods/BlackMagic/sprites/spellpages/spellpage_basic_augere.jpg")
             end
+            if pages[pageindex][1][1] == 'spellpage_basic_cantrips' then
+                pageLeftImage.Sprite = Sprite("C:/Program Files (x86)/Steam/steamapps/common/Barotrauma/LocalMods/BlackMagic/sprites/spellpages/spellpage_basic_cantrips.jpg")
+            elseif pages[pageindex][2][1] == 'spellpage_basic_cantrips' then
+                pageRightImage.Sprite = Sprite("C:/Program Files (x86)/Steam/steamapps/common/Barotrauma/LocalMods/BlackMagic/sprites/spellpages/spellpage_basic_cantrips.jpg")
+            end
             if pages[pageindex][1][1] == 'spellpage_basic_back' then
                 pageLeftImage.Sprite = Sprite("C:/Program Files (x86)/Steam/steamapps/common/Barotrauma/LocalMods/BlackMagic/sprites/spellpages/spellpage_basic_back.jpg")
             elseif pages[pageindex][2][1] == 'spellpage_basic_back' then
@@ -1719,7 +1732,8 @@ if CLIENT then
         "UpdateControlled",
         {"System.Single", "Barotrauma.Camera"},
         function(instance, ptable)
-            if instance ~= observecharacter and observecharacter ~= nil then
+            if observecharacter == nil then return end
+            if instance ~= observecharacter then
                 return
             end
             if observecharacter.Inventory.GetItemInLimbSlot(InvSlotType.InnerClothes) == nil then return end
@@ -1867,6 +1881,18 @@ if CLIENT then
             tempobreak = true
         end
         
+    end)
+
+    Hook.Add("roundEnd", "reset stuff client", function ()
+        if tomeequip == true then
+            menu_PageRight.Visible = not menu_PageRight.Visible
+            menu_PageLeft.Visible = not menu_PageLeft.Visible
+            menu_tempo.Visible = not menu_tempo.Visible
+            tomeequip = false
+            Hook.Patch("Barotrauma.GameScreen", "AddToGUIUpdateList", function()
+                frame.AddToGUIUpdateList()
+            end)
+        end
     end)
 end
 
@@ -2043,7 +2069,7 @@ if SERVER then
         NENWWSWNNE = "Percutiens",
         NWNNESEENESS = "Manus Dei",
         NNWSWNNEEESENNWNWWSE = "Sanguine Restituo",
-        NWWNENWWSWNNNEESEN = "Exemplum",
+        NWWNENWWNENEESEESS = "Exemplum",
         NEENESENNWWNWSWSWNNNENNWNEEESE = "Trabem Mortis",
         NNESENNWWSWNNWNEES = "Nuclei Ruina",
 
@@ -2069,9 +2095,9 @@ if SERVER then
         ['This thing all things devours:\nBirds, beasts, trees, flowers;\nGnaws iron, bites steel;\nSlays king, ruins town,\nAnd beats high mountain down.\n'] = "time"
     }
 
-    for key, value in pairs(spells) do
-        print(key, value)
-    end 
+    --for key, value in pairs(spells) do
+        --print(key, value)
+    --end 
 
     local talentspellunlockerticks = 0
 
@@ -2620,7 +2646,11 @@ if SERVER then
                             if falliontraining then
                                 tempo[characters.Name] = tempo[characters.Name] + 2
                             else
-                                tempo[characters.Name] = tempo[characters.Name] + 4
+                                if tempo[characters.Name] ~= nil then
+                                    tempo[characters.Name] = tempo[characters.Name] + 4
+                                else
+                                    tempo[characters.Name] = 4
+                                end
                             end
                             local maxtempo = ((math.floor(tonumber(characters.GetSkillLevel('magic'))) * 1.5) - characters.Info.GetSavedStatValue(StatTypes.None, "dominus_tempocost"))
                             if characters.CharacterHealth.GetAfflictionStrength('slow', 'philostonestat', true) > 0 then
@@ -3440,20 +3470,6 @@ if SERVER then
                 characters.Remove()
             end
         end
-
-        for _, item in pairs(Item.ItemList) do
-            if item.Prefab.Identifier == 'exemplum_screwdriver' or item.Prefab.Identifier == 'exemplum_wrench' or item.Prefab.Identifier == 'exemplum_repair' then
-                if item.ParentInventory == nil then
-                    Entity.Spawner.AddEntityToRemoveQueue(item)
-                    item.Remove()
-                elseif item.ParentInventory.Owner.Prefab.Identifier == 'human' then
-                    if item.ParentInventory.Owner.JobIdentifier ~= "clone" then
-                        Entity.Spawner.AddEntityToRemoveQueue(item)
-                        item.Remove()
-                    end
-                end
-            end
-        end
         
     end)
 
@@ -4033,9 +4049,15 @@ if SERVER then
         local student = item.ParentInventory.Owner
         
         local learntspell = element.GetAttributeString("custom", "default value")
-        student.Info.ChangeSavedStatValue(StatTypes.None, 1, "spell_" .. learntspell, true, 1, true)
+        if learntspell ~= "Cantrips1" then
+            student.Info.ChangeSavedStatValue(StatTypes.None, 1, "spell_" .. learntspell, true, 1, true)
+        else
+            student.Info.ChangeSavedStatValue(StatTypes.None, 1, "spell_Clavis", true, 1, true)
+            student.Info.ChangeSavedStatValue(StatTypes.None, 1, "spell_Flammula", true, 1, true)
+            student.Info.ChangeSavedStatValue(StatTypes.None, 1, "spell_Penicillus", true, 1, true)
+            student.Info.ChangeSavedStatValue(StatTypes.None, 1, "spell_" .. learntspell, true, 1, true)
+        end
         student.CharacterHealth.ApplyAffliction(student.AnimController.GetLimb(LimbType.Torso), learntsomethingPrefab.Instantiate(1))
-        print(student.Info.GetSavedStatValue(StatTypes.None, "spell_" .. learntspell))
     end)
 
     Hook.Add("eurushook", function(effect, deltaTime, item, targets, worldPosition, element)

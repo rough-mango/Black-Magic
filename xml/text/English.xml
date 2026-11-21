@@ -26,7 +26,7 @@
 
     <talentname.allegiance_amon>House of the Amon</talentname.allegiance_amon>
     <talentdescription.allegiance_amon>Control the blood of your enemies.</talentdescription.allegiance_amon>
-    <talentname.allegiance_illusionist>Illusionist Order</talentname.allegiance_illusionist>
+    <talentname.allegiance_illusionist>Illusionist Society</talentname.allegiance_illusionist>
     <talentdescription.allegiance_illusionist>Control the minds of your enemies</talentdescription.allegiance_illusionist>
 
     <talentname.amon_reckless>Amon: Reckless</talentname.amon_reckless>
@@ -50,4 +50,6 @@
     <entitydescription.philostone>"Every magician's favourite stone\n Fought over to the bone\n Mined from a rock long since gone\n Hid by a mage who's power shone."</entitydescription.philostone>
     <entitydescription.riftgem>"Mythological Magic, Issue 23: The Rift Gem.\nThis magical gemstone is said to grant the user the ability to open a 'Gate'. Nigh-instant transmission allowing for vast distances travelled just by uttering the location's name, although the user must recite a chant for safe travel. Many mages speculate that neither the rift gem nor 'Gate' actually exists, but Between you and me, I believe it's out there, somewhere!"</entitydescription.riftgem>
     <entitydescription.spidercloak>"The boy peeked under his alleyway bed and shoved his hand into the void. Darkness crawled up his arm, enveloping his body in a murky, buzzing cloak. 'What the hell is that thing?' shrieked a passerby.  'It looks like it's alive!' The boy looked up at the shocked face. The next instant, the boy was gone. After all, it's rude to talk about someone who's listening."</entitydescription.spidercloak>
+    <entitydescription.verity_geneticmaterial>"How fitting, the liars of the world, snakes. They've slithered their words into others to control them, even themselves, foolishly thinking they comprise strength. Pity, you are mere relief amongst your kings."</entitydescription.verity_geneticmaterial>
+    <entitydescription.lannisamulet>"15/7\nI found a weird amulet a few days ago while scavenging through an old battlefield. One of the wrecks was glowing with radiation, it must have been hit with a nuclear railgun. Anyway, the captain still dosen't know I'm hiding this amulet from him, I wonder what it was used for before I found it in that wreck's armoury. This amulet, it makes me feel a certain way, I don't want to take it off."</entitydescription.lannisamulet>
 </infotexts>

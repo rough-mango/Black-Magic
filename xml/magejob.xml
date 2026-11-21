@@ -57,9 +57,6 @@
       <Skill identifier="medical" level="100,100" pvplevel="50" pricemultiplier="10"/>
     </Skills>
     <ItemSet>
-      <Item identifier="exemplum_screwdriver" equip="false" />
-      <Item identifier="exemplum_wrench" equip="false" />
-      <Item identifier="exemplum_repair" equip="false" />
     </ItemSet>
   </Job>
 </Jobs>
