@@ -2,7 +2,7 @@
 
 if CLIENT then
     local tomeequip = false
-    local pageindex = 0
+    local pageindex = 1
     local pages = {}
     local initiate_spell = false
     local cooldown = false
@@ -36,6 +36,8 @@ if CLIENT then
     local spidercounter = 0
     local updatecounter = 0
 
+    local modPath = ...
+
     local frame = GUI.Frame(GUI.RectTransform(Vector2(1, 1)), nil)
     frame.CanBeFocused = false
 
@@ -46,6 +48,7 @@ if CLIENT then
     menuContent_PageRight.CanBeFocused = false
     menuContent_PageRight.RectTransform.AbsoluteOffset = Point(165,270)
     local menuList_PageRight = GUI.ListBox(GUI.RectTransform(Vector2(1, 1), menuContent_PageRight.RectTransform, GUI.Anchor.TopCenter))
+    menuList_PageRight.CanBeFocused = false
     local pageRightImage = GUI.Image(GUI.RectTransform(Point(430, 430), menuContent_PageRight.RectTransform, GUI.Anchor.Center), nil, true)
     pageRightImage.CanBeFocused = false
     
@@ -56,6 +59,7 @@ if CLIENT then
     menuContent_PageLeft.CanBeFocused = false
     menuContent_PageLeft.RectTransform.AbsoluteOffset = Point(-165,270)
     local menuList_PageLeft = GUI.ListBox(GUI.RectTransform(Vector2(1, 1), menuContent_PageLeft.RectTransform, GUI.Anchor.TopCenter))
+    menuList_PageLeft.CanBeFocused = false
     local pageLeftImage = GUI.Image(GUI.RectTransform(Point(430, 430), menuContent_PageLeft.RectTransform, GUI.Anchor.Center), nil, true)
     pageLeftImage.CanBeFocused = false
 
@@ -66,8 +70,9 @@ if CLIENT then
     menuContent_FrontPage.CanBeFocused = false
     menuContent_FrontPage.RectTransform.AbsoluteOffset = Point(0,270)
     local menuList_FrontPage = GUI.ListBox(GUI.RectTransform(Vector2(1, 1), menuContent_FrontPage.RectTransform, GUI.Anchor.TopCenter))
+    menuList_FrontPage.CanBeFocused = false
     local pageFrontImage = GUI.Image(GUI.RectTransform(Point(430, 430), menuContent_FrontPage.RectTransform, GUI.Anchor.Center), nil, true)
-    pageFrontImage.Sprite = Sprite("C:/Program Files (x86)/Steam/steamapps/common/Barotrauma/LocalMods/BlackMagic/sprites/spellpages/magictome_cover_outside.jpg")
+    pageFrontImage.Sprite = Sprite(modPath .. "/sprites/spellpages/magictome_cover_outside.jpg")
     pageFrontImage.CanBeFocused = false
 
     local menu_tempo = GUI.Frame(GUI.RectTransform(Vector2(0.62, 0.2), frame.RectTransform, GUI.Anchor.BottomCenter), nil)
@@ -78,7 +83,9 @@ if CLIENT then
     menuContent_tempo.CanBeFocused = false
     menuContent_tempo.RectTransform.AbsoluteOffset = Point(0, 55)
     local menuList_tempo = GUI.ListBox(GUI.RectTransform(Vector2(1, 1), menuContent_tempo.RectTransform, GUI.Anchor.BottomCenter))
+    menuList_tempo.CanBeFocused = false
     local menuList_tempotext = GUI.ListBox(GUI.RectTransform(Vector2(1, 1), menuContent_tempo.RectTransform, GUI.Anchor.BottomCenter))
+    menuList_tempotext.CanBeFocused = false
     local progressbar = GUI.ProgressBar(GUI.RectTransform(Vector2(0.995, 1), menuList_tempo.Content.RectTransform), 0, Color((255), (0), (0)), "GUIProgressBar", true)
     progressbar.CanBeFocused = false
     local textBox = GUI.TextBlock(GUI.RectTransform(Vector2(1, 1), menuList_tempotext.Content.RectTransform), "", nil, GUI.Style.Font, GUI.Alignment.Center)
@@ -474,13 +481,6 @@ if CLIENT then
                     Networking.Send(message)
                     uniquecast = false
                 end
-                menu_PageRight.Visible = not menu_PageRight.Visible
-                menu_PageLeft.Visible = not menu_PageLeft.Visible
-                menu_tempo.Visible = not menu_tempo.Visible
-                tomeequip = false
-                Hook.Patch("Barotrauma.GameScreen", "AddToGUIUpdateList", function()
-                    frame.AddToGUIUpdateList()
-                end)
             else
                 if Character.Controlled.Inventory.GetItemInLimbSlot(InvSlotType.RightHand) == nil then return end
                 local item2 = Character.Controlled.Inventory.GetItemInLimbSlot(InvSlotType.RightHand).Name
@@ -494,6 +494,15 @@ if CLIENT then
                     dominusobserving = false
                 end
                 return
+            end
+
+            if menu_PageRight.Visible == true then
+                menu_PageRight.Visible = not menu_PageRight.Visible
+                menu_PageLeft.Visible = not menu_PageLeft.Visible
+                menu_tempo.Visible = not menu_tempo.Visible
+                Hook.Patch("Barotrauma.GameScreen", "AddToGUIUpdateList", function()
+                    frame.AddToGUIUpdateList()
+                end)
             end
         end
 
@@ -752,7 +761,7 @@ if CLIENT then
                             menu_PageLeft.Visible = not menu_PageLeft.Visible
                         end
                         menu_FrontPage.Visible = not menu_FrontPage.Visible
-                        pageFrontImage.Sprite = Sprite("C:/Program Files (x86)/Steam/steamapps/common/Barotrauma/LocalMods/BlackMagic/sprites/spellpages/magictome_back_outside.jpg")
+                        pageFrontImage.Sprite = Sprite(modPath .. "/sprites/spellpages/magictome_back_outside.jpg")
                         return
                     end
                     if menu_PageRight.Visible == false then
@@ -781,7 +790,7 @@ if CLIENT then
                             menu_PageLeft.Visible = not menu_PageLeft.Visible
                         end
                         menu_FrontPage.Visible = not menu_FrontPage.Visible
-                        pageFrontImage.Sprite = Sprite("C:/Program Files (x86)/Steam/steamapps/common/Barotrauma/LocalMods/BlackMagic/sprites/spellpages/magictome_cover_outside.jpg")
+                        pageFrontImage.Sprite = Sprite(modPath .. "/sprites/spellpages/magictome_cover_outside.jpg")
                         return
                     end
                     if menu_PageRight.Visible == false then
@@ -1294,167 +1303,167 @@ if CLIENT then
 
         function reloadpages()
             if pages[pageindex][1][1] == 'magictome_cover_inside' then
-                pageLeftImage.Sprite = Sprite("C:/Program Files (x86)/Steam/steamapps/common/Barotrauma/LocalMods/BlackMagic/sprites/spellpages/magictome_cover_inside.jpg")
+                pageLeftImage.Sprite = Sprite(modPath .. "/sprites/spellpages/magictome_cover_inside.jpg")
             elseif pages[pageindex][2][1] == 'magictome_cover_inside' then
-                pageRightImage.Sprite = Sprite("C:/Program Files (x86)/Steam/steamapps/common/Barotrauma/LocalMods/BlackMagic/sprites/spellpages/magictome_cover_inside.jpg")
+                pageRightImage.Sprite = Sprite(modPath .. "/sprites/spellpages/magictome_cover_inside.jpg")
             end
             if pages[pageindex][1][1] == 'magictome_back_inside' then
-                pageLeftImage.Sprite = Sprite("C:/Program Files (x86)/Steam/steamapps/common/Barotrauma/LocalMods/BlackMagic/sprites/spellpages/magictome_back_inside.jpg")
+                pageLeftImage.Sprite = Sprite(modPath .. "/sprites/spellpages/magictome_back_inside.jpg")
             elseif pages[pageindex][2][1] == 'magictome_back_inside' then
-                pageRightImage.Sprite = Sprite("C:/Program Files (x86)/Steam/steamapps/common/Barotrauma/LocalMods/BlackMagic/sprites/spellpages/magictome_back_inside.jpg")
+                pageRightImage.Sprite = Sprite(modPath .. "/sprites/spellpages/magictome_back_inside.jpg")
             end
             if pages[pageindex][1][1] == 'spellpage_basic_ignis' then
-                pageLeftImage.Sprite = Sprite("C:/Program Files (x86)/Steam/steamapps/common/Barotrauma/LocalMods/BlackMagic/sprites/spellpages/spellpage_basic_ignis.jpg")
+                pageLeftImage.Sprite = Sprite(modPath .. "/sprites/spellpages/spellpage_basic_ignis.jpg")
             elseif pages[pageindex][2][1] == 'spellpage_basic_ignis' then
-                pageRightImage.Sprite = Sprite("C:/Program Files (x86)/Steam/steamapps/common/Barotrauma/LocalMods/BlackMagic/sprites/spellpages/spellpage_basic_ignis.jpg")
+                pageRightImage.Sprite = Sprite(modPath .. "/sprites/spellpages/spellpage_basic_ignis.jpg")
             end
             if pages[pageindex][1][1] == 'spellpage_basic_sagitta' then
-                pageLeftImage.Sprite = Sprite("C:/Program Files (x86)/Steam/steamapps/common/Barotrauma/LocalMods/BlackMagic/sprites/spellpages/spellpage_basic_sagitta.jpg")
+                pageLeftImage.Sprite = Sprite(modPath .. "/sprites/spellpages/spellpage_basic_sagitta.jpg")
             elseif pages[pageindex][2][1] == 'spellpage_basic_sagitta' then
-                pageRightImage.Sprite = Sprite("C:/Program Files (x86)/Steam/steamapps/common/Barotrauma/LocalMods/BlackMagic/sprites/spellpages/spellpage_basic_sagitta.jpg")
+                pageRightImage.Sprite = Sprite(modPath .. "/sprites/spellpages/spellpage_basic_sagitta.jpg")
             end
             if pages[pageindex][1][1] == 'spellpage_basic_trickstus' then
-                pageLeftImage.Sprite = Sprite("C:/Program Files (x86)/Steam/steamapps/common/Barotrauma/LocalMods/BlackMagic/sprites/spellpages/spellpage_basic_trickstus.jpg")
+                pageLeftImage.Sprite = Sprite(modPath .. "/sprites/spellpages/spellpage_basic_trickstus.jpg")
             elseif pages[pageindex][2][1] == 'spellpage_basic_trickstus' then
-                pageRightImage.Sprite = Sprite("C:/Program Files (x86)/Steam/steamapps/common/Barotrauma/LocalMods/BlackMagic/sprites/spellpages/spellpage_basic_trickstus.jpg")
+                pageRightImage.Sprite = Sprite(modPath .. "/sprites/spellpages/spellpage_basic_trickstus.jpg")
             end
             if pages[pageindex][1][1] == 'spellpage_basic_armis' then
-                pageLeftImage.Sprite = Sprite("C:/Program Files (x86)/Steam/steamapps/common/Barotrauma/LocalMods/BlackMagic/sprites/spellpages/spellpage_basic_armis.jpg")
+                pageLeftImage.Sprite = Sprite(modPath .. "/sprites/spellpages/spellpage_basic_armis.jpg")
             elseif pages[pageindex][2][1] == 'spellpage_basic_armis' then
-                pageRightImage.Sprite = Sprite("C:/Program Files (x86)/Steam/steamapps/common/Barotrauma/LocalMods/BlackMagic/sprites/spellpages/spellpage_basic_armis.jpg")
+                pageRightImage.Sprite = Sprite(modPath .. "/sprites/spellpages/spellpage_basic_armis.jpg")
             end
             if pages[pageindex][1][1] == 'spellpage_basic_telorum' then
-                pageLeftImage.Sprite = Sprite("C:/Program Files (x86)/Steam/steamapps/common/Barotrauma/LocalMods/BlackMagic/sprites/spellpages/spellpage_basic_telorum.jpg")
+                pageLeftImage.Sprite = Sprite(modPath .. "/sprites/spellpages/spellpage_basic_telorum.jpg")
             elseif pages[pageindex][2][1] == 'spellpage_basic_telorum' then
-                pageRightImage.Sprite = Sprite("C:/Program Files (x86)/Steam/steamapps/common/Barotrauma/LocalMods/BlackMagic/sprites/spellpages/spellpage_basic_telorum.jpg")
+                pageRightImage.Sprite = Sprite(modPath .. "/sprites/spellpages/spellpage_basic_telorum.jpg")
             end
             if pages[pageindex][1][1] == 'spellpage_basic_velo' then
-                pageLeftImage.Sprite = Sprite("C:/Program Files (x86)/Steam/steamapps/common/Barotrauma/LocalMods/BlackMagic/sprites/spellpages/spellpage_basic_velo.jpg")
+                pageLeftImage.Sprite = Sprite(modPath .. "/sprites/spellpages/spellpage_basic_velo.jpg")
             elseif pages[pageindex][2][1] == 'spellpage_basic_velo' then
-                pageRightImage.Sprite = Sprite("C:/Program Files (x86)/Steam/steamapps/common/Barotrauma/LocalMods/BlackMagic/sprites/spellpages/spellpage_basic_velo.jpg")
+                pageRightImage.Sprite = Sprite(modPath .. "/sprites/spellpages/spellpage_basic_velo.jpg")
             end
             if pages[pageindex][1][1] == 'spellpage_basic_restituo' then
-                pageLeftImage.Sprite = Sprite("C:/Program Files (x86)/Steam/steamapps/common/Barotrauma/LocalMods/BlackMagic/sprites/spellpages/spellpage_basic_restituo.jpg")
+                pageLeftImage.Sprite = Sprite(modPath .. "/sprites/spellpages/spellpage_basic_restituo.jpg")
             elseif pages[pageindex][2][1] == 'spellpage_basic_restituo' then
-                pageRightImage.Sprite = Sprite("C:/Program Files (x86)/Steam/steamapps/common/Barotrauma/LocalMods/BlackMagic/sprites/spellpages/spellpage_basic_restituo.jpg")
+                pageRightImage.Sprite = Sprite(modPath .. "/sprites/spellpages/spellpage_basic_restituo.jpg")
             end
             if pages[pageindex][1][1] == 'spellpage_basic_snarvindur' then
-                pageLeftImage.Sprite = Sprite("C:/Program Files (x86)/Steam/steamapps/common/Barotrauma/LocalMods/BlackMagic/sprites/spellpages/spellpage_basic_snarvindur.jpg")
+                pageLeftImage.Sprite = Sprite(modPath .. "/sprites/spellpages/spellpage_basic_snarvindur.jpg")
             elseif pages[pageindex][2][1] == 'spellpage_basic_snarvindur' then
-                pageRightImage.Sprite = Sprite("C:/Program Files (x86)/Steam/steamapps/common/Barotrauma/LocalMods/BlackMagic/sprites/spellpages/spellpage_basic_snarvindur.jpg")
+                pageRightImage.Sprite = Sprite(modPath .. "/sprites/spellpages/spellpage_basic_snarvindur.jpg")
             end
             if pages[pageindex][1][1] == 'spellpage_basic_memento' then
-                pageLeftImage.Sprite = Sprite("C:/Program Files (x86)/Steam/steamapps/common/Barotrauma/LocalMods/BlackMagic/sprites/spellpages/spellpage_basic_memento.jpg")
+                pageLeftImage.Sprite = Sprite(modPath .. "/sprites/spellpages/spellpage_basic_memento.jpg")
             elseif pages[pageindex][2][1] == 'spellpage_basic_memento' then
-                pageRightImage.Sprite = Sprite("C:/Program Files (x86)/Steam/steamapps/common/Barotrauma/LocalMods/BlackMagic/sprites/spellpages/spellpage_basic_memento.jpg")
+                pageRightImage.Sprite = Sprite(modPath .. "/sprites/spellpages/spellpage_basic_memento.jpg")
             end
             if pages[pageindex][1][1] == 'spellpage_basic_eurus' then
-                pageLeftImage.Sprite = Sprite("C:/Program Files (x86)/Steam/steamapps/common/Barotrauma/LocalMods/BlackMagic/sprites/spellpages/spellpage_basic_eurus.jpg")
+                pageLeftImage.Sprite = Sprite(modPath .. "/sprites/spellpages/spellpage_basic_eurus.jpg")
             elseif pages[pageindex][2][1] == 'spellpage_basic_eurus' then
-                pageRightImage.Sprite = Sprite("C:/Program Files (x86)/Steam/steamapps/common/Barotrauma/LocalMods/BlackMagic/sprites/spellpages/spellpage_basic_eurus.jpg")
+                pageRightImage.Sprite = Sprite(modPath .. "/sprites/spellpages/spellpage_basic_eurus.jpg")
             end
             if pages[pageindex][1][1] == 'spellpage_basic_augere' then
-                pageLeftImage.Sprite = Sprite("C:/Program Files (x86)/Steam/steamapps/common/Barotrauma/LocalMods/BlackMagic/sprites/spellpages/spellpage_basic_augere.jpg")
+                pageLeftImage.Sprite = Sprite(modPath .. "/sprites/spellpages/spellpage_basic_augere.jpg")
             elseif pages[pageindex][2][1] == 'spellpage_basic_augere' then
-                pageRightImage.Sprite = Sprite("C:/Program Files (x86)/Steam/steamapps/common/Barotrauma/LocalMods/BlackMagic/sprites/spellpages/spellpage_basic_augere.jpg")
+                pageRightImage.Sprite = Sprite(modPath .. "/sprites/spellpages/spellpage_basic_augere.jpg")
             end
             if pages[pageindex][1][1] == 'spellpage_basic_cantrips' then
-                pageLeftImage.Sprite = Sprite("C:/Program Files (x86)/Steam/steamapps/common/Barotrauma/LocalMods/BlackMagic/sprites/spellpages/spellpage_basic_cantrips.jpg")
+                pageLeftImage.Sprite = Sprite(modPath .. "/sprites/spellpages/spellpage_basic_cantrips.jpg")
             elseif pages[pageindex][2][1] == 'spellpage_basic_cantrips' then
-                pageRightImage.Sprite = Sprite("C:/Program Files (x86)/Steam/steamapps/common/Barotrauma/LocalMods/BlackMagic/sprites/spellpages/spellpage_basic_cantrips.jpg")
+                pageRightImage.Sprite = Sprite(modPath .. "/sprites/spellpages/spellpage_basic_cantrips.jpg")
             end
             if pages[pageindex][1][1] == 'spellpage_basic_back' then
-                pageLeftImage.Sprite = Sprite("C:/Program Files (x86)/Steam/steamapps/common/Barotrauma/LocalMods/BlackMagic/sprites/spellpages/spellpage_basic_back.jpg")
+                pageLeftImage.Sprite = Sprite(modPath .. "/sprites/spellpages/spellpage_basic_back.jpg")
             elseif pages[pageindex][2][1] == 'spellpage_basic_back' then
-                pageRightImage.Sprite = Sprite("C:/Program Files (x86)/Steam/steamapps/common/Barotrauma/LocalMods/BlackMagic/sprites/spellpages/spellpage_basic_back.jpg")
+                pageRightImage.Sprite = Sprite(modPath .. "/sprites/spellpages/spellpage_basic_back.jpg")
             end
 
             if pages[pageindex][1][1] == 'spellpage_amon_crucio' then
-                pageLeftImage.Sprite = Sprite("C:/Program Files (x86)/Steam/steamapps/common/Barotrauma/LocalMods/BlackMagic/sprites/spellpages/spellpage_amon_crucio.jpg")
+                pageLeftImage.Sprite = Sprite(modPath .. "/sprites/spellpages/spellpage_amon_crucio.jpg")
             elseif pages[pageindex][2][1] == 'spellpage_amon_crucio' then
-                pageRightImage.Sprite = Sprite("C:/Program Files (x86)/Steam/steamapps/common/Barotrauma/LocalMods/BlackMagic/sprites/spellpages/spellpage_amon_crucio.jpg")
+                pageRightImage.Sprite = Sprite(modPath .. "/sprites/spellpages/spellpage_amon_crucio.jpg")
             end
             if pages[pageindex][1][1] == 'spellpage_amon_obcillo' then
-                pageLeftImage.Sprite = Sprite("C:/Program Files (x86)/Steam/steamapps/common/Barotrauma/LocalMods/BlackMagic/sprites/spellpages/spellpage_amon_obcillo.jpg")
+                pageLeftImage.Sprite = Sprite(modPath .. "/sprites/spellpages/spellpage_amon_obcillo.jpg")
             elseif pages[pageindex][2][1] == 'spellpage_amon_obcillo' then
-                pageRightImage.Sprite = Sprite("C:/Program Files (x86)/Steam/steamapps/common/Barotrauma/LocalMods/BlackMagic/sprites/spellpages/spellpage_amon_obcillo.jpg")
+                pageRightImage.Sprite = Sprite(modPath .. "/sprites/spellpages/spellpage_amon_obcillo.jpg")
             end
             if pages[pageindex][1][1] == 'spellpage_amon_nocere' then
-                pageLeftImage.Sprite = Sprite("C:/Program Files (x86)/Steam/steamapps/common/Barotrauma/LocalMods/BlackMagic/sprites/spellpages/spellpage_amon_nocere.jpg")
+                pageLeftImage.Sprite = Sprite(modPath .. "/sprites/spellpages/spellpage_amon_nocere.jpg")
             elseif pages[pageindex][2][1] == 'spellpage_amon_nocere' then
-                pageRightImage.Sprite = Sprite("C:/Program Files (x86)/Steam/steamapps/common/Barotrauma/LocalMods/BlackMagic/sprites/spellpages/spellpage_amon_nocere.jpg")
+                pageRightImage.Sprite = Sprite(modPath .. "/sprites/spellpages/spellpage_amon_nocere.jpg")
             end
             if pages[pageindex][1][1] == 'spellpage_amon_divello' then
-                pageLeftImage.Sprite = Sprite("C:/Program Files (x86)/Steam/steamapps/common/Barotrauma/LocalMods/BlackMagic/sprites/spellpages/spellpage_amon_divello.jpg")
+                pageLeftImage.Sprite = Sprite(modPath .. "/sprites/spellpages/spellpage_amon_divello.jpg")
             elseif pages[pageindex][2][1] == 'spellpage_amon_divello' then
-                pageRightImage.Sprite = Sprite("C:/Program Files (x86)/Steam/steamapps/common/Barotrauma/LocalMods/BlackMagic/sprites/spellpages/spellpage_amon_divello.jpg")
+                pageRightImage.Sprite = Sprite(modPath .. "/sprites/spellpages/spellpage_amon_divello.jpg")
             end
             if pages[pageindex][1][1] == 'spellpage_amon_back' then
-                pageLeftImage.Sprite = Sprite("C:/Program Files (x86)/Steam/steamapps/common/Barotrauma/LocalMods/BlackMagic/sprites/spellpages/spellpage_amon_back.jpg")
+                pageLeftImage.Sprite = Sprite(modPath .. "/sprites/spellpages/spellpage_amon_back.jpg")
             elseif pages[pageindex][2][1] == 'spellpage_amon_back' then
-                pageRightImage.Sprite = Sprite("C:/Program Files (x86)/Steam/steamapps/common/Barotrauma/LocalMods/BlackMagic/sprites/spellpages/spellpage_amon_back.jpg")
+                pageRightImage.Sprite = Sprite(modPath .. "/sprites/spellpages/spellpage_amon_back.jpg")
             end
 
             if pages[pageindex][1][1] == 'spellpage_illu_observe' then
-                pageLeftImage.Sprite = Sprite("C:/Program Files (x86)/Steam/steamapps/common/Barotrauma/LocalMods/BlackMagic/sprites/spellpages/spellpage_illu_observe.jpg")
+                pageLeftImage.Sprite = Sprite(modPath .. "/sprites/spellpages/spellpage_illu_observe.jpg")
             elseif pages[pageindex][2][1] == 'spellpage_illu_observe' then
-                pageRightImage.Sprite = Sprite("C:/Program Files (x86)/Steam/steamapps/common/Barotrauma/LocalMods/BlackMagic/sprites/spellpages/spellpage_illu_observe.jpg")
+                pageRightImage.Sprite = Sprite(modPath .. "/sprites/spellpages/spellpage_illu_observe.jpg")
             end
             if pages[pageindex][1][1] == 'spellpage_illu_hystericus' then
-                pageLeftImage.Sprite = Sprite("C:/Program Files (x86)/Steam/steamapps/common/Barotrauma/LocalMods/BlackMagic/sprites/spellpages/spellpage_illu_hystericus.jpg")
+                pageLeftImage.Sprite = Sprite(modPath .. "/sprites/spellpages/spellpage_illu_hystericus.jpg")
             elseif pages[pageindex][2][1] == 'spellpage_illu_hystericus' then
-                pageRightImage.Sprite = Sprite("C:/Program Files (x86)/Steam/steamapps/common/Barotrauma/LocalMods/BlackMagic/sprites/spellpages/spellpage_illu_hystericus.jpg")
+                pageRightImage.Sprite = Sprite(modPath .. "/sprites/spellpages/spellpage_illu_hystericus.jpg")
             end
             if pages[pageindex][1][1] == 'spellpage_illu_simulacrum' then
-                pageLeftImage.Sprite = Sprite("C:/Program Files (x86)/Steam/steamapps/common/Barotrauma/LocalMods/BlackMagic/sprites/spellpages/spellpage_illu_simulacrum.jpg")
+                pageLeftImage.Sprite = Sprite(modPath .. "/sprites/spellpages/spellpage_illu_simulacrum.jpg")
             elseif pages[pageindex][2][1] == 'spellpage_illu_simulacrum' then
-                pageRightImage.Sprite = Sprite("C:/Program Files (x86)/Steam/steamapps/common/Barotrauma/LocalMods/BlackMagic/sprites/spellpages/spellpage_illu_simulacrum.jpg")
+                pageRightImage.Sprite = Sprite(modPath .. "/sprites/spellpages/spellpage_illu_simulacrum.jpg")
             end
             if pages[pageindex][1][1] == 'spellpage_illu_dominus' then
-                pageLeftImage.Sprite = Sprite("C:/Program Files (x86)/Steam/steamapps/common/Barotrauma/LocalMods/BlackMagic/sprites/spellpages/spellpage_illu_dominus.jpg")
+                pageLeftImage.Sprite = Sprite(modPath .. "/sprites/spellpages/spellpage_illu_dominus.jpg")
             elseif pages[pageindex][2][1] == 'spellpage_illu_dominus' then
-                pageRightImage.Sprite = Sprite("C:/Program Files (x86)/Steam/steamapps/common/Barotrauma/LocalMods/BlackMagic/sprites/spellpages/spellpage_illu_dominus.jpg")
+                pageRightImage.Sprite = Sprite(modPath .. "/sprites/spellpages/spellpage_illu_dominus.jpg")
             end
             if pages[pageindex][1][1] == 'spellpage_illu_back' then
-                pageLeftImage.Sprite = Sprite("C:/Program Files (x86)/Steam/steamapps/common/Barotrauma/LocalMods/BlackMagic/sprites/spellpages/spellpage_illu_back.jpg")
+                pageLeftImage.Sprite = Sprite(modPath .. "/sprites/spellpages/spellpage_illu_back.jpg")
             elseif pages[pageindex][2][1] == 'spellpage_illu_back' then
-                pageRightImage.Sprite = Sprite("C:/Program Files (x86)/Steam/steamapps/common/Barotrauma/LocalMods/BlackMagic/sprites/spellpages/spellpage_illu_back.jpg")
+                pageRightImage.Sprite = Sprite(modPath .. "/sprites/spellpages/spellpage_illu_back.jpg")
             end
 
             if pages[pageindex][1][1] == 'spellpage_godly_percutiens' then
-                pageLeftImage.Sprite = Sprite("C:/Program Files (x86)/Steam/steamapps/common/Barotrauma/LocalMods/BlackMagic/sprites/spellpages/spellpage_godly_percutiens.jpg")
+                pageLeftImage.Sprite = Sprite(modPath .. "/sprites/spellpages/spellpage_godly_percutiens.jpg")
             elseif pages[pageindex][2][1] == 'spellpage_godly_percutiens' then
-                pageRightImage.Sprite = Sprite("C:/Program Files (x86)/Steam/steamapps/common/Barotrauma/LocalMods/BlackMagic/sprites/spellpages/spellpage_godly_percutiens.jpg")
+                pageRightImage.Sprite = Sprite(modPath .. "/sprites/spellpages/spellpage_godly_percutiens.jpg")
             end
             if pages[pageindex][1][1] == 'spellpage_godly_manus' then
-                pageLeftImage.Sprite = Sprite("C:/Program Files (x86)/Steam/steamapps/common/Barotrauma/LocalMods/BlackMagic/sprites/spellpages/spellpage_godly_manus.jpg")
+                pageLeftImage.Sprite = Sprite(modPath .. "/sprites/spellpages/spellpage_godly_manus.jpg")
             elseif pages[pageindex][2][1] == 'spellpage_godly_manus' then
-                pageRightImage.Sprite = Sprite("C:/Program Files (x86)/Steam/steamapps/common/Barotrauma/LocalMods/BlackMagic/sprites/spellpages/spellpage_godly_manus.jpg")
+                pageRightImage.Sprite = Sprite(modPath .. "/sprites/spellpages/spellpage_godly_manus.jpg")
             end
             if pages[pageindex][1][1] == 'spellpage_godly_sanguine' then
-                pageLeftImage.Sprite = Sprite("C:/Program Files (x86)/Steam/steamapps/common/Barotrauma/LocalMods/BlackMagic/sprites/spellpages/spellpage_godly_sanguine.jpg")
+                pageLeftImage.Sprite = Sprite(modPath .. "/sprites/spellpages/spellpage_godly_sanguine.jpg")
             elseif pages[pageindex][2][1] == 'spellpage_godly_sanguine' then
-                pageRightImage.Sprite = Sprite("C:/Program Files (x86)/Steam/steamapps/common/Barotrauma/LocalMods/BlackMagic/sprites/spellpages/spellpage_godly_sanguine.jpg")
+                pageRightImage.Sprite = Sprite(modPath .. "/sprites/spellpages/spellpage_godly_sanguine.jpg")
             end
             if pages[pageindex][1][1] == 'spellpage_godly_exemplum' then
-                pageLeftImage.Sprite = Sprite("C:/Program Files (x86)/Steam/steamapps/common/Barotrauma/LocalMods/BlackMagic/sprites/spellpages/spellpage_godly_exemplum.jpg")
+                pageLeftImage.Sprite = Sprite(modPath .. "/sprites/spellpages/spellpage_godly_exemplum.jpg")
             elseif pages[pageindex][2][1] == 'spellpage_godly_exemplum' then
-                pageRightImage.Sprite = Sprite("C:/Program Files (x86)/Steam/steamapps/common/Barotrauma/LocalMods/BlackMagic/sprites/spellpages/spellpage_godly_exemplum.jpg")
+                pageRightImage.Sprite = Sprite(modPath .. "/sprites/spellpages/spellpage_godly_exemplum.jpg")
             end
             if pages[pageindex][1][1] == 'spellpage_godly_trabem' then
-                pageLeftImage.Sprite = Sprite("C:/Program Files (x86)/Steam/steamapps/common/Barotrauma/LocalMods/BlackMagic/sprites/spellpages/spellpage_godly_trabem.jpg")
+                pageLeftImage.Sprite = Sprite(modPath .. "/sprites/spellpages/spellpage_godly_trabem.jpg")
             elseif pages[pageindex][2][1] == 'spellpage_godly_trabem' then
-                pageRightImage.Sprite = Sprite("C:/Program Files (x86)/Steam/steamapps/common/Barotrauma/LocalMods/BlackMagic/sprites/spellpages/spellpage_godly_trabem.jpg")
+                pageRightImage.Sprite = Sprite(modPath .. "/sprites/spellpages/spellpage_godly_trabem.jpg")
             end
             if pages[pageindex][1][1] == 'spellpage_godly_nuclei' then
-                pageLeftImage.Sprite = Sprite("C:/Program Files (x86)/Steam/steamapps/common/Barotrauma/LocalMods/BlackMagic/sprites/spellpages/spellpage_godly_nuclei.jpg")
+                pageLeftImage.Sprite = Sprite(modPath .. "/sprites/spellpages/spellpage_godly_nuclei.jpg")
             elseif pages[pageindex][2][1] == 'spellpage_godly_nuclei' then
-                pageRightImage.Sprite = Sprite("C:/Program Files (x86)/Steam/steamapps/common/Barotrauma/LocalMods/BlackMagic/sprites/spellpages/spellpage_godly_nuclei.jpg")
+                pageRightImage.Sprite = Sprite(modPath .. "/sprites/spellpages/spellpage_godly_nuclei.jpg")
             end
             if pages[pageindex][1][1] == 'spellpage_godly_back' then
-                pageLeftImage.Sprite = Sprite("C:/Program Files (x86)/Steam/steamapps/common/Barotrauma/LocalMods/BlackMagic/sprites/spellpages/spellpage_godly_back.jpg")
+                pageLeftImage.Sprite = Sprite(modPath .. "/sprites/spellpages/spellpage_godly_back.jpg")
             elseif pages[pageindex][2][1] == 'spellpage_godly_back' then
-                pageRightImage.Sprite = Sprite("C:/Program Files (x86)/Steam/steamapps/common/Barotrauma/LocalMods/BlackMagic/sprites/spellpages/spellpage_godly_back.jpg")
+                pageRightImage.Sprite = Sprite(modPath .. "/sprites/spellpages/spellpage_godly_back.jpg")
             end
         end
 

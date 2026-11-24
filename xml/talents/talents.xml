@@ -50,7 +50,7 @@
     </Description>
   </Talent>
   <Talent identifier="falliontraining">
-    <Icon texture="Content/UI/TalentsIcons2.png" sheetindex="1,1" sheetelementsize="128,128"/>
+    <Icon texture="%ModDir%/sprites/TalentIcons.png" sheetindex="2,1" sheetelementsize="128,128"/>
     <Description tag="talentdescription.falliontraining" >
       <Replace tag="[stattype]" value="Mage Shield" color="gui.itemqualitycolormasterwork"/>
     </Description>
