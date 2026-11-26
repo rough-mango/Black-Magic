@@ -16,7 +16,7 @@
     </Holdable>
   </Item>
 
-  <Item name="" identifier="flightstopper" aliases="flightstopper" category="Equipment" tags="smallitem" cargocontaineridentifier="metalcrate" description="" scale="0.4" nonplayerteaminteractable="True">
+  <Item identifier="flightstopper" aliases="flightstopper" category="Equipment" tags="smallitem" cargocontaineridentifier="metalcrate" description="" scale="0.4" nonplayerteaminteractable="True">
     <Sprite name="Captain's Cap 1" texture="Content/Items/Jobgear/headgears.png" depth="0.6" sourcerect="12,130,89,50" origin="0.5,0.5" />
     <Body width="59" height="40" density="15" />
     <Wearable limbtype="Head" slots="Any,Head" msg="ItemMsgPickUpSelect">

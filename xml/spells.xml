@@ -1349,11 +1349,11 @@
 
         <StatusEffect type="OnUse" target="This,Character" >
           <Conditional philostonestat="eq 0" />
-          <ParticleEmitter particle="psychosisfx" scalemultiplier="0.1,0.1" anglemax="360" emitinterval="0.01" particleamount="20" particlespersecond="100"/>
+          <ParticleEmitter particle="psychosisfx" scalemultiplier="0.1,0.1" anglemax="360" emitinterval="0.01" particleamount="5" particlespersecond="50"/>
         </StatusEffect>
         <StatusEffect type="OnUse" target="This,Character" >
           <Conditional philostonestat="gt 0" />
-          <ParticleEmitter particle="psychosisfx" scalemultiplier="0.1,0.1" anglemax="360" emitinterval="0.01" particleamount="20" particlespersecond="100" colormultiplier="255,0,0,255"/>
+          <ParticleEmitter particle="psychosisfx" scalemultiplier="0.1,0.1" anglemax="360" emitinterval="0.01" particleamount="5" particlespersecond="50" colormultiplier="255,0,0,255"/>
         </StatusEffect>
 
         <StatusEffect type="OnUse" target="Character" SpeedMultiplier="0" setvalue="true" >

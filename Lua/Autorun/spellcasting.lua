@@ -499,7 +499,9 @@ if CLIENT then
             if menu_PageRight.Visible == true then
                 menu_PageRight.Visible = not menu_PageRight.Visible
                 menu_PageLeft.Visible = not menu_PageLeft.Visible
-                menu_tempo.Visible = not menu_tempo.Visible
+                if Character.Controlled.GetSkillLevel('magic') > 0 then
+                    menu_tempo.Visible = not menu_tempo.Visible
+                end
                 Hook.Patch("Barotrauma.GameScreen", "AddToGUIUpdateList", function()
                     frame.AddToGUIUpdateList()
                 end)
@@ -733,8 +735,11 @@ if CLIENT then
                 if pages[pageindex] ~= nil then
                     reloadpages()
                 end
+
+                if Character.Controlled.GetSkillLevel('magic') > 0 then
+                    menu_tempo.Visible = not menu_tempo.Visible
+                end
                 
-                menu_tempo.Visible = not menu_tempo.Visible
                 Hook.Patch("Barotrauma.GameScreen", "AddToGUIUpdateList", function()
                     frame.AddToGUIUpdateList()
                 end)
@@ -753,7 +758,6 @@ if CLIENT then
                 if #pages >= pageindex then
                     pageindex = pageindex + 1
                     if pageindex > #pages then
-                        print('backcover')
                         if menu_PageRight.Visible == true then
                             menu_PageRight.Visible = not menu_PageRight.Visible
                         end
@@ -774,15 +778,11 @@ if CLIENT then
                         menu_FrontPage.Visible = not menu_FrontPage.Visible
                     end 
                     reloadpages()
-                    print(pageindex)
-                    print(pages[pageindex][1][1])
-                    print(pages[pageindex][2][1])
                 end
             elseif PlayerInput.KeyHit(Keys.Q) then
                 if pageindex > 0 then
                     pageindex = pageindex - 1
                     if pageindex == 0 then
-                        print('frontcover')
                         if menu_PageRight.Visible == true then
                             menu_PageRight.Visible = not menu_PageRight.Visible
                         end
@@ -803,9 +803,6 @@ if CLIENT then
                         menu_FrontPage.Visible = not menu_FrontPage.Visible
                     end 
                     reloadpages()
-                    print(pageindex)
-                    print(pages[pageindex][1][1])
-                    print(pages[pageindex][2][1])
                 end
             end
 
@@ -1030,8 +1027,6 @@ if CLIENT then
                             medicalskill.Pulse = true
                             medicalskill.ExternalHighlight = true
                         end
-
-                        print('team: ' .. tostring(observetarget.TeamID))
 
                         if observetarget.TeamID == 1 then
                             dropDown.Text = "Friendly"
@@ -1294,7 +1289,9 @@ if CLIENT then
                 menu_FrontPage.Visible = not menu_FrontPage.Visible
             end
             
-            menu_tempo.Visible = not menu_tempo.Visible
+            if Character.Controlled.GetSkillLevel('magic') > 0 then
+                menu_tempo.Visible = not menu_tempo.Visible
+            end
             tomeequip = false
             Hook.Patch("Barotrauma.GameScreen", "AddToGUIUpdateList", function()
                 frame.AddToGUIUpdateList()
@@ -1561,8 +1558,6 @@ if CLIENT then
                 end
             end
 
-            print(index .. '/' .. #Character.CharacterList)
-
             observetarget = Character.CharacterList[index]
             local observetarget_location = observetarget.WorldPosition
 
@@ -1718,10 +1713,8 @@ if CLIENT then
             if tostring(item.ID) == cleanmessage then
                 if cachedcoord == nil then
                     cachedcoord = item
-                    print(cachedcoord)
                 elseif observecharacter.CanSeeTarget(item, cachedcoord, false, false) then
                     cachedcoord = item
-                    print(cachedcoord)
                     if spidercounter >= 1 then
                         spidercounter = spidercounter - 1
                     else
@@ -1896,7 +1889,9 @@ if CLIENT then
         if tomeequip == true then
             menu_PageRight.Visible = not menu_PageRight.Visible
             menu_PageLeft.Visible = not menu_PageLeft.Visible
-            menu_tempo.Visible = not menu_tempo.Visible
+            if menu_tempo.Visible == true then
+                menu_tempo.Visible = not menu_tempo.Visible
+            end
             tomeequip = false
             Hook.Patch("Barotrauma.GameScreen", "AddToGUIUpdateList", function()
                 frame.AddToGUIUpdateList()
@@ -2017,8 +2012,6 @@ if SERVER then
     local simulacrumPrefab = ItemPrefab.GetItemPrefab("simulacrum")
     local simulacrumafflictionPrefab = AfflictionPrefab.Prefabs["simulacrum"]
     local dominusPrefab = ItemPrefab.GetItemPrefab("dominus")
-    local dominustransitionPrefab = AfflictionPrefab.Prefabs["dominustransition"]
-    local dominuspressurePrefab = AfflictionPrefab.Prefabs["inceptorimmunity"]
     local dominussilencedPrefab = AfflictionPrefab.Prefabs["dominussilenced"]
     local dominusblindnessPrefab = AfflictionPrefab.Prefabs["dominusblindness"]
     local dominuspainPrefab = AfflictionPrefab.Prefabs["dominuspain"]
@@ -2103,10 +2096,6 @@ if SERVER then
         ['Alive without breath,\nAs cold as death;\nNever thirsty, ever drinking,\nAll in mail never clinking.\n'] = "fish",
         ['This thing all things devours:\nBirds, beasts, trees, flowers;\nGnaws iron, bites steel;\nSlays king, ruins town,\nAnd beats high mountain down.\n'] = "time"
     }
-
-    --for key, value in pairs(spells) do
-        --print(key, value)
-    --end 
 
     local talentspellunlockerticks = 0
 
@@ -2203,412 +2192,408 @@ if SERVER then
     Networking.Receive("spellcast", function(message, client)
         newmagecast = true
         local recieved = message.ReadString()
-        print('RECIEVED: ' .. tostring(recieved))
         local character = client.Character
-        if recieved ~= 'CAST' and recieved ~= 'INITIAL' and recieved ~= 'COOLDOWN' and recieved ~= 'EQUIP' and recieved ~= 'UNEQUIP' and recieved ~= 'SHIELD_ON' and recieved ~= 'SHIELD_OFF' then
-            for key, value in pairs(magicians) do
-                if key == character.Name then
-                    magicians[key] = value .. recieved
-                    newmagecast = false
+        if character.GetSkillLevel('magic') > 0 then
+            if recieved ~= 'CAST' and recieved ~= 'INITIAL' and recieved ~= 'COOLDOWN' and recieved ~= 'EQUIP' and recieved ~= 'UNEQUIP' and recieved ~= 'SHIELD_ON' and recieved ~= 'SHIELD_OFF' then
+                for key, value in pairs(magicians) do
+                    if key == character.Name then
+                        magicians[key] = value .. recieved
+                        newmagecast = false
+                    end
                 end
-            end
 
-            if newmagecast == true then
-                magicians[character.Name] = recieved
-            end
+                if newmagecast == true then
+                    magicians[character.Name] = recieved
+                end
 
-            recievedspell = magicians[character.Name]
-            local notempogain = false
+                recievedspell = magicians[character.Name]
+                local notempogain = false
 
-            for key, value in pairs(tempo) do
-                if key == character.Name then
-                    local levelzerospells = character.HasTalent('levelzerospells')
-                    if levelzerospells then
-                        local spelltype = recievedspell:sub(1, 1)
-                        if spelltype == 'W' then
-                            notempogain = true
+                for key, value in pairs(tempo) do
+                    if key == character.Name then
+                        local levelzerospells = character.HasTalent('levelzerospells')
+                        if levelzerospells then
+                            local spelltype = recievedspell:sub(1, 1)
+                            if spelltype == 'W' then
+                                notempogain = true
+                            end
+                        end
+                        if notempogain ~= true then
+                            tempo[key] = value + 3
+                            local maxtempo = ((math.floor(tonumber(character.GetSkillLevel('magic'))) * 1.5) - character.Info.GetSavedStatValue(StatTypes.None, "dominus_tempocost"))
+                            if character.CharacterHealth.GetAfflictionStrength('slow', 'philostonestat', true) > 0 then
+                                maxtempo = maxtempo + 200
+                            end
+                            if tempo[key] >= maxtempo then
+                                local reckless = character.HasTalent('amon_reckless') 
+                                tempo[key] = maxtempo * 0.7
+                                if reckless == false then
+                                    character.CharacterHealth.ApplyAffliction(character.AnimController.GetLimb(LimbType.Head), bleedingPrefab.Instantiate(85))
+                                end
+                                character.CharacterHealth.ApplyAffliction(character.AnimController.GetLimb(LimbType.Head), internaldamagePrefab.Instantiate(20))
+                                character.CharacterHealth.ApplyAffliction(character.AnimController.GetLimb(LimbType.Head), tempobreakPrefab.Instantiate(10))
+                            end
+                        end
+                        newmagecast = false
+                    end
+                end
+
+                if newmagecast == true then
+                    tempo[character.Name] = 3
+                end
+
+                if recieved == 'E' then
+                    character.CharacterHealth.ApplyAffliction(character.AnimController.GetLimb(LimbType.Head), rightcastPrefab.Instantiate(0.12))
+                elseif recieved == 'W' then
+                    character.CharacterHealth.ApplyAffliction(character.AnimController.GetLimb(LimbType.Head), leftcastPrefab.Instantiate(0.12))
+                elseif recieved == 'N' then
+                    character.CharacterHealth.ApplyAffliction(character.AnimController.GetLimb(LimbType.Head), upcastPrefab.Instantiate(0.12))
+                elseif recieved == 'S' then
+                    character.CharacterHealth.ApplyAffliction(character.AnimController.GetLimb(LimbType.Head), downcastPrefab.Instantiate(0.12))
+                end
+            elseif recieved == 'CAST' then
+                character.CharacterHealth.ApplyAffliction(character.AnimController.GetLimb(LimbType.Head), manashieldPrefab.Instantiate(3))
+                        
+
+                for key, value in pairs(magicians) do
+                    if key == character.Name then
+                        recievedspell = value
+                    end
+                end
+
+                magicians[character.Name] = nil
+
+                if recievedspell ~= '' then
+
+                    for key, value in pairs(spells) do
+                        if recievedspell == key and character.Info.GetSavedStatValue(StatTypes.None, "spell_" .. value) == 1 then
+                            local neuroplasticity = character.HasTalent('neuroplasticity')
+                            local spelltype = recievedspell:sub(1, 1)
+                            if spelltype == 'W' then
+                                if neuroplasticity then
+                                    character.Info.SetSkillLevel('magic', tonumber(character.Info.Job.GetSkillLevel('magic')) + 0.02, false)
+                                else
+                                    character.Info.SetSkillLevel('magic', tonumber(character.Info.Job.GetSkillLevel('magic')) + 0.01, false)
+                                end
+                            elseif spelltype == 'E' then
+                                if neuroplasticity then
+                                    character.Info.SetSkillLevel('magic', tonumber(character.Info.Job.GetSkillLevel('magic')) + 0.1, false)
+                                else
+                                    character.Info.SetSkillLevel('magic', tonumber(character.Info.Job.GetSkillLevel('magic')) + 0.05, false)
+                                end
+                            elseif spelltype == 'S' then
+                                if neuroplasticity then
+                                    character.Info.SetSkillLevel('magic', tonumber(character.Info.Job.GetSkillLevel('magic')) + 0.2, false)
+                                else
+                                    character.Info.SetSkillLevel('magic', tonumber(character.Info.Job.GetSkillLevel('magic')) + 0.1, false)
+                                end
+                            elseif spelltype == 'N' then
+                                if neuroplasticity then
+                                    character.Info.SetSkillLevel('magic', tonumber(character.Info.Job.GetSkillLevel('magic')) + 0.5, false)
+                                else
+                                    character.Info.SetSkillLevel('magic', tonumber(character.Info.Job.GetSkillLevel('magic')) + 0.25, false)
+                                end
+                            end
+                            successfulcast = true
+                            local castinghand = character.Inventory.GetItemInLimbSlot(InvSlotType.RightHand)
+                            Entity.Spawner.AddEntityToRemoveQueue(castinghand)
+                            castinghand.Remove()
+                            character.CharacterHealth.ApplyAffliction(character.AnimController.GetLimb(LimbType.Head), spellcastingPrefab.Instantiate(3))
+                            if value == 'Ignis' then
+                                Entity.Spawner.AddItemToSpawnQueue(ignisPrefab, character.Inventory, nil, nil, function(item)
+
+                                end)
+                            elseif value == 'Sagitta' then
+                                Entity.Spawner.AddItemToSpawnQueue(sagittaPrefab, character.Inventory, nil, nil, function(item)
+                                    Entity.Spawner.AddItemToSpawnQueue(sagittaspearPrefab, item.OwnInventory, nil, nil, function(item2)
+
+                                    end)
+                                    Entity.Spawner.AddItemToSpawnQueue(sagittaspearPrefab, item.OwnInventory, nil, nil, function(item2)
+
+                                    end)
+                                    Entity.Spawner.AddItemToSpawnQueue(sagittaspearPrefab, item.OwnInventory, nil, nil, function(item2)
+
+                                    end)
+                                end)
+                            elseif value == 'Trickstus' then
+                                Entity.Spawner.AddItemToSpawnQueue(trickstusPrefab, character.Inventory, nil, nil, function(item)
+
+                                end)
+                            elseif value == 'Restituo' then
+                                Entity.Spawner.AddItemToSpawnQueue(restituoPrefab, character.Inventory, nil, nil, function(item)
+
+                                end)
+                            elseif value == 'Telorum' then
+                                Entity.Spawner.AddItemToSpawnQueue(telorumPrefab, character.Inventory, nil, nil, function(item)
+
+                                end)
+                            elseif value == 'Eurus' then
+                                Entity.Spawner.AddItemToSpawnQueue(eurusPrefab, character.Inventory, nil, nil, function(item)
+
+                                end)
+                            elseif value == 'Augere' then
+                                Entity.Spawner.AddItemToSpawnQueue(augerePrefab, character.Inventory, nil, nil, function(item)
+
+                                end)
+                            elseif value == 'Clavis' then
+                                Entity.Spawner.AddItemToSpawnQueue(clavisPrefab, character.Inventory, nil, nil, function(item)
+
+                                end)
+                            elseif value == 'Flammula' then
+                                Entity.Spawner.AddItemToSpawnQueue(flammulaPrefab, character.Inventory, nil, nil, function(item)
+
+                                end)
+                            elseif value == 'Penicillus' then
+                                Entity.Spawner.AddItemToSpawnQueue(penicillusPrefab, character.Inventory, nil, nil, function(item)
+
+                                end)
+                            elseif value == 'Percutiens' then
+                                Entity.Spawner.AddItemToSpawnQueue(percutiensPrefab, character.Inventory, nil, nil, function(item)
+
+                                end)
+                            elseif value == 'Snarvindur' then
+                                Entity.Spawner.AddItemToSpawnQueue(snarvindurPrefab, character.Inventory, nil, nil, function(item)
+
+                                end)
+                            elseif value == 'Cruciatus' then
+                                Entity.Spawner.AddItemToSpawnQueue(cruciatusPrefab, character.Inventory, nil, nil, function(item)
+
+                                end)
+                            elseif value == 'Obcillo' then
+                                Entity.Spawner.AddItemToSpawnQueue(obcilloPrefab, character.Inventory, nil, nil, function(item)
+
+                                end)
+                            elseif value == 'Divello' then
+                                Entity.Spawner.AddItemToSpawnQueue(divelloPrefab, character.Inventory, nil, nil, function(item)
+                                    Entity.Spawner.AddItemToSpawnQueue(divelloslashPrefab, item.OwnInventory, nil, nil, function(item2)
+
+                                    end)
+                                end)
+                            elseif value == 'Nocere' then
+                                Entity.Spawner.AddItemToSpawnQueue(nocerePrefab, character.Inventory, nil, nil, function(item)
+
+                                end)
+                            elseif value == 'Observe' then
+                                Entity.Spawner.AddItemToSpawnQueue(observePrefab, character.Inventory, nil, nil, function(item)
+
+                                end)
+                            elseif value == 'Hystericus' then
+                                Entity.Spawner.AddItemToSpawnQueue(hystericusPrefab, character.Inventory, nil, nil, function(item)
+
+                                end)
+                            elseif value == 'Simulacrum' then
+                                Entity.Spawner.AddItemToSpawnQueue(simulacrumPrefab, character.Inventory, nil, nil, function(item)
+
+                                end)
+                            elseif value == 'Dominus' then
+                                Entity.Spawner.AddItemToSpawnQueue(dominusPrefab, character.Inventory, nil, nil, function(item)
+
+                                end)
+                            elseif value == 'Armis' then
+                                Entity.Spawner.AddItemToSpawnQueue(armisPrefab, character.Inventory, nil, nil, function(item)
+                                    Entity.Spawner.AddItemToSpawnQueue(armisballPrefab, item.OwnInventory, nil, nil, function(item2)
+
+                                    end)
+                                end)
+                            elseif value == 'Manus Dei' then
+                                Entity.Spawner.AddItemToSpawnQueue(manusdeiPrefab, character.Inventory, nil, nil, function(item)
+                                    Entity.Spawner.AddItemToSpawnQueue(manusdeifireballPrefab, item.OwnInventory, nil, nil, function(item2)
+
+                                    end)
+                                end)
+                            elseif value == 'Velo' then
+                                Entity.Spawner.AddItemToSpawnQueue(veloPrefab, character.Inventory, nil, nil, function(item)
+
+                                end)
+                            elseif value == 'Sanguine Restituo' then
+                                Entity.Spawner.AddItemToSpawnQueue(sanguinerestituoPrefab, character.Inventory, nil, nil, function(item)
+
+                                end)
+                            elseif value == 'Exemplum' then
+                                Entity.Spawner.AddItemToSpawnQueue(exemplumPrefab, character.Inventory, nil, nil, function(item)
+
+                                end)
+                            elseif value == 'Trabem Mortis' then
+                                Entity.Spawner.AddItemToSpawnQueue(trabemmortisPrefab, character.Inventory, nil, nil, function(item)
+
+                                end)
+                            elseif value == 'Nuclei Ruina' then
+                                Entity.Spawner.AddItemToSpawnQueue(nucleiruinaPrefab, character.Inventory, nil, nil, function(item)
+                                    Entity.Spawner.AddItemToSpawnQueue(nucleusPrefab, item.OwnInventory, nil, nil, function(item2)
+
+                                    end)
+                                end)
+                            elseif value == 'Memento' then
+                                local masterofthecraft = character.HasTalent("illusionist_masterofthecraft")
+                                if masterofthecraft then
+                                    Entity.Spawner.AddItemToSpawnQueue(mementoenhancedPrefab, character.Inventory, nil, nil, function(item)
+                                        local retrieved = {}
+                                        local savevaluelist = ''
+                                        local savesteamid = ''
+                                        local retreivedmemories = ''
+
+                                        for key, value in pairs(memories) do
+                                            if key == character.Name then
+                                                retreivedmemories = value
+                                            end
+                                        end
+
+                                        local f = assert(io.open('C:\\Program Files (x86)\\Steam\\steamapps\\common\\Barotrauma\\LocalMods\\BlackMagic\\MEMENTO.txt', "rb"))
+                                        local content = f:read("*all")
+                                        f:close()
+
+                                        for line in string.gmatch(content, "[^\r\n]+") do
+                                            for steamid in string.gmatch(line, "[^:]+") do
+                                                if steamid == tostring(Util.FindClientCharacter(character).SteamID) then
+                                                    savesteamid = tostring(steamid)
+                                                    for values in string.gmatch(line, "[^:]+") do
+                                                        if values ~= tostring(Util.FindClientCharacter(character).SteamID) then
+                                                            savevaluelist = tostring(values)
+                                                            for identifiers in string.gmatch(values, "([^,]+)") do
+                                                                table.insert(retrieved, identifiers)
+                                                            end
+                                                        end
+                                                    end
+                                                end
+                                            end
+                                        end
+
+                                        local finalstring = savesteamid .. ':' .. savevaluelist .. '\n'
+
+                                        local findandreplacestring = string.gsub(content, finalstring, "")
+
+                                        File.Write('C:\\Program Files (x86)\\Steam\\steamapps\\common\\Barotrauma\\LocalMods\\BlackMagic\\MEMENTO.txt', findandreplacestring)
+
+                                        for index, value in ipairs(retrieved) do
+                                            Entity.Spawner.AddItemToSpawnQueue(ItemPrefab.GetItemPrefab(value), item.OwnInventory, nil, nil, function(item2)
+
+                                            end)
+                                        end
+                                    end)
+                                else
+                                    Entity.Spawner.AddItemToSpawnQueue(mementoPrefab, character.Inventory, nil, nil, function(item)
+                                        local retrieved = {}
+                                        local savevaluelist = ''
+                                        local savesteamid = ''
+                                        local retreivedmemories = ''
+
+                                        for key, value in pairs(memories) do
+                                            if key == character.Name then
+                                                retreivedmemories = value
+                                            end
+                                        end
+
+                                        local f = assert(io.open('C:\\Program Files (x86)\\Steam\\steamapps\\common\\Barotrauma\\LocalMods\\BlackMagic\\MEMENTO.txt', "rb"))
+                                        local content = f:read("*all")
+                                        f:close()
+
+                                        for line in string.gmatch(content, "[^\r\n]+") do
+                                            for steamid in string.gmatch(line, "[^:]+") do
+                                                if steamid == tostring(Util.FindClientCharacter(character).SteamID) then
+                                                    savesteamid = tostring(steamid)
+                                                    for values in string.gmatch(line, "[^:]+") do
+                                                        if values ~= tostring(Util.FindClientCharacter(character).SteamID) then
+                                                            savevaluelist = tostring(values)
+                                                            for identifiers in string.gmatch(values, "([^,]+)") do
+                                                                table.insert(retrieved, identifiers)
+                                                            end
+                                                        end
+                                                    end
+                                                end
+                                            end
+                                        end
+
+                                        local finalstring = savesteamid .. ':' .. savevaluelist .. '\n'
+
+                                        local findandreplacestring = string.gsub(content, finalstring, "")
+
+                                        File.Write('C:\\Program Files (x86)\\Steam\\steamapps\\common\\Barotrauma\\LocalMods\\BlackMagic\\MEMENTO.txt', findandreplacestring)
+
+                                        for index, value in ipairs(retrieved) do
+                                            Entity.Spawner.AddItemToSpawnQueue(ItemPrefab.GetItemPrefab(value), item.OwnInventory, nil, nil, function(item2)
+
+                                            end)
+                                        end
+                                    end)
+                                end
+                            end
                         end
                     end
-                    if notempogain ~= true then
-                        tempo[key] = value + 3
-                        local maxtempo = ((math.floor(tonumber(character.GetSkillLevel('magic'))) * 1.5) - character.Info.GetSavedStatValue(StatTypes.None, "dominus_tempocost"))
-                        if character.CharacterHealth.GetAfflictionStrength('slow', 'philostonestat', true) > 0 then
-                            maxtempo = maxtempo + 200
-                        end
-                        if tempo[key] >= maxtempo then
-                            local reckless = character.HasTalent('amon_reckless') 
-                            tempo[key] = maxtempo * 0.7
-                            if reckless == false then
-                                character.CharacterHealth.ApplyAffliction(character.AnimController.GetLimb(LimbType.Head), bleedingPrefab.Instantiate(85))
-                            end
-                            character.CharacterHealth.ApplyAffliction(character.AnimController.GetLimb(LimbType.Head), internaldamagePrefab.Instantiate(20))
-                            character.CharacterHealth.ApplyAffliction(character.AnimController.GetLimb(LimbType.Head), tempobreakPrefab.Instantiate(10))
-                        end
-                    end
-                    newmagecast = false
-                end
-            end
-
-            if newmagecast == true then
-                tempo[character.Name] = 3
-            end
-
-            if recieved == 'E' then
-                character.CharacterHealth.ApplyAffliction(character.AnimController.GetLimb(LimbType.Head), rightcastPrefab.Instantiate(0.12))
-            elseif recieved == 'W' then
-                character.CharacterHealth.ApplyAffliction(character.AnimController.GetLimb(LimbType.Head), leftcastPrefab.Instantiate(0.12))
-            elseif recieved == 'N' then
-                character.CharacterHealth.ApplyAffliction(character.AnimController.GetLimb(LimbType.Head), upcastPrefab.Instantiate(0.12))
-            elseif recieved == 'S' then
-                character.CharacterHealth.ApplyAffliction(character.AnimController.GetLimb(LimbType.Head), downcastPrefab.Instantiate(0.12))
-            end
-        elseif recieved == 'CAST' then
-            character.CharacterHealth.ApplyAffliction(character.AnimController.GetLimb(LimbType.Head), manashieldPrefab.Instantiate(3))
-                    
-
-            for key, value in pairs(magicians) do
-                if key == character.Name then
-                    recievedspell = value
-                end
-            end
-
-            print('CAST: ' .. recievedspell)
-
-            magicians[character.Name] = nil
-
-            if recievedspell ~= '' then
-
-                for key, value in pairs(spells) do
-                    if recievedspell == key and character.Info.GetSavedStatValue(StatTypes.None, "spell_" .. value) == 1 then
-                        local neuroplasticity = character.HasTalent('neuroplasticity')
-                        print(value)
-                        local spelltype = recievedspell:sub(1, 1)
-                        if spelltype == 'W' then
-                            if neuroplasticity then
-                                character.Info.SetSkillLevel('magic', tonumber(character.Info.Job.GetSkillLevel('magic')) + 0.02, false)
-                            else
-                                character.Info.SetSkillLevel('magic', tonumber(character.Info.Job.GetSkillLevel('magic')) + 0.01, false)
-                            end
-                        elseif spelltype == 'E' then
-                            if neuroplasticity then
-                                character.Info.SetSkillLevel('magic', tonumber(character.Info.Job.GetSkillLevel('magic')) + 0.1, false)
-                            else
-                                character.Info.SetSkillLevel('magic', tonumber(character.Info.Job.GetSkillLevel('magic')) + 0.05, false)
-                            end
-                        elseif spelltype == 'S' then
-                            if neuroplasticity then
-                                character.Info.SetSkillLevel('magic', tonumber(character.Info.Job.GetSkillLevel('magic')) + 0.2, false)
-                            else
-                                character.Info.SetSkillLevel('magic', tonumber(character.Info.Job.GetSkillLevel('magic')) + 0.1, false)
-                            end
-                        elseif spelltype == 'N' then
-                            if neuroplasticity then
-                                character.Info.SetSkillLevel('magic', tonumber(character.Info.Job.GetSkillLevel('magic')) + 0.5, false)
-                            else
-                                character.Info.SetSkillLevel('magic', tonumber(character.Info.Job.GetSkillLevel('magic')) + 0.25, false)
-                            end
-                        end
-                        successfulcast = true
+                    if successfulcast == false then
                         local castinghand = character.Inventory.GetItemInLimbSlot(InvSlotType.RightHand)
                         Entity.Spawner.AddEntityToRemoveQueue(castinghand)
                         castinghand.Remove()
-                        character.CharacterHealth.ApplyAffliction(character.AnimController.GetLimb(LimbType.Head), spellcastingPrefab.Instantiate(3))
-                        if value == 'Ignis' then
-                            Entity.Spawner.AddItemToSpawnQueue(ignisPrefab, character.Inventory, nil, nil, function(item)
-
-                            end)
-                        elseif value == 'Sagitta' then
-                            Entity.Spawner.AddItemToSpawnQueue(sagittaPrefab, character.Inventory, nil, nil, function(item)
-                                Entity.Spawner.AddItemToSpawnQueue(sagittaspearPrefab, item.OwnInventory, nil, nil, function(item2)
-
-                                end)
-                                Entity.Spawner.AddItemToSpawnQueue(sagittaspearPrefab, item.OwnInventory, nil, nil, function(item2)
-
-                                end)
-                                Entity.Spawner.AddItemToSpawnQueue(sagittaspearPrefab, item.OwnInventory, nil, nil, function(item2)
-
-                                end)
-                            end)
-                        elseif value == 'Trickstus' then
-                            Entity.Spawner.AddItemToSpawnQueue(trickstusPrefab, character.Inventory, nil, nil, function(item)
-
-                            end)
-                        elseif value == 'Restituo' then
-                            Entity.Spawner.AddItemToSpawnQueue(restituoPrefab, character.Inventory, nil, nil, function(item)
-
-                            end)
-                        elseif value == 'Telorum' then
-                            Entity.Spawner.AddItemToSpawnQueue(telorumPrefab, character.Inventory, nil, nil, function(item)
-
-                            end)
-                        elseif value == 'Eurus' then
-                            Entity.Spawner.AddItemToSpawnQueue(eurusPrefab, character.Inventory, nil, nil, function(item)
-
-                            end)
-                        elseif value == 'Augere' then
-                            Entity.Spawner.AddItemToSpawnQueue(augerePrefab, character.Inventory, nil, nil, function(item)
-
-                            end)
-                        elseif value == 'Clavis' then
-                            Entity.Spawner.AddItemToSpawnQueue(clavisPrefab, character.Inventory, nil, nil, function(item)
-
-                            end)
-                        elseif value == 'Flammula' then
-                            Entity.Spawner.AddItemToSpawnQueue(flammulaPrefab, character.Inventory, nil, nil, function(item)
-
-                            end)
-                        elseif value == 'Penicillus' then
-                            Entity.Spawner.AddItemToSpawnQueue(penicillusPrefab, character.Inventory, nil, nil, function(item)
-
-                            end)
-                        elseif value == 'Percutiens' then
-                            Entity.Spawner.AddItemToSpawnQueue(percutiensPrefab, character.Inventory, nil, nil, function(item)
-
-                            end)
-                        elseif value == 'Snarvindur' then
-                            Entity.Spawner.AddItemToSpawnQueue(snarvindurPrefab, character.Inventory, nil, nil, function(item)
-
-                            end)
-                        elseif value == 'Cruciatus' then
-                            Entity.Spawner.AddItemToSpawnQueue(cruciatusPrefab, character.Inventory, nil, nil, function(item)
-
-                            end)
-                        elseif value == 'Obcillo' then
-                            Entity.Spawner.AddItemToSpawnQueue(obcilloPrefab, character.Inventory, nil, nil, function(item)
-
-                            end)
-                        elseif value == 'Divello' then
-                            Entity.Spawner.AddItemToSpawnQueue(divelloPrefab, character.Inventory, nil, nil, function(item)
-                                Entity.Spawner.AddItemToSpawnQueue(divelloslashPrefab, item.OwnInventory, nil, nil, function(item2)
-
-                                end)
-                            end)
-                        elseif value == 'Nocere' then
-                            Entity.Spawner.AddItemToSpawnQueue(nocerePrefab, character.Inventory, nil, nil, function(item)
-
-                            end)
-                        elseif value == 'Observe' then
-                            Entity.Spawner.AddItemToSpawnQueue(observePrefab, character.Inventory, nil, nil, function(item)
-
-                            end)
-                        elseif value == 'Hystericus' then
-                            Entity.Spawner.AddItemToSpawnQueue(hystericusPrefab, character.Inventory, nil, nil, function(item)
-
-                            end)
-                        elseif value == 'Simulacrum' then
-                            Entity.Spawner.AddItemToSpawnQueue(simulacrumPrefab, character.Inventory, nil, nil, function(item)
-
-                            end)
-                        elseif value == 'Dominus' then
-                            Entity.Spawner.AddItemToSpawnQueue(dominusPrefab, character.Inventory, nil, nil, function(item)
-
-                            end)
-                        elseif value == 'Armis' then
-                            Entity.Spawner.AddItemToSpawnQueue(armisPrefab, character.Inventory, nil, nil, function(item)
-                                Entity.Spawner.AddItemToSpawnQueue(armisballPrefab, item.OwnInventory, nil, nil, function(item2)
-
-                                end)
-                            end)
-                        elseif value == 'Manus Dei' then
-                            Entity.Spawner.AddItemToSpawnQueue(manusdeiPrefab, character.Inventory, nil, nil, function(item)
-                                Entity.Spawner.AddItemToSpawnQueue(manusdeifireballPrefab, item.OwnInventory, nil, nil, function(item2)
-
-                                end)
-                            end)
-                        elseif value == 'Velo' then
-                            Entity.Spawner.AddItemToSpawnQueue(veloPrefab, character.Inventory, nil, nil, function(item)
-
-                            end)
-                        elseif value == 'Sanguine Restituo' then
-                            Entity.Spawner.AddItemToSpawnQueue(sanguinerestituoPrefab, character.Inventory, nil, nil, function(item)
-
-                            end)
-                        elseif value == 'Exemplum' then
-                            Entity.Spawner.AddItemToSpawnQueue(exemplumPrefab, character.Inventory, nil, nil, function(item)
-
-                            end)
-                        elseif value == 'Trabem Mortis' then
-                            Entity.Spawner.AddItemToSpawnQueue(trabemmortisPrefab, character.Inventory, nil, nil, function(item)
-
-                            end)
-                        elseif value == 'Nuclei Ruina' then
-                            Entity.Spawner.AddItemToSpawnQueue(nucleiruinaPrefab, character.Inventory, nil, nil, function(item)
-                                Entity.Spawner.AddItemToSpawnQueue(nucleusPrefab, item.OwnInventory, nil, nil, function(item2)
-
-                                end)
-                            end)
-                        elseif value == 'Memento' then
-                            local masterofthecraft = character.HasTalent("illusionist_masterofthecraft")
-                            if masterofthecraft then
-                                Entity.Spawner.AddItemToSpawnQueue(mementoenhancedPrefab, character.Inventory, nil, nil, function(item)
-                                    local retrieved = {}
-                                    local savevaluelist = ''
-                                    local savesteamid = ''
-                                    local retreivedmemories = ''
-
-                                    for key, value in pairs(memories) do
-                                        if key == character.Name then
-                                            retreivedmemories = value
-                                        end
-                                    end
-
-                                    local f = assert(io.open('C:\\Program Files (x86)\\Steam\\steamapps\\common\\Barotrauma\\LocalMods\\BlackMagic\\MEMENTO.txt', "rb"))
-                                    local content = f:read("*all")
-                                    f:close()
-
-                                    for line in string.gmatch(content, "[^\r\n]+") do
-                                        for steamid in string.gmatch(line, "[^:]+") do
-                                            if steamid == tostring(Util.FindClientCharacter(character).SteamID) then
-                                                savesteamid = tostring(steamid)
-                                                for values in string.gmatch(line, "[^:]+") do
-                                                    if values ~= tostring(Util.FindClientCharacter(character).SteamID) then
-                                                        savevaluelist = tostring(values)
-                                                        for identifiers in string.gmatch(values, "([^,]+)") do
-                                                            table.insert(retrieved, identifiers)
-                                                        end
-                                                    end
-                                                end
-                                            end
-                                        end
-                                    end
-
-                                    local finalstring = savesteamid .. ':' .. savevaluelist .. '\n'
-
-                                    local findandreplacestring = string.gsub(content, finalstring, "")
-
-                                    File.Write('C:\\Program Files (x86)\\Steam\\steamapps\\common\\Barotrauma\\LocalMods\\BlackMagic\\MEMENTO.txt', findandreplacestring)
-
-                                    for index, value in ipairs(retrieved) do
-                                        Entity.Spawner.AddItemToSpawnQueue(ItemPrefab.GetItemPrefab(value), item.OwnInventory, nil, nil, function(item2)
-
-                                        end)
-                                    end
-                                end)
-                            else
-                                Entity.Spawner.AddItemToSpawnQueue(mementoPrefab, character.Inventory, nil, nil, function(item)
-                                    local retrieved = {}
-                                    local savevaluelist = ''
-                                    local savesteamid = ''
-                                    local retreivedmemories = ''
-
-                                    for key, value in pairs(memories) do
-                                        if key == character.Name then
-                                            retreivedmemories = value
-                                        end
-                                    end
-
-                                    local f = assert(io.open('C:\\Program Files (x86)\\Steam\\steamapps\\common\\Barotrauma\\LocalMods\\BlackMagic\\MEMENTO.txt', "rb"))
-                                    local content = f:read("*all")
-                                    f:close()
-
-                                    for line in string.gmatch(content, "[^\r\n]+") do
-                                        for steamid in string.gmatch(line, "[^:]+") do
-                                            if steamid == tostring(Util.FindClientCharacter(character).SteamID) then
-                                                savesteamid = tostring(steamid)
-                                                for values in string.gmatch(line, "[^:]+") do
-                                                    if values ~= tostring(Util.FindClientCharacter(character).SteamID) then
-                                                        savevaluelist = tostring(values)
-                                                        for identifiers in string.gmatch(values, "([^,]+)") do
-                                                            table.insert(retrieved, identifiers)
-                                                        end
-                                                    end
-                                                end
-                                            end
-                                        end
-                                    end
-
-                                    local finalstring = savesteamid .. ':' .. savevaluelist .. '\n'
-
-                                    local findandreplacestring = string.gsub(content, finalstring, "")
-
-                                    File.Write('C:\\Program Files (x86)\\Steam\\steamapps\\common\\Barotrauma\\LocalMods\\BlackMagic\\MEMENTO.txt', findandreplacestring)
-
-                                    for index, value in ipairs(retrieved) do
-                                        Entity.Spawner.AddItemToSpawnQueue(ItemPrefab.GetItemPrefab(value), item.OwnInventory, nil, nil, function(item2)
-
-                                        end)
-                                    end
-                                end)
+                        local lawbreaker = character.HasTalent('lawbreaker')
+                        local safe = false
+                        if lawbreaker then
+                            local randomnumber = math.random(1, 10)
+                            if randomnumber == 1 then
+                                safe = true
                             end
                         end
-                    end
-                end
-                if successfulcast == false then
-                    local castinghand = character.Inventory.GetItemInLimbSlot(InvSlotType.RightHand)
-                    Entity.Spawner.AddEntityToRemoveQueue(castinghand)
-                    castinghand.Remove()
-                    local lawbreaker = character.HasTalent('lawbreaker')
-                    local safe = false
-                    if lawbreaker then
-                        local randomnumber = math.random(1, 10)
-                        if randomnumber == 1 then
+
+                        if character.CharacterHealth.GetAfflictionStrength('slow', 'philostonestat', true) > 0 then
                             safe = true
                         end
-                    end
 
-                    if character.CharacterHealth.GetAfflictionStrength('slow', 'philostonestat', true) > 0 then
-                        safe = true
-                    end
+                        local spelltype = recievedspell:sub(1, 1)
 
-                    local spelltype = recievedspell:sub(1, 1)
+                        if spelltype == 'E' and safe == false then
 
-                    if spelltype == 'E' and safe == false then
+                            local randomnumber = math.random(1, 6)
 
-                        local randomnumber = math.random(1, 6)
+                            backfire = basicspell_backfires[randomnumber]
+                            
+                            Entity.Spawner.AddItemToSpawnQueue(ItemPrefab.GetItemPrefab(tostring(backfire)), character.Inventory, nil, nil, function(item)
 
-                        backfire = basicspell_backfires[randomnumber]
-                        print(backfire)
+                            end)
                         
-                        Entity.Spawner.AddItemToSpawnQueue(ItemPrefab.GetItemPrefab(tostring(backfire)), character.Inventory, nil, nil, function(item)
+                        elseif spelltype == 'N' and safe == false then
+                            local randomnumber = math.random(1, 2)
 
-                        end)
-                    
-                    elseif spelltype == 'N' and safe == false then
-                        local randomnumber = math.random(1, 2)
+                            backfire = godspell_backfires[randomnumber]
 
-                        backfire = godspell_backfires[randomnumber]
-                        print(backfire)
+                            Entity.Spawner.AddItemToSpawnQueue(ItemPrefab.GetItemPrefab(tostring(backfire)), character.Inventory, nil, nil, function(item)
 
-                        Entity.Spawner.AddItemToSpawnQueue(ItemPrefab.GetItemPrefab(tostring(backfire)), character.Inventory, nil, nil, function(item)
+                            end)
+                        else 
+                            Entity.Spawner.AddItemToSpawnQueue(startPrefab, character.Inventory, nil, nil, function(item)
 
-                        end)
-                    else 
-                        Entity.Spawner.AddItemToSpawnQueue(startPrefab, character.Inventory, nil, nil, function(item)
-
-                        end)
+                            end)
+                        end
                     end
+                    successfulcast = false
+                    recievedspell = ''
+                else 
+                    stoptempodecay[character.Name] = false
                 end
-                successfulcast = false
-                recievedspell = ''
-            else 
+            elseif recieved == 'COOLDOWN' then
+                character.CharacterHealth.ApplyAffliction(character.AnimController.GetLimb(LimbType.Head), spellcastingPrefab.Instantiate(5))
+                character.CharacterHealth.ApplyAffliction(character.AnimController.GetLimb(LimbType.Head), manashieldPrefab.Instantiate(3))
+                Entity.Spawner.AddItemToSpawnQueue(startPrefab, character.Inventory, nil, nil, function(item)
+
+                end)
                 stoptempodecay[character.Name] = false
+            elseif recieved == 'EQUIP' then
+                character.CharacterHealth.ApplyAffliction(character.AnimController.GetLimb(LimbType.Head), spellcastingPrefab.Instantiate(5))
+                character.CharacterHealth.ApplyAffliction(character.AnimController.GetLimb(LimbType.Head), manashieldPrefab.Instantiate(3))
+                Entity.Spawner.AddItemToSpawnQueue(startPrefab, character.Inventory, nil, nil, function(item)
+
+                end)
+            elseif recieved == 'UNEQUIP' then
+                character.CharacterHealth.ApplyAffliction(character.AnimController.GetLimb(LimbType.Head), spellcastingPrefab.Instantiate(5))
+                character.CharacterHealth.ApplyAffliction(character.AnimController.GetLimb(LimbType.Head), manashieldPrefab.Instantiate(3))
+                local castinghand = character.Inventory.GetItemInLimbSlot(InvSlotType.RightHand)
+                Entity.Spawner.AddEntityToRemoveQueue(castinghand)
+                castinghand.Remove()
+                stoptempodecay[character.Name] = false
+            elseif recieved == 'SHIELD_ON' then
+                character.CharacterHealth.ApplyAffliction(character.AnimController.GetLimb(LimbType.Head), manashieldPrefab.Instantiate(1))
+            elseif recieved == 'SHIELD_OFF' then
+                character.CharacterHealth.ApplyAffliction(character.AnimController.GetLimb(LimbType.Head), manashieldPrefab.Instantiate(3))
+            elseif recieved == 'INITIAL' then
+                stoptempodecay[character.Name] = true
             end
-        elseif recieved == 'COOLDOWN' then
-            character.CharacterHealth.ApplyAffliction(character.AnimController.GetLimb(LimbType.Head), spellcastingPrefab.Instantiate(5))
-            character.CharacterHealth.ApplyAffliction(character.AnimController.GetLimb(LimbType.Head), manashieldPrefab.Instantiate(3))
-            Entity.Spawner.AddItemToSpawnQueue(startPrefab, character.Inventory, nil, nil, function(item)
-
-            end)
-            stoptempodecay[character.Name] = false
-        elseif recieved == 'EQUIP' then
-            character.CharacterHealth.ApplyAffliction(character.AnimController.GetLimb(LimbType.Head), spellcastingPrefab.Instantiate(5))
-            character.CharacterHealth.ApplyAffliction(character.AnimController.GetLimb(LimbType.Head), manashieldPrefab.Instantiate(3))
-            Entity.Spawner.AddItemToSpawnQueue(startPrefab, character.Inventory, nil, nil, function(item)
-
-            end)
-        elseif recieved == 'UNEQUIP' then
-            character.CharacterHealth.ApplyAffliction(character.AnimController.GetLimb(LimbType.Head), spellcastingPrefab.Instantiate(5))
-            character.CharacterHealth.ApplyAffliction(character.AnimController.GetLimb(LimbType.Head), manashieldPrefab.Instantiate(3))
-            local castinghand = character.Inventory.GetItemInLimbSlot(InvSlotType.RightHand)
-            Entity.Spawner.AddEntityToRemoveQueue(castinghand)
-            castinghand.Remove()
-            stoptempodecay[character.Name] = false
-        elseif recieved == 'SHIELD_ON' then
-            character.CharacterHealth.ApplyAffliction(character.AnimController.GetLimb(LimbType.Head), manashieldPrefab.Instantiate(1))
-        elseif recieved == 'SHIELD_OFF' then
-            character.CharacterHealth.ApplyAffliction(character.AnimController.GetLimb(LimbType.Head), manashieldPrefab.Instantiate(3))
-        elseif recieved == 'INITIAL' then
-            stoptempodecay[character.Name] = true
         end
     end)
 
@@ -2839,15 +2824,12 @@ if SERVER then
         for _, characters in pairs(Character.CharacterList) do
             if characters.HasTalent('amon_jovianbloodline') then
                 if characters.Info.GetSavedStatValue(StatTypes.None, "jovianbloodline_sacrifices") <= 0 and characters.CharacterHealth.GetAfflictionStrength('slow', 'amon_enragedmodeaffliction', true) == 0 then
-                    characters.Info.ChangeSavedStatValue(StatTypes.None, 11, "jovianbloodline_sacrifices", true, 11, true)
-                    print('given')
+                    characters.Info.ChangeSavedStatValue(StatTypes.None, 11, "jovianbloodline_sacrifices", true, 1, true)
                 elseif characters.Info.GetSavedStatValue(StatTypes.None, "jovianbloodline_sacrifices") > 1 and characters.CharacterHealth.GetAfflictionStrength('slow', 'amon_enragedmodeaffliction', true) > 0 then
                     characters.Info.ChangeSavedStatValue(StatTypes.None, -0.1, "jovianbloodline_sacrifices", false)
-                    print(characters.Info.GetSavedStatValue(StatTypes.None, "jovianbloodline_sacrifices"))
                 elseif characters.Info.GetSavedStatValue(StatTypes.None, "jovianbloodline_sacrifices") <= 1 and characters.CharacterHealth.GetAfflictionStrength('slow', 'amon_enragedmodeaffliction', true) > 0 then
                     characters.CharacterHealth.ApplyAffliction(characters.AnimController.GetLimb(LimbType.Torso), enragedPrefab.Instantiate(3))
-                    characters.Info.ChangeSavedStatValue(StatTypes.None, 11, "jovianbloodline_sacrifices", true, 11, true)
-                    print('removed')
+                    characters.Info.ChangeSavedStatValue(StatTypes.None, 11, "jovianbloodline_sacrifices", true, 1, true)
                 end
             end
         end
@@ -2879,10 +2861,8 @@ if SERVER then
             if characters.IsHumanoid == true then
                 if characters.Inventory.FindItemByIdentifier("philostone", false) ~= nil and characters.CharacterHealth.GetAfflictionStrength('slow', 'philostonestat', true) == 0 then
                     characters.CharacterHealth.ApplyAffliction(characters.AnimController.GetLimb(LimbType.Torso), philostonestatPrefab.Instantiate(1))
-                    print('given')
                 elseif characters.Inventory.FindItemByIdentifier("philostone", false) == nil and characters.CharacterHealth.GetAfflictionStrength('slow', 'philostonestat', true) > 0 then
                     characters.CharacterHealth.ApplyAffliction(characters.AnimController.GetLimb(LimbType.Torso), philostonestatPrefab.Instantiate(3))
-                    print('taken')
                 end
             end
         end
@@ -2937,8 +2917,6 @@ if SERVER then
         end
 
         if target == nil then return end
-
-        print(tostring(spell) .. "," .. tostring(target.Name) .. "," .. tostring(optional_cmd))
 
         if spell == 'Trickstus' then
             local masterofthecraft = client.Character.HasTalent("illusionist_masterofthecraft")
@@ -3033,7 +3011,6 @@ if SERVER then
                 cruciatus_victims[client.Character.Name] = target.Name
                 target.CharacterHealth.ApplyAffliction(target.AnimController.GetLimb(LimbType.Head), cruciatuskeepalivePrefab.Instantiate(1))
                 client.Character.CharacterHealth.ApplyAffliction(client.Character.AnimController.GetLimb(LimbType.Torso), siphonPrefab.Instantiate(1))
-                print('torturable')
             end
         elseif spell == 'Cruciatus' and target == "STOP" then
             for key, value in pairs(cruciatus_victims) do
@@ -3050,8 +3027,7 @@ if SERVER then
             cruciatus_victims[client.Character.Name] = nil
             client.Character.CharacterHealth.ApplyAffliction(client.Character.AnimController.GetLimb(LimbType.Torso), siphonfinisherPrefab.Instantiate(5))
             client.Character.CharacterHealth.ApplyAffliction(client.Character.AnimController.GetLimb(LimbType.Torso), siphonPrefab.Instantiate(5))
-            print('ended the pain')
-            if client.Character.Info.GetSavedStatValue(StatTypes.None, "jovianbloodline_sacrifices") ~= 0 then
+            if client.Character.Info.GetSavedStatValue(StatTypes.None, "jovianbloodline_sacrifices") ~= 0 and client.Character.Info.GetSavedStatValue(StatTypes.None, "jovianbloodline_sacrifices") < 11 then
                 client.Character.Info.ChangeSavedStatValue(StatTypes.None, 1, "jovianbloodline_sacrifices", false)
             end
 
@@ -3088,12 +3064,10 @@ if SERVER then
             nocere_victims[client.Character.Name] = nil
         
         elseif spell == 'Observe' and optional_cmd == "START" then
-            print('observe start')
             client.SetClientCharacter(nil)
             observer[client.SteamID] = target.Name
 
         elseif spell == 'Observe' and optional_cmd == "STOP" then
-            print('observe stop')
             client.SetClientCharacter(target)
             observer[client.SteamID] = nil
 
@@ -3273,12 +3247,10 @@ if SERVER then
 
         elseif spell == 'Sanguine' and target == 'START' then
             table.insert(sanguinecasters, client.Character.Name) 
-            print('inserted into table')
         elseif spell == 'Sanguine' and target == 'STOP' then
             for index, caster in ipairs(sanguinecasters) do
                 if caster == client.Character.Name then
                     table.remove(sanguinecasters, index) 
-                    print('removed from table')
                     client.Character.CharacterHealth.ApplyAffliction(client.Character.AnimController.GetLimb(LimbType.Head), sanguineafflictionPrefab.Instantiate(3))
                 end
             end
@@ -3298,8 +3270,6 @@ if SERVER then
         elseif spell == 'Rift' then
             -- Gemma Fissurae, per te cursum dirigo et iter suscipere cupio ad
             client.Character.CharacterHealth.ApplyAffliction(client.Character.AnimController.GetLimb(LimbType.Head), riftgemresponsePrefab.Instantiate(1))
-            print('recieved rift')
-            print(optional_cmd)
             local wreck = false
             local beacon = false
             local enemy = false
@@ -3316,27 +3286,23 @@ if SERVER then
                 if wreck == false and beacon == false and enemy == false then
                     if string.find(string.lower(room.RoomName), optional_cmd, 1, true) then
                         if room.Submarine == Submarine.MainSub then
-                            print(room.WorldPosition)
                             targetroom = room
                             break
                         end
                     end
                 elseif wreck == true then
                     if room.Submarine.Info.IsWreck == true then
-                        print(room.WorldPosition)
                         targetroom = room
                         break
                     end
                 elseif beacon == true then
                     if room.Submarine.Info.IsBeacon == true then
-                        print(room.WorldPosition)
                         targetroom = room
                         break
                     end
                 elseif enemy == true then
                     if string.find(string.lower(room.RoomName), string.sub(optional_cmd, 6), 1, true) then
                         if room.Submarine.Info.IsEnemySubmarine == true then
-                            print(room.WorldPosition)
                             targetroom = room
                             break
                         end
@@ -3357,12 +3323,6 @@ if SERVER then
                     activegate[item] = targetroom
                 end)
             end
-        end
-
-        function delayedHystericus()
-            local dx = v1.x - v2.x
-            local dy = v1.y - v2.y
-            return math.sqrt(dx * dx + dy * dy)
         end
 
     end)
@@ -3637,7 +3597,6 @@ if SERVER then
                 spiderrun = value
             end
         end
-        print(spiderrun)
 
         if spiderrun == 'true' then
             --client.SetClientCharacter(nil)
@@ -3654,15 +3613,12 @@ if SERVER then
                     Networking.Send(message, client.Connection)
                 end, 100)
 
-                print('test')
             end)
-            print("coord spawned")
         elseif spiderrun == 'false' then
             for _, item in pairs(Item.ItemList) do
                 if item.HasTag(tostring(client.Character.ID)) then
                     Entity.Spawner.AddEntityToRemoveQueue(item)
                     item.Remove()
-                    print("coord removed")
                 end
             end
         end
@@ -3962,7 +3918,6 @@ if SERVER then
 
                         Networking.Send(message, client.Connection)
                     end, 100)
-                    print('test')
                 end)
                 break
             end
@@ -4003,7 +3958,6 @@ if SERVER then
 
         for item in item.OwnInventory.GetAllItems(false) do
             local stored = item.Prefab.Identifier
-            print(stored)
 
             finalstring = finalstring .. tostring(stored) .. ","
         end

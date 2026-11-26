@@ -30,7 +30,7 @@
     </AbilityGroupInterval>
   </Talent>
   <Talent identifier="neuroplasticity">
-    <Icon texture="Content/UI/TalentsIcons2.png" sheetindex="1,1" sheetelementsize="128,128"/>
+    <Icon texture="%ModDir%/sprites/TalentIcons.png" sheetindex="3,1" sheetelementsize="128,128"/>
     <Description tag="talentdescription.neuroplasticity" >
       <Replace tag="[amount]" value="100" color="gui.green" />
       <Replace tag="[stattype]" value="Magic Skill" color="gui.orange"/>
@@ -116,7 +116,7 @@
         <CharacterAbilityApplyStatusEffects>
           <StatusEffects>
             <StatusEffect type="OnAbility" target="UseTarget" spawnitemrandomly="true" >
-              <SpawnItem identifiers="revolver" spawnposition="ThisInventory" />
+              <SpawnItem identifiers="scroll_ignis;scroll_sagitta;scroll_trickstus;scroll_armis;scroll_telorum;scroll_velo;scroll_restituo;scroll_snarvindur;scroll_memento;scroll_eurus;scroll_augere;scroll_cantrips1" spawnposition="ThisInventory" />
             </StatusEffect>
           </StatusEffects>
         </CharacterAbilityApplyStatusEffects>

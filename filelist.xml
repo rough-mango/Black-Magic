@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
-<contentpackage name="Black Magic" modversion="0.0101010101010101001011" corepackage="False" steamworkshopid="3799533227" gameversion="1.13.5.0">
+<contentpackage name="Black Magic" modversion="0.0101010101010101001012" corepackage="False" steamworkshopid="3799533227" gameversion="1.13.5.0">
   <Afflictions file="%ModDir%/xml/afflictions.xml" />
   <Item file="%ModDir%/xml/spells.xml" />
   <Item file="%ModDir%/xml/items.xml" />
@@ -11,7 +11,7 @@
   <Character file="%ModDir%/xml/illusion_chimera/illusion_chimera.xml" />
   <Character file="%ModDir%/xml/flightorb/flightorb.xml" />
   <Particles file="%ModDir%/xml/particleprefab.xml" />
-  <UIStyle file="%ModDir%/style.xml" />
+  <UIStyle file="%ModDir%/xml/style.xml" />
   <Item file="%ModDir%/xml/genetics.xml" />
   <Item file="%ModDir%/xml/clothing.xml" />
 </contentpackage>
