@@ -461,9 +461,9 @@
   </Item>
 
 <Item name="Telorum" identifier="telorum" category="Weapon" Tags="mediumitem,weapon,gunsmith,mountableweapon" scale="0.5" allowasextracargo="true" requireaimtouse="true" impactsoundtag="impact_metal_light">
-    <InventoryIcon texture="Content/Items/JobGear/TalentGear.png" sourcerect="165,366,64,64" origin="0.5,0.5" />
-    <Sprite texture="Content/Items/JobGear/TalentGear.png" sourcerect="1,425,164,53" depth="0.55" origin="0.5,0.2" />
-    <Body width="161" height="20" density="25" />
+    <InventoryIcon texture="%ModDir%/sprites/TalentGear.png" sourcerect="165,366,64,64" origin="0.5,0.5" />
+    <Sprite texture="%ModDir%/sprites/TalentGear.png" sourcerect="0,484,153,18" depth="0.55" origin="0.5,0.5" />
+    <Body width="153" height="14" density="30" />
     <MeleeWeapon slots="RightHand" aimpos="50,0" handle1="-22,2" handle2="-32,5" holdangle="30" aimangle="10" reload="1.2" range="155" combatPriority="40" msg="ItemMsgPickUpSelect">
       <Attack targetimpulse="5" severlimbsprobability="1.5" itemdamage="5" structuredamage="12">
         <Affliction identifier="lacerations" strength="21" />

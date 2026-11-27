@@ -2632,7 +2632,11 @@ if SERVER then
                         if characters.CharacterHealth.GetAfflictionStrength('slow', 'manashield', true) > 0 then
                             local falliontraining = characters.HasTalent('falliontraining') 
                             if falliontraining then
-                                tempo[characters.Name] = tempo[characters.Name] + 2
+                                if tempo[characters.Name] ~= nil then
+                                    tempo[characters.Name] = tempo[characters.Name] + 2
+                                else
+                                    tempo[characters.Name] = 2
+                                end
                             else
                                 if tempo[characters.Name] ~= nil then
                                     tempo[characters.Name] = tempo[characters.Name] + 4

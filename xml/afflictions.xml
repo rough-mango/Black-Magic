@@ -1109,13 +1109,14 @@
       treatmentthreshold="1000"
       iconcolors="33,75,78;126,211,224;126,211,224;227,247,249">
       <Effect minstrength="0" maxstrength="1">
-        <!-- 25% XP boost -->
         <StatValue stattype="SkillGainSpeed" value="0.50"/>
       </Effect>
       <Icon texture="Content/UI/TalentsIcons2.png" sheetindex="7,7" sheetelementsize="128,128" color="10,193,114,255" origin="0,0"/>
     </Affliction>
 
     <Affliction
+      name="Fallion's Training"
+      description="Maybe one day we will discover all the secrets of this world."
       identifier="trainedshield"
       type="talentbuff"
       isbuff="true"
