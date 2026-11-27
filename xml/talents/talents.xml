@@ -116,7 +116,18 @@
         <CharacterAbilityApplyStatusEffects>
           <StatusEffects>
             <StatusEffect type="OnAbility" target="UseTarget" spawnitemrandomly="true" >
-              <SpawnItem identifiers="scroll_ignis;scroll_sagitta;scroll_trickstus;scroll_armis;scroll_telorum;scroll_velo;scroll_restituo;scroll_snarvindur;scroll_memento;scroll_eurus;scroll_augere;scroll_cantrips1" spawnposition="ThisInventory" />
+              <SpawnItem identifier="scroll_ignis" spawnposition="ThisInventory"/>
+              <SpawnItem identifier="scroll_sagitta" spawnposition="ThisInventory"/>
+              <SpawnItem identifier="scroll_trickstus" spawnposition="ThisInventory"/>
+              <SpawnItem identifier="scroll_armis" spawnposition="ThisInventory"/>
+              <SpawnItem identifier="scroll_telorum" spawnposition="ThisInventory"/>
+              <SpawnItem identifier="scroll_velo" spawnposition="ThisInventory"/>
+              <SpawnItem identifier="scroll_restituo" spawnposition="ThisInventory"/>
+              <SpawnItem identifier="scroll_snarvindur" spawnposition="ThisInventory"/>
+              <SpawnItem identifier="scroll_memento" spawnposition="ThisInventory"/>
+              <SpawnItem identifier="scroll_eurus" spawnposition="ThisInventory"/>
+              <SpawnItem identifier="scroll_augere" spawnposition="ThisInventory"/>
+              <SpawnItem identifier="scroll_cantrips1" spawnposition="ThisInventory"/>
             </StatusEffect>
           </StatusEffects>
         </CharacterAbilityApplyStatusEffects>
@@ -238,7 +249,7 @@
       </Abilities>
     </AbilityGroupInterval>
   </Talent>
-  <Talent identifier="illusionist_forgettable">
+  <Talent identifier="illusionist_forgettable"> <!-- TODO: change this so its not a clone of the assistant talent -->
     <Icon texture="%ModDir%/sprites/TalentIcons.png" sheetindex="0,1" sheetelementsize="128,128"/>
     <Description tag="talentdescription.illusionist_forgettable" >
       <Replace tag="[spell]" value="Simulacrum" color="gui.textcolorbright" />

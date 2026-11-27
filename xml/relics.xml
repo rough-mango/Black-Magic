@@ -87,6 +87,10 @@
       <StatusEffect type="OnBroken" target="This" >
         <Remove/>
       </StatusEffect>
+      <StatusEffect type="Always" target="This">
+        <Conditional HasTag="despawnnow" />
+        <Remove/>
+      </StatusEffect>
     </Holdable>
   </Item>
 
@@ -124,6 +128,10 @@
     <Sprite texture="Content/Items/Tools/tools.png" sourcerect="227,204,54,18" depth="0.55" origin="999,999" />
     <Body width="1" height="1" density="0" gravityscale="0"/>
     <Holdable slots="Any,RightHand+LeftHand" handle1="-10,-18" handle2="-10,-18" holdangle="0" holdpos="30,-5" aimangle="-5" aimable="false"  msg="ItemMsgPickUpSelect" >
+      <StatusEffect type="Always" target="This">
+        <Conditional HasTag="despawnnow" />
+        <Remove/>
+      </StatusEffect>
     </Holdable>
   </Item>
 </Items>

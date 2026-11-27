@@ -16,6 +16,10 @@
       <VitalityMultiplier type="burn" multiplier="1.0" />
     </Limb>
   </health>
+  <StatusEffect type="Always" target="This">
+    <Conditional HasTag="despawnnow" />
+    <Remove/>
+  </StatusEffect>
   <sound File="Content/Characters/Husk_chimera/HUSKCHIMERA_attack1.ogg" State="Attack" Range="1000" Volume="0" Tags="" />
   <sound File="Content/Characters/Husk_chimera/HUSKCHIMERA_attack2.ogg" State="Attack" Range="1000" Volume="0" Tags="" />
   <sound File="Content/Characters/Husk_chimera/HUSKCHIMERA_attack3.ogg" State="Attack" Range="1000" Volume="0" Tags="" />

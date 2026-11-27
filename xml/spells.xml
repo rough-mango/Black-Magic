@@ -25,6 +25,10 @@
       <StatusEffect type="OnSuccess" targettype="UseTarget" targets="item" Condition="-15.0">
         <Conditional HasTag="neq weldable"/>
       </StatusEffect>
+      <StatusEffect type="Always" target="This">
+        <Conditional HasTag="despawnnow" />
+        <Remove/>
+      </StatusEffect>
       <!-- make the item unusable when there's less than 10% oxygen -->
       <StatusEffect type="OnUse" target="Hull,This" UsableIn="None">
         <Conditional OxygenPercentage="lt 10"/>
@@ -74,6 +78,10 @@
       <StatusEffect type="OnUse" target="This" aimpos="60,0" handle2="0,0" Condition="-400.0"/>
       <StatusEffect type="OnBroken" target="This">
         <Remove />
+      </StatusEffect>
+      <StatusEffect type="Always" target="This">
+        <Conditional HasTag="despawnnow" />
+        <Remove/>
       </StatusEffect>
     </Holdable>
     <RangedWeapon reload="0.1" launchimpulse="100.0" barrelpos="85,14" spread="0" unskilledspread="0" combatPriority="60" drawhudwhenequipped="true" crosshairscale="0.2">
@@ -138,6 +146,10 @@
           <ParticleEmitter particle="weldspark" particleamount="1" anglemin="0" anglemax="360" velocitymin="300" velocitymax="350" scalemin="0.5" scalemax="0.9" drawontop="true" colormultiplier="255,255,255,255" />
           <Remove />
         </StatusEffect>
+        <StatusEffect type="Always" target="This">
+          <Conditional HasTag="despawnnow" />
+          <Remove/>
+        </StatusEffect>
     </Holdable>
     <aitarget sightrange="5000" soundrange="500" fadeouttime="5" />
   </Item>
@@ -148,7 +160,11 @@
     <Body width="150" height="77" density="25" />
     <RangedWeapon reload="1" />
     <Holdable slots="RightHand" controlpose="true" aimpos="40,15" handle2="0,0" msg="ItemMsgPickUpSelect" >
-    <StatusEffect type="OnUse" target="This" aimpos="40,15"/>
+        <StatusEffect type="Always" target="This">
+          <Conditional HasTag="despawnnow" />
+          <Remove/>
+        </StatusEffect>
+        <StatusEffect type="OnUse" target="This" aimpos="40,15"/>
 
         <StatusEffect type="OnUse" target="This" delay="0.3" aimpos="60,30" />
         <StatusEffect type="OnUse" target="This" delay="0.35" aimpos="60,0" />
@@ -175,6 +191,10 @@
     <Holdable slots="RightHand" controlpose="true" aimpos="40,15" handle2="0,0" msg="ItemMsgPickUpSelect" >
       <StatusEffect type="OnUse" target="This" aimpos="60,15" SpeedMultiplier="0" setvalue="true" >
         <ParticleEmitter particle="augeredot1" AngleMax="360" ScaleMultiplier="1,1" ParticlesPerSecond="2" ColorMultiplier="255,255,255,255" />
+      </StatusEffect>
+      <StatusEffect type="Always" target="This">
+        <Conditional HasTag="despawnnow" />
+        <Remove/>
       </StatusEffect>
     </Holdable>
     <aitarget sightrange="5000" soundrange="500" fadeouttime="5" />
@@ -211,6 +231,10 @@
       <StatusEffect type="OnUse" targettype="This" Condition="-15.0" />
       <StatusEffect type="OnBroken" targettype="This" >
         <Remove />
+      </StatusEffect>
+      <StatusEffect type="Always" target="This">
+        <Conditional HasTag="despawnnow" />
+        <Remove/>
       </StatusEffect>
       <Fixable identifier="structure" />
       <NonFixable identifier="thalamus,ice" />
@@ -252,6 +276,10 @@
       <StatusEffect type="Always" target="This" >
         <ParticleEmitter particle="scannerwavefx" particlespersecond="100" scalemin="0.3" scalemax="0.3" copyentityangle="true" />
       </StatusEffect>
+      <StatusEffect type="Always" target="This">
+        <Conditional HasTag="despawnnow" />
+        <Remove/>
+      </StatusEffect>
     </Holdable>
     <ItemContainer capacity="8" maxstacksize="32">
       <Containable items="mediumitem,smallitem,largeitem">
@@ -287,6 +315,10 @@
     <Holdable slots="RightHand" aimpos="40,15" handle2="0,0" holdangle="0" msg="ItemMsgPickUpUse" canbeselected="false" canbepicked="true" pickkey="Use" allowswappingwhenpicked="false" >
       <StatusEffect type="Always" target="This" >
         <ParticleEmitter particle="scannerwavefx" particlespersecond="100" scalemin="0.3" scalemax="0.3" copyentityangle="true" />
+      </StatusEffect>
+      <StatusEffect type="Always" target="This">
+        <Conditional HasTag="despawnnow" />
+        <Remove/>
       </StatusEffect>
     </Holdable>
     <ItemContainer capacity="20" maxstacksize="32">
@@ -324,6 +356,10 @@
       <StatusEffect type="OnBroken" target="This">
         <Remove />
       </StatusEffect>
+      <StatusEffect type="Always" target="This">
+        <Conditional HasTag="despawnnow" />
+        <Remove/>
+      </StatusEffect>
     </Holdable>
     <RangedWeapon reload="0.1" launchimpulse="5.0" barrelpos="85,14" spread="0" unskilledspread="0" combatPriority="60" drawhudwhenequipped="true" crosshairscale="0.2">
       <Crosshair texture="Content/Items/Weapons/Crosshairs.png" sourcerect="0,256,256,256" />
@@ -355,6 +391,11 @@
 
         <StatusEffect type="OnUse" target="This" aimpos="45,15"  delay="0.3" Interval="10">
           <ParticleEmitter particle="scannerdot" scalemultiplier="1,1" anglemax="360" emitinterval="0.01" particleamount="10" particlespersecond="50" colormultiplier="0,50,255,255" />
+        </StatusEffect>
+        
+        <StatusEffect type="Always" target="This">
+          <Conditional HasTag="despawnnow" />
+          <Remove/>
         </StatusEffect>
 
         <StatusEffect type="OnUse" target="Character" delay="0.3" Interval="10">
@@ -439,6 +480,11 @@
       <Sound file="%ModDir%/sounds/telorum_summon.ogg" volume="2" selectionmode="random" range="500" />
     </StatusEffect>
 
+    <StatusEffect type="Always" target="This">
+      <Conditional HasTag="despawnnow" />
+      <Remove/>
+    </StatusEffect>
+
     <StatusEffect type="Always" target="This" Condition="-4" />
     <StatusEffect type="OnBroken" target="This">
       <ParticleEmitter particle="hologramsphere" particlespersecond="100" anglemin="-10" anglemax="10" scalemin="0.1" scalemax="0.25" copyentityangle="true" />
@@ -480,6 +526,10 @@
       <StatusEffect target="This" type="OnUse" delay="0.3">
         <Remove />
       </StatusEffect>
+      <StatusEffect type="Always" target="This">
+        <Conditional HasTag="despawnnow" />
+        <Remove/>
+      </StatusEffect>
     </Holdable>
     <aitarget sightrange="3000" soundrange="5000" fadeouttime="5" />
   </Item>
@@ -515,6 +565,10 @@
       </StatusEffect>
       <StatusEffect type="OnUse" target="This" delay="1" >
         <ParticleEmitter particle="thermalSetFire" scalemultiplier="0.2,0.2" anglemax="360" emitinterval="0.1" particleamount="5" particlespersecond="5" />
+      </StatusEffect>
+      <StatusEffect type="Always" target="This">
+        <Conditional HasTag="despawnnow" />
+        <Remove/>
       </StatusEffect>
     </Holdable>
     <aitarget sightrange="3000" soundrange="5000" fadeouttime="5" />
@@ -600,6 +654,10 @@
       <StatusEffect type="OnUse" target="This" delay="0.2">
         <Remove />
       </StatusEffect>
+      <StatusEffect type="Always" target="This">
+        <Conditional HasTag="despawnnow" />
+        <Remove/>
+      </StatusEffect>
     </RepairTool>
   </Item>
 
@@ -631,6 +689,11 @@
           <Sound file="%ModDir%/sounds/snap.ogg" loop="false" volume="3" dontmuffle="false" />
         </StatusEffect>
 
+        <StatusEffect type="Always" target="This">
+          <Conditional HasTag="despawnnow" />
+          <Remove/>
+        </StatusEffect>
+
     </Holdable>
     <aitarget sightrange="5000" soundrange="500" fadeouttime="5" />
   </Item>
@@ -647,6 +710,10 @@
       <!-- Easier to damage flares when not in water, as they're harder for creatures to hit -->
       <StatusEffect type="OnDamaged" target="This" Condition="-40">
         <Conditional InWater="false"/>
+      </StatusEffect>
+      <StatusEffect type="Always" target="This">
+        <Conditional HasTag="despawnnow" />
+        <Remove/>
       </StatusEffect>
       <StatusEffect type="OnBroken" target="This" >
         <Remove/>
@@ -665,7 +732,7 @@
     <Upgrade gameversion="0.10.0.0" scale="0.5" />
   </Item>
 
-<Item name="Penicillus" identifier="penicillus" category="Equipment" Tags="smallitem,tool,mountableweapon" cargocontaineridentifier="metalcrate" description="" Scale="0.5" impactsoundtag="impact_metal_light">
+<Item name="Penicillus" identifier="penicillus" category="Equipment" Tags="smallitem,tool,mountableweapon" cargocontaineridentifier="metalcrate" description="" Scale="0.5" impactsoundtag="impact_metal_light" nonplayerteaminteractable="True">
     <InventoryIcon texture="Content/Items/InventoryIconAtlas2.png" sourcerect="128,256,64,64" origin="0.5,0.5" />
     <Sprite texture="Content/Items/Tools/tools.png" sourcerect="373,165,124,73" depth="0.55" origin="999,999" />
     <Body width="150" height="60" density="25" />
@@ -677,13 +744,16 @@
       <RequiredItems items="ethanol, paint" type="Contained" msg="ItemMsgPaintOrCleaningAgentRequired" />
       <sound file="Content/Items/Tools/Sprayer.ogg" type="OnUse" range="500.0" loop="true" />
       <PaintColors>
-        <PaintColor paintitem="ethanol" color="200,200,200,0" />
-        <PaintColor paintitem="redpaint" color="128,0,0,180" />
-        <PaintColor paintitem="greenpaint" color="0,128,0,180" />
-        <PaintColor paintitem="bluepaint" color="0,0,128,180" />
-        <PaintColor paintitem="blackpaint" color="0,0,0,180" />
-        <PaintColor paintitem="whitepaint" color="128,128,128,180" />
+        <PaintColor paintitem="penicillus_redpaint" color="128,0,0,180" />
+        <PaintColor paintitem="penicillus_greenpaint" color="0,128,0,180" />
+        <PaintColor paintitem="penicillus_bluepaint" color="0,0,128,180" />
+        <PaintColor paintitem="penicillus_blackpaint" color="0,0,0,180" />
+        <PaintColor paintitem="penicillus_whitepaint" color="128,128,128,180" />
       </PaintColors>
+      <StatusEffect type="Always" target="This">
+        <Conditional HasTag="despawnnow" />
+        <Remove/>
+      </StatusEffect>
     </Sprayer>
     <CustomInterface canbeselected="false" drawhudwhenequipped="true" allowuioverlap="true">
       <GuiFrame relativesize="0.14,0.18" anchor="CenterLeft" pivot="BottomLeft" relativeoffset="0.006,0.19" style="ItemUI" />
@@ -712,11 +782,6 @@
           <Hook name="penicilluspaint" custom="black" />
         </StatusEffect>
       </Button>
-      <Button text="ETHANOL">
-        <StatusEffect target="This" type="OnUse" stackable="true">
-          <Hook name="penicilluspaint" custom="ethanol" />
-        </StatusEffect>
-      </Button>
     </CustomInterface>
     <ItemContainer capacity="1" maxstacksize="1" hideitems="true" itempos="8,-35" containedspritedepth="0.56" containedstateindicatorstyle="tank">
       <Containable items="ethanol, paint" />
@@ -736,6 +801,10 @@
       </StatusEffect>
       <StatusEffect type="OnUse" targettype="Character" delay="1">
         <ParticleEmitter particle="blooddrop" particlespersecond="80" scalemin="0.7" scalemax="0.55" velocitymin="0" velocitymax="40" anglemin="0" anglemax="360" collisionradius="10" usecollision="True" deleteoncollision="False" />
+      </StatusEffect>
+      <StatusEffect type="Always" target="This">
+        <Conditional HasTag="despawnnow" />
+        <Remove/>
       </StatusEffect>
     </Holdable>
   </Item>
@@ -759,11 +828,15 @@
         <StatusEffect type="OnUse" target="This" delay="0.3" >
           <Remove />
         </StatusEffect>
+        <StatusEffect type="Always" target="This">
+          <Conditional HasTag="despawnnow" />
+          <Remove/>
+        </StatusEffect>
     </Holdable>
     <aitarget sightrange="5000" soundrange="500" fadeouttime="5" />
   </Item>
 
-<Item name="Trabem Mortis" identifier="trabemmortis" category="Equipment" Tags="smallitem,cuttingequipment,tool,mountableweapon" cargocontaineridentifier="metalcrate" description="" Scale="0.5" impactsoundtag="impact_metal_light">
+<Item name="Trabem Mortis" identifier="trabemmortis" category="Equipment" Tags="smallitem,cuttingequipment,tool,mountableweapon" cargocontaineridentifier="metalcrate" description="" Scale="0.5" impactsoundtag="impact_metal_light" nonplayerteaminteractable="True">
     <InventoryIcon texture="Content/Items/InventoryIconAtlas.png" sourcerect="704,0,64,64" origin="0.5,0.5" />
     <Sprite texture="Content/Items/Tools/tools.png" sourcerect="0,166,159,87" depth="0.55" origin="999,999" />
     <Body radius="40" width="60" density="25" />
@@ -773,6 +846,10 @@
       </StatusEffect>
       <StatusEffect type="OnUse" target="This" interval="20">
         <sound file="%ModDir%/sounds/trabemfire.ogg" type="OnUse" range="750.0" loop="false" />
+      </StatusEffect>
+      <StatusEffect type="Always" target="This">
+        <Conditional HasTag="despawnnow" />
+        <Remove/>
       </StatusEffect>
     </Holdable>
     <RepairTool firedamage="10.0" structurefixamount="-50" range="9999" barrelpos="0,0" combatpriority="5" repairmultiple="true" repairthroughwalls="true" maxoverlappingwalldist="0.0" repairthroughholes="true" levelwallfixamount="-50.0" targetforce="1000">
@@ -822,6 +899,10 @@
           <Sound file="%ModDir%/sounds/snap.ogg" loop="false" volume="3" dontmuffle="false" />
         </StatusEffect>
         <StatusEffect type="OnUse" target="This" delay="0.3" Interval="10">
+          <Remove/>
+        </StatusEffect>
+        <StatusEffect type="Always" target="This">
+          <Conditional HasTag="despawnnow" />
           <Remove/>
         </StatusEffect>
     </Holdable>
@@ -921,6 +1002,10 @@
         <Conditional siphonfinisher="gt 1" />
         <Remove />
       </StatusEffect>
+      <StatusEffect type="Always" target="This">
+        <Conditional HasTag="despawnnow" />
+        <Remove/>
+      </StatusEffect>
     </Holdable>
   </Item>
 
@@ -932,6 +1017,10 @@
     <Holdable slots="RightHand" controlpose="true" aimpos="60,0" msg="ItemMsgPickUpSelect" >
       <StatusEffect type="OnUse" targettype="This" SpeedMultiplier="0" setvalue="true" >
         <ParticleEmitter particle="gravityshellfx" scalemultiplier="0.03,0.03" anglemax="360" emitinterval="0.1" particleamount="20" particlespersecond="50" colormultiplier="255,0,0,255" />
+      </StatusEffect>
+      <StatusEffect type="Always" target="This">
+        <Conditional HasTag="despawnnow" />
+        <Remove/>
       </StatusEffect>
     </Holdable>
   </Item>
@@ -945,10 +1034,14 @@
       <StatusEffect type="OnUse" targettype="This" SpeedMultiplier="0" setvalue="true" >
         <ParticleEmitter particle="gravityshellfx" scalemultiplier="0.03,0.03" anglemax="360" emitinterval="0.1" particleamount="20" particlespersecond="50" colormultiplier="255,0,0,255" />
       </StatusEffect>
+      <StatusEffect type="Always" target="This">
+        <Conditional HasTag="despawnnow" />
+        <Remove/>
+      </StatusEffect>
     </Holdable>
   </Item>
 
-<Item name="Divello" identifier="divello" category="Equipment" Tags="smallitem,weapon,gun,mountableweapon" cargocontaineridentifier="metalcrate" Scale="0.5" >
+<Item name="Divello" identifier="divello" category="Equipment" Tags="smallitem,weapon,gun,mountableweapon" cargocontaineridentifier="metalcrate" Scale="0.5" nonplayerteaminteractable="True">
     <Upgrade gameversion="0.10.0.0" scale="0.5" />
     <Sprite texture="Content/Items/Tools/tools.png" sourcerect="154,22,158,77" depth="0.55" origin="999,999" />
     <Body width="150" height="77" density="25" />
@@ -961,6 +1054,11 @@
 
         <StatusEffect type="OnUse" target="This" delay="0.5" >
           <Remove />
+        </StatusEffect>
+
+        <StatusEffect type="Always" target="This">
+          <Conditional HasTag="despawnnow" />
+          <Remove/>
         </StatusEffect>
     </Holdable>
     <RangedWeapon reload="0.1" launchimpulse="100.0" barrelpos="85,14" spread="0" unskilledspread="0" combatPriority="60" drawhudwhenequipped="true" crosshairscale="0.2">
@@ -1014,17 +1112,9 @@
     <Holdable canbepicked="true" canBeCombined="false" removeOnCombined="false" slots="RightHand" handle1="-10,10" aimpos="35,23" holdangle="0" holdpos="30,-5" aimable="false" swingwhenaiming="false" swingamount="6,3" swingspeed="0.2" msg="ItemMsgPickUpSelect">
       <StatusEffect type="OnUse" target="This" aimpos="35,10">
       </StatusEffect>
-    </Holdable>
-    <aitarget sightrange="5000" soundrange="500" fadeouttime="5" />
-  </Item>
-
-<Item name="Dominus Observe" identifier="dominus_observe" category="Equipment" Tags="smallitem,weapon,gun,mountableweapon" cargocontaineridentifier="metalcrate" Scale="0.5">
-    <Upgrade gameversion="0.10.0.0" scale="0.5" />
-    <Sprite texture="Content/Items/Tools/tools.png" sourcerect="154,22,158,77" depth="0.55" origin="999,999" />
-    <Body width="150" height="77" density="25" />
-    <RangedWeapon reload="1" />
-    <Holdable canbepicked="true" canBeCombined="false" removeOnCombined="false" slots="Any,RightHand" handle1="-10,10" aimpos="35,23" holdangle="0" holdpos="30,-5" aimable="false" swingwhenaiming="false" swingamount="6,3" swingspeed="0.2" msg="ItemMsgPickUpSelect">
-      <StatusEffect type="OnUse" target="This" aimpos="35,10">
+      <StatusEffect type="Always" target="This">
+        <Conditional HasTag="despawnnow" />
+        <Remove/>
       </StatusEffect>
     </Holdable>
     <aitarget sightrange="5000" soundrange="500" fadeouttime="5" />
@@ -1046,6 +1136,11 @@
         <StatusEffect type="OnUse" target="This" delay="0.4" Interval="10">
           <Remove />
         </StatusEffect>
+
+        <StatusEffect type="Always" target="This">
+          <Conditional HasTag="despawnnow" />
+          <Remove/>
+        </StatusEffect>
     </Holdable>
     <aitarget sightrange="5000" soundrange="500" fadeouttime="5" />
   </Item>
@@ -1065,6 +1160,11 @@
 
         <StatusEffect type="OnUse" target="This" delay="0.4" Interval="10">
           <Remove />
+        </StatusEffect>
+
+        <StatusEffect type="Always" target="This">
+          <Conditional HasTag="despawnnow" />
+          <Remove/>
         </StatusEffect>
     </Holdable>
     <aitarget sightrange="5000" soundrange="500" fadeouttime="5" />
@@ -1086,6 +1186,11 @@
         <StatusEffect type="OnUse" target="This" delay="0.4" Interval="10">
           <Remove />
         </StatusEffect>
+
+        <StatusEffect type="Always" target="This">
+          <Conditional HasTag="despawnnow" />
+          <Remove/>
+        </StatusEffect>
     </Holdable>
     <aitarget sightrange="5000" soundrange="500" fadeouttime="5" />
   </Item>
@@ -1100,6 +1205,10 @@
       <StatusEffect type="Always" target="This" holdpos="28,12" interval="0.3" />
       <StatusEffect type="Always" target="This" holdpos="30,18" interval="0.4" />
       <StatusEffect type="Always" target="This" holdpos="22,10" interval="0.5" />
+      <StatusEffect type="Always" target="This">
+        <Conditional HasTag="despawnnow" />
+        <Remove/>
+      </StatusEffect>
     </Holdable>
     <aitarget sightrange="5000" soundrange="500" fadeouttime="5" />
   </Item>
@@ -1112,6 +1221,10 @@
     <Holdable canbepicked="true" canBeCombined="false" removeOnCombined="false" slots="LeftHand" handle1="-10,10" aimpos="31,10" holdangle="0" holdpos="31,10" aimable="false" swingwhenaiming="false" swingamount="6,3" swingspeed="0.2" msg="ItemMsgPickUpSelect">
       <StatusEffect type="Always" target="This" holdpos="29,12" interval="0.2" />
       <StatusEffect type="Always" target="This" holdpos="33,8" interval="0.3" />
+      <StatusEffect type="Always" target="This">
+        <Conditional HasTag="despawnnow" />
+        <Remove/>
+      </StatusEffect>
     </Holdable>
     <aitarget sightrange="5000" soundrange="500" fadeouttime="5" />
   </Item>
@@ -1345,6 +1458,11 @@
         <StatusEffect type="OnUse" target="This,Character" >
           <Conditional manashield="eq 0" />
           <Sound file="%ModDir%/sounds/shield-close.ogg" loop="true" volume="3" dontmuffle="false" />
+        </StatusEffect>
+
+        <StatusEffect type="Always" target="This">
+          <Conditional HasTag="despawnnow" />
+          <Remove/>
         </StatusEffect>
 
         <StatusEffect type="OnUse" target="This,Character" >

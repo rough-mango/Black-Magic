@@ -202,9 +202,9 @@
           <ReduceAffliction identifier="sanguine" strength="999"/> 
         </StatusEffect >
         </Effect>
-        <Effect minstrength="0" maxstrength="1" >
+        <Effect minstrength="0" maxstrength="1" strengthchange="-1">
         <StatusEffect target="Character" >
-          <Affliction identifier="bloodloss" strength="1.5"/> 
+          <Affliction identifier="bloodloss" strength="2"/> 
         </StatusEffect >
         </Effect>
     </Affliction>
@@ -402,6 +402,23 @@
         <icon texture="%ModDir%/sprites/Afflictions.png" sourcerect="768,0,128,128" origin="0,0"/>
         <Effect minstrength="3" maxstrength="4" strengthchange="-999" />
         <Effect minstrength="0" maxstrength="2"  />
+    </Affliction>
+
+    <Affliction
+        identifier="creaturekilla"
+        type="slow" 
+        limbspecific="false" 
+        indicatorlimb="Torso" 
+        activationthreshold="0" 
+        showiconthreshold="1000" 
+        showinhealthscannerthreshold="1000" 
+        maxstrength="1">
+        <icon texture="%ModDir%/sprites/Afflictions.png" sourcerect="768,0,128,128" origin="0,0"/>
+        <Effect minstrength="0" maxstrength="1" >
+          <StatusEffect type="Always" target="Character" >
+            <RemoveCharacter/>
+          </StatusEffect>
+        </Effect>
     </Affliction>
 
     <Affliction
@@ -614,24 +631,24 @@
         name="DIVELLO"
         identifier="divelloamputationll"
         type="slow" 
-        limbspecific="false" 
+        limbspecific="true" 
         indicatorlimb="Torso" 
         activationthreshold="0" 
         showiconthreshold="1000" 
         showinhealthscannerthreshold="1000" 
         maxstrength="5">
         <Effect minstrength="4" maxstrength="5">
-          <StatusEffect target="Character" setvalue="true" targetlimbs="LeftLeg">
+          <StatusEffect target="Limb" setvalue="true" >
             <Affliction identifier="divelloamputationll" strength="0"/> 
             <Affliction identifier="divello_limbcut" strength="0" />
-            <Affliction identifier="lacerations" strength="200" />
-            <Affliction identifier="internaldamage" strength="40" />
+            <Affliction identifier="bleeding" strength="100" />
+            <Affliction identifier="amputation" strength="100" />
             <Sound file="%ModDir%/sounds/tempobreak.ogg" loop="false" volume="1" dontmuffle="false" />
             <ParticleEmitter particle="bloodsplash" scalemultiplier="1,1" anglemax="360" emitinterval="0.5" particleamount="5" particlespersecond="20"/>
           </StatusEffect >
         </Effect>
         <Effect minstrength="0" maxstrength="3" strengthchange="5">
-          <StatusEffect target="Character" targetlimbs="LeftLeg">
+          <StatusEffect target="Limb">
             <Sound file="%ModDir%/sounds/divello-amputate.ogg" loop="false" volume="1.5" dontmuffle="false" />
             <ParticleEmitter particle="gravityshellfx" scalemultiplier="0.03,0.03" anglemax="360" emitinterval="0.1" particleamount="20" particlespersecond="50" colormultiplier="255,0,0,255" /> 
           </StatusEffect>
@@ -1199,7 +1216,7 @@
     <Affliction
         identifier="divello_limbcut"
         type="slow"
-        limbspecific="false" 
+        limbspecific="true" 
         indicatorlimb="Torso" 
         activationthreshold="0" 
         showiconthreshold="1000" 
@@ -1207,10 +1224,12 @@
         maxstrength="3"
         iconcolors="33,75,78;126,211,224;126,211,224;227,247,249">
         <Icon texture="Content/UI/TalentsIcons3.png" sheetindex="1,0" sheetelementsize="128,128" color="10,193,114,255" origin="0,0"/>
-        <Effect minstrength="2" maxstrength="3" setvalue="true" >
-          <Affliction identifier="divello_limbcut" strength="0" />
+        <Effect minstrength="0" maxstrength="1" >
+          <StatusEffect target="Limb" setvalue="true" >
+            <Affliction identifier="divello_limbcut" strength="0" />
+            <Affliction identifier="divelloamputationll" strength="1"/> 
+          </StatusEffect>
         </Effect>
-        <Effect minstrength="0" maxstrength="1" />
     </Affliction>
 
     <Affliction

@@ -43,7 +43,7 @@
     <talentname.illusionist_strongmind>Illusionist: Strong Mind</talentname.illusionist_strongmind>
     <talentdescription.illusionist_strongmind>Your perception is your reality. Become [stattype] to psychosis and other mind afflictions. Unlocks the spell [spell].</talentdescription.illusionist_strongmind>
     <talentname.illusionist_forgettable>Illusionist: Forgettable</talentname.illusionist_forgettable>
-    <talentdescription.illusionist_forgettable>After being ragdolled for [number] seconds, turn [invisible]. Unlocks the spell [spell].</talentdescription.illusionist_forgettable>
+    <talentdescription.illusionist_forgettable>After being ragdolled for [number] seconds, become [invisible] to enemies. Unlocks the spell [spell].</talentdescription.illusionist_forgettable>
     <talentname.illusionist_mindsoothe>Illusionist: Mindsoothe</talentname.illusionist_mindsoothe>
     <talentdescription.illusionist_mindsoothe>[reduce] the psychosis of nearby crewmembers. Unlocks the spell [spell].</talentdescription.illusionist_mindsoothe>
 
